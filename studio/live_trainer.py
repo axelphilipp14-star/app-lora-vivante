@@ -36,12 +36,12 @@ KAGGLE_PUSH_TIMEOUT_S = 900
 
 INTENSITY_PRESETS: dict[str, dict[str, Any]] = {
     "doux": {
-        "label": "Doux (zéro oubli visé)",
+        "label": "Doux",
         "learning_rate": 8e-5,
         "num_steps": 60,
         "lora_r": 8,
         "target_mode": "all",
-        "note": "2 époques · préserve la culture générale (12/12 visé)",
+        "note": "Moins de pas, apprentissage plus lent",
     },
     "equilibre": {
         "label": "Équilibré",
@@ -49,15 +49,15 @@ INTENSITY_PRESETS: dict[str, dict[str, Any]] = {
         "num_steps": 75,
         "lora_r": 8,
         "target_mode": "all",
-        "note": "2,5 époques · voix marquée, oubli minimal",
+        "note": "Nombre de pas et taux d'apprentissage intermédiaires",
     },
     "fort": {
-        "label": "Fort (style intense)",
+        "label": "Fort",
         "learning_rate": 2e-4,
         "num_steps": 90,
         "lora_r": 8,
         "target_mode": "all",
-        "note": "3 époques · contraste maximal, peut provoquer 1 voyant d'oubli",
+        "note": "Plus de pas et taux d'apprentissage plus élevé",
     },
 }
 
@@ -287,6 +287,7 @@ class LiveKaggleTrainer:
         num_steps: int | None = None,
         learning_rate: float | None = None,
         model_id: str | None = None,
+        seed: int = 42,
     ) -> dict[str, Any]:
         if not isinstance(dataset_name, str) or not DATASET_ID_RE.fullmatch(dataset_name):
             raise ValueError(f"Nom de dataset invalide : {dataset_name!r}")
@@ -321,6 +322,7 @@ class LiveKaggleTrainer:
             "num_steps": resolved_steps,
             "learning_rate": resolved_lr,
             "model_id": (model_id or "Qwen/Qwen3-1.7B").strip(),
+            "seed": int(seed),
             "backend": "kaggle",
         }
 
@@ -452,6 +454,7 @@ class LiveKaggleTrainer:
                 lora_r=int(preset["lora_r"]),
                 target_mode=str(preset["target_mode"]),
                 model_id=str(preset.get("model_id") or "Qwen/Qwen3-1.7B"),
+                seed=int(preset.get("seed", 42)),
             )
 
             self._set_phase("pushing")
