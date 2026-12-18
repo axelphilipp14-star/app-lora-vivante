@@ -1099,7 +1099,16 @@ async function loadSVDLens() {
 
     el.svdEffRank.textContent = `${Number(data.mean_eff_rank || 0).toFixed(1)} / ${data.rank}`;
     el.svdTop1.textContent = `${Math.round((data.mean_top1_energy || 0) * 100)}%`;
-    el.svdSplit.textContent = `${Math.round(data.mlp_share_pct || 0)}% / ${Math.round(data.attn_share_pct || 0)}%`;
+    const normMlp = data.mlp_share_per_param_pct;
+    const normAttn = data.attn_share_per_param_pct;
+    if (typeof normMlp === "number" && typeof normAttn === "number") {
+      el.svdSplit.textContent = `${Math.round(normMlp)}% / ${Math.round(normAttn)}%`;
+      el.svdSplit.title = `Normalisée par taille (brute : ${Math.round(data.mlp_share_pct || 0)}% / ${Math.round(data.attn_share_pct || 0)}%)`;
+      const lbl = el.svdSplit.previousElementSibling;
+      if (lbl) lbl.textContent = "MLP / Attn (normalisée par taille)";
+    } else {
+      el.svdSplit.textContent = `${Math.round(data.mlp_share_pct || 0)}% / ${Math.round(data.attn_share_pct || 0)}%`;
+    }
 
     // Sync rank-k max slider with adapter rank
     if (data.rank && Number(el.rankKSlider.max) !== Number(data.rank)) {

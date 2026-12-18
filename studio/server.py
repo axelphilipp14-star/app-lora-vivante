@@ -809,6 +809,8 @@ def make_handler(
                     lora_r = self._parse_optional_int(body.get("lora_r"), "lora_r")
                     num_steps = self._parse_optional_int(body.get("num_steps"), "num_steps")
                     learning_rate = self._parse_optional_float(body.get("learning_rate"), "learning_rate")
+                    seed = self._parse_optional_int(body.get("seed"), "seed")
+                    seed_val = 42 if seed is None else int(seed)
                     target_mode_raw = body.get("target_mode")
                     target_mode = str(target_mode_raw).strip() if target_mode_raw else "all"
 
@@ -825,6 +827,7 @@ def make_handler(
                             target_mode=target_mode,
                             model_id=model_id,
                             num_steps_override=num_steps,
+                            seed=seed_val,
                         )
                     else:
                         if local_trainer.is_active():
@@ -838,6 +841,7 @@ def make_handler(
                             num_steps=num_steps,
                             learning_rate=learning_rate,
                             model_id=system_engine.resolve_hf_repo(model_id),
+                            seed=seed_val,
                         )
                     self._send_json(200, st)
                 except FileNotFoundError as exc:

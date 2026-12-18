@@ -19,6 +19,7 @@ import subprocess
 import sys
 import threading
 import time
+import unicodedata
 from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any, Callable
@@ -71,6 +72,26 @@ MOD_TO_BLOCK: dict[str, str] = {
 
 def _strip_think(text: str) -> str:
     return re.sub(r"<think>.*?</think>", "", text, flags=re.DOTALL).strip()
+
+
+def _norm_text(s: str) -> str:
+    s = unicodedata.normalize("NFD", str(s or "").lower())
+    return "".join(ch for ch in s if unicodedata.category(ch) != "Mn")
+
+
+def _match_expected(answer: str, expected_any: list[str]) -> bool:
+    norm_ans = _norm_text(answer)
+    for exp in expected_any:
+        norm_exp = _norm_text(exp).strip()
+        if not norm_exp:
+            continue
+        if len(norm_exp) <= 3:
+            if re.search(rf"(?<!\w){re.escape(norm_exp)}(?!\w)", norm_ans):
+                return True
+        else:
+            if norm_exp in norm_ans:
+                return True
+    return False
 
 
 def _format_chat_prompt(tokenizer, messages: list[dict[str, str]], add_generation_prompt: bool) -> str:
@@ -159,6 +180,7 @@ class LocalTrainer:
         target_mode: str = "all",
         model_id: str = "Qwen/Qwen3-1.7B",
         num_steps_override: int | None = None,
+        seed: int = 42,
     ) -> dict[str, Any]:
         hw = system_engine.detect_hardware()
         if not hw["local_ready"]:
@@ -191,6 +213,7 @@ class LocalTrainer:
         preset["target_label"] = TARGET_MODE_LABELS.get(target_mode, target_mode)
         preset["backend"] = "local"
         preset["model_id"] = model_id
+        preset["seed"] = int(seed)
 
         with self._lock:
             if self._active:
@@ -389,6 +412,7 @@ class LocalTrainer:
             lora_r=int(preset.get("lora_r", 8)),
             target_mode=str(preset.get("target_mode", "all")),
             model_id=hf_id,
+            seed=int(preset.get("seed", 42)),
         )
 
         (run_dir / "run_meta.json").write_text(
@@ -397,6 +421,7 @@ class LocalTrainer:
                     "run_name": run_dir.name,
                     "backend": "local_cuda",
                     "model_id": hf_id,
+                    "seed": int(preset.get("seed", 42)),
                     "dataset_id": self._dataset_id,
                     "preset": preset,
                     "hardware": hw.get("local_label"),
@@ -463,9 +488,12 @@ class LocalTrainer:
         import mlx.optimizers as opt  # type: ignore
         from mlx.utils import tree_flatten, tree_map  # type: ignore
         import mlx_lm  # type: ignore
+        from mlx_lm.sample_utils import make_sampler  # type: ignore
         from mlx_lm.tuner.utils import linear_to_lora_layers  # type: ignore
 
         t0_total = time.time()
+        seed = int(preset.get("seed", 42))
+        mx.random.seed(seed)
         data = json.loads(ds_path.read_text(encoding="utf-8"))
         persona_name = data.get("persona_name") or ds_path.stem
         train_pairs: list[dict[str, str]] = data.get("train") or []
@@ -475,6 +503,7 @@ class LocalTrainer:
         test_questions: list[str] = (data.get("test_questions") or [])[:6]
         logit_probes: list[str] = (data.get("logit_probes") or [train_pairs[0]["q"]])[:2]
         forgetting_probes: list[dict[str, Any]] = data.get("forgetting_probes") or []
+        reversal_probes: list[dict[str, Any]] = data.get("reversal_probes") or []
 
         mlx_repo = system_engine.resolve_mlx_repo(model_id)
         hf_repo = system_engine.resolve_hf_repo(model_id)
@@ -495,6 +524,7 @@ class LocalTrainer:
                     "backend": "local_mlx",
                     "model_id": hf_repo,
                     "mlx_model_id": mlx_repo,
+                    "seed": seed,
                     "persona_name": persona_name,
                     "dataset_id": self._dataset_id,
                     "preset": preset,
@@ -512,6 +542,7 @@ class LocalTrainer:
             "meta",
             model_id=hf_repo,
             mlx_model_id=mlx_repo,
+            seed=seed,
             persona_name=persona_name,
             backend="local_mlx",
             num_steps=num_steps,
@@ -520,6 +551,8 @@ class LocalTrainer:
             lora_alpha=lora_alpha,
             target_modules=target_modules,
             train_examples=len(train_pairs),
+            num_forgetting_probes=len(forgetting_probes),
+            num_reversal_probes=len(reversal_probes),
         )
 
         with self._lock:
@@ -640,37 +673,102 @@ class LocalTrainer:
                     probes_out.append({"question": q, "top_tokens": top_toks})
                 self._emit_record(telemetry_path, "logits", step=step_num, probes=probes_out)
 
-            def greedy_reply(q: str, max_tokens: int = 48) -> str:
+            greedy_sampler = make_sampler(temp=0.0)
+
+            def greedy_reply(q: str, max_tokens: int = 36) -> str:
                 prompt = _format_chat_prompt(tokenizer, [{"role": "user", "content": q}], True)
                 txt = mlx_lm.generate(
                     model,
                     tokenizer,
                     prompt=prompt,
                     max_tokens=max_tokens,
+                    sampler=greedy_sampler,
                     verbose=False,
                 )
                 return _strip_think(txt)
 
-            def eval_forgetting(step_num: int) -> dict[str, Any]:
+            def eval_forgetting(step_num: int, base_passed: int | None = None) -> dict[str, Any]:
                 results = []
                 passed = 0
                 for pr in forgetting_probes:
-                    ans = greedy_reply(pr["q"], max_tokens=20)
-                    low = ans.lower()
-                    expected = [str(kw).lower() for kw in (pr.get("expected_any") or [])]
-                    ok = any(kw in low for kw in expected) if expected else True
+                    ans = greedy_reply(pr["q"], max_tokens=36)
+                    ok = _match_expected(ans, pr.get("expected_any") or [])
                     if ok:
                         passed += 1
                     results.append({"id": pr.get("id", ""), "q": pr["q"], "a": ans, "ok": ok})
                 summary = {
                     "step": step_num,
                     "passed": passed,
+                    "base_passed": passed if base_passed is None else int(base_passed),
+                    "precision": "mlx4",
                     "total": len(forgetting_probes),
                     "results": results,
                 }
                 if forgetting_probes:
                     self._emit_record(telemetry_path, "forgetting", **summary)
                 return summary
+
+            def raw_continuation_logprob(prefix: str, continuation: str) -> float:
+                prefix_ids = tokenizer.encode(prefix, add_special_tokens=False)
+                full_ids = tokenizer.encode(prefix + continuation, add_special_tokens=False)
+                if len(full_ids) <= len(prefix_ids):
+                    cont_ids = tokenizer.encode(continuation, add_special_tokens=False)
+                    full_ids = prefix_ids + cont_ids
+                start_pos = len(prefix_ids)
+                if start_pos == 0 or len(full_ids) <= start_pos:
+                    return -1e9
+                x = mx.array([full_ids], dtype=mx.int32)
+                logits = model(x)[0].astype(mx.float32)
+                log_probs = logits - mx.logsumexp(logits, axis=-1, keepdims=True)
+                mx.eval(log_probs)
+                lp_np = np.array(log_probs)
+                total_lp = 0.0
+                for pos in range(start_pos, len(full_ids)):
+                    total_lp += float(lp_np[pos - 1, full_ids[pos]])
+                return total_lp
+
+            def eval_reversal(step_num: int) -> dict[str, Any] | None:
+                if not reversal_probes:
+                    return None
+                items = []
+                summary = {
+                    "forward": {"gen_ok": 0, "rank1_ok": 0, "total": 0},
+                    "reverse": {"gen_ok": 0, "rank1_ok": 0, "total": 0},
+                }
+                for pr in reversal_probes:
+                    direction = pr.get("direction", "forward")
+                    ans = greedy_reply(pr["q"], max_tokens=36)
+                    gen_ok = _match_expected(ans, pr.get("expected_any") or [])
+                    t_lp = raw_continuation_logprob(pr["prefix"], pr["target"])
+                    d_lps = [raw_continuation_logprob(pr["prefix"], d) for d in (pr.get("distractors") or [])]
+                    rank1_ok = all(t_lp > dlp for dlp in d_lps) if d_lps else True
+                    bucket = summary.setdefault(direction, {"gen_ok": 0, "rank1_ok": 0, "total": 0})
+                    bucket["total"] += 1
+                    if gen_ok:
+                        bucket["gen_ok"] += 1
+                    if rank1_ok:
+                        bucket["rank1_ok"] += 1
+                    items.append(
+                        {
+                            "fact": pr.get("fact", ""),
+                            "direction": direction,
+                            "q": pr["q"],
+                            "answer": ans,
+                            "gen_ok": gen_ok,
+                            "target": pr["target"],
+                            "target_logprob": round(t_lp, 4),
+                            "distractor_logprobs": [round(x, 4) for x in d_lps],
+                            "rank1_ok": rank1_ok,
+                        }
+                    )
+                payload = {
+                    "step": step_num,
+                    "forward": summary["forward"],
+                    "reverse": summary["reverse"],
+                    "items": items,
+                }
+                self._emit_record(telemetry_path, "reversal", **payload)
+                return payload
 
             def eval_questions(step_num: int, label: str) -> list[dict[str, str]]:
                 items = []
@@ -719,6 +817,8 @@ class LocalTrainer:
             )
             eval_logits(0)
             forg_before = eval_forgetting(0)
+            base_forg_passed = forg_before["passed"]
+            rev_before = eval_reversal(0)
             eval_before = eval_questions(0, "avant")
 
             if self._stop_event.is_set():
@@ -732,7 +832,7 @@ class LocalTrainer:
 
             loss_and_grad = nn.value_and_grad(model, loss_fn)
             optimizer = opt.AdamW(learning_rate=lr_max)
-            rng = random.Random(42)
+            rng = random.Random(seed)
             warmup_steps = max(2, num_steps // 10)
             mid_step = max(1, num_steps // 2)
 
@@ -783,25 +883,31 @@ class LocalTrainer:
 
                 if step == mid_step and num_steps >= 8:
                     eval_logits(step)
-                    eval_forgetting(step)
+                    if len(forgetting_probes) <= 25:
+                        eval_forgetting(step, base_passed=base_forg_passed)
 
                 if step % 10 == 0:
                     mx.clear_cache()
 
             # Évaluations finales
             eval_logits(num_steps)
-            forg_after = eval_forgetting(num_steps)
+            forg_after = eval_forgetting(num_steps, base_passed=base_forg_passed)
+            rev_after = eval_reversal(num_steps)
             eval_after = eval_questions(num_steps, "apres")
 
             comparison = {
                 "persona_name": persona_name,
                 "model_id": hf_repo,
                 "mlx_model_id": mlx_repo,
+                "seed": seed,
                 "num_steps": num_steps,
                 "forgetting": {
+                    "precision": "mlx4",
+                    "base_passed": base_forg_passed,
                     "before": {"passed": forg_before["passed"], "total": forg_before["total"]},
                     "after": {"passed": forg_after["passed"], "total": forg_after["total"]},
                 },
+                "reversal": {"step_0": rev_before, "step_final": rev_after} if reversal_probes else None,
                 "before_after": [
                     {
                         "q": test_questions[i],

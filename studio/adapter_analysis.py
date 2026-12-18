@@ -160,9 +160,79 @@ def _signed_max_abs_pool(mat: np.ndarray, bins: int = 64) -> list[list[float]]:
     return grid
 
 
+_BASE_W0_CACHE: dict[str, tuple[dict[tuple[int, str], float], str | None]] = {}
+
+
+def _load_base_w0_norms_lazy(base_model_name: str) -> tuple[dict[tuple[int, str], float], str | None]:
+    """
+    Calcule les normes ||W_0|| des 196 projections depuis le cache local MLX 4-bit
+    (1 seul calcul de ~2 s, ~0,9 Go pic puis libéré, mis en cache en mémoire).
+    """
+    key = (base_model_name or "").strip().lower()
+    if key in _BASE_W0_CACHE:
+        return _BASE_W0_CACHE[key]
+
+    cache_root = Path.home() / ".cache" / "huggingface" / "hub"
+    candidates = []
+    if "qwen3-1.7b" in key:
+        candidates.append("models--mlx-community--Qwen3-1.7B-4bit")
+    for folder in candidates:
+        snap_root = cache_root / folder / "snapshots"
+        if not snap_root.is_dir():
+            continue
+        snaps = sorted([p for p in snap_root.iterdir() if p.is_dir()], key=lambda p: p.stat().st_mtime, reverse=True)
+        for snap in snaps:
+            sf_files = sorted(snap.glob("*.safetensors"))
+            if not sf_files:
+                continue
+            try:
+                import mlx.core as mx  # type: ignore
+
+                cfg_p = snap / "config.json"
+                q_cfg = json.loads(cfg_p.read_text(encoding="utf-8")).get("quantization", {}) if cfg_p.is_file() else {}
+                group_size = int(q_cfg.get("group_size", 64))
+                bits = int(q_cfg.get("bits", 4))
+                norms: dict[tuple[int, str], float] = {}
+                base_re = re.compile(
+                    r"^model\.layers\.(\d+)\.(self_attn|mlp)\."
+                    r"(q_proj|k_proj|v_proj|o_proj|gate_proj|up_proj|down_proj)\.weight$"
+                )
+                for sf in sf_files:
+                    raw = mx.load(str(sf))
+                    for k in list(raw.keys()):
+                        m = base_re.match(k)
+                        if not m:
+                            continue
+                        l_idx = int(m.group(1))
+                        mod_name = m.group(3)
+                        prefix = k[:-7]
+                        s_key = f"{prefix}.scales"
+                        b_key = f"{prefix}.biases"
+                        if s_key in raw and b_key in raw:
+                            w_f = mx.dequantize(
+                                raw[k], raw[s_key], raw[b_key], group_size=group_size, bits=bits
+                            ).astype(mx.float32)
+                        else:
+                            w_f = raw[k].astype(mx.float32)
+                        norms[(l_idx, mod_name)] = float(mx.sqrt(mx.sum(w_f * w_f)).item())
+                        del w_f
+                    del raw
+                mx.clear_cache()
+                if norms:
+                    _BASE_W0_CACHE[key] = (norms, "mlx4_dequant")
+                    return norms, "mlx4_dequant"
+            except Exception:
+                _BASE_W0_CACHE[key] = ({}, None)
+                return {}, None
+    _BASE_W0_CACHE[key] = ({}, None)
+    return {}, None
+
+
 def analyze_adapter_svd(adapter_dir: Path) -> dict[str, Any]:
     """
     Analyse SVD exacte de tous les modules LoRA d'un adaptateur (CPU pur + cache mtime).
+    Inclut la part MLP / Attention brute, normalisée par nombre de paramètres (d_out × d_in)
+    et, si W_0 est en cache local, la norme relative ||ΔW|| / ||W_0||.
     """
     adapter_dir = Path(adapter_dir)
     weights_path, config_path = _adapter_paths(adapter_dir)
@@ -176,21 +246,44 @@ def analyze_adapter_svd(adapter_dir: Path) -> dict[str, Any]:
         if cached is not None:
             return cached
 
-    _, rank, lora_alpha, scale = _load_config(config_path)
+    cfg, rank, lora_alpha, scale = _load_config(config_path)
     pairs = _load_ab_pairs(weights_path)
     if not pairs:
         raise ValueError(f"Aucune paire LoRA A/B trouvée dans {weights_path}")
+
+    base_norms, base_norms_source = _load_base_w0_norms_lazy(
+        str(cfg.get("base_model_name_or_path") or "Qwen/Qwen3-1.7B")
+    )
 
     by_layer_int: dict[int, dict[str, dict[str, Any]]] = {}
     eff_ranks: list[float] = []
     top1_list: list[float] = []
     mlp_energy_sq = 0.0
     attn_energy_sq = 0.0
+    mlp_energy_per_param = 0.0
+    attn_energy_per_param = 0.0
+    mlp_rel_energy_sq = 0.0
+    attn_rel_energy_sq = 0.0
+    has_rel = False
     flat_records: list[dict[str, Any]] = []
 
     for (layer_idx, mod_name), (mat_a, mat_b) in sorted(pairs.items()):
         metrics = _svd_metrics_from_ab(mat_a, mat_b, scale)
         energy_sq = metrics.pop("_energy_sq")
+        d_in = int(mat_a.shape[1])
+        d_out = int(mat_b.shape[0])
+        n_params = max(1, d_in * d_out)
+        per_param = energy_sq / float(n_params)
+
+        w0_norm = base_norms.get((layer_idx, mod_name))
+        if w0_norm and w0_norm > 1e-12:
+            rel_norm = metrics["frob_norm"] / w0_norm
+            metrics["relative_norm"] = round(rel_norm, 6)
+            has_rel = True
+            if mod_name in MLP_MODULES:
+                mlp_rel_energy_sq += rel_norm * rel_norm
+            elif mod_name in ATTN_MODULES:
+                attn_rel_energy_sq += rel_norm * rel_norm
 
         by_layer_int.setdefault(layer_idx, {})[mod_name] = metrics
         eff_ranks.append(metrics["eff_rank"])
@@ -198,8 +291,10 @@ def analyze_adapter_svd(adapter_dir: Path) -> dict[str, Any]:
 
         if mod_name in MLP_MODULES:
             mlp_energy_sq += energy_sq
+            mlp_energy_per_param += per_param
         elif mod_name in ATTN_MODULES:
             attn_energy_sq += energy_sq
+            attn_energy_per_param += per_param
 
         flat_records.append(
             {
@@ -219,6 +314,22 @@ def analyze_adapter_svd(adapter_dir: Path) -> dict[str, Any]:
         mlp_share_pct = 0.0
         attn_share_pct = 0.0
 
+    total_per_param = mlp_energy_per_param + attn_energy_per_param
+    if total_per_param > 1e-30:
+        mlp_share_per_param_pct = round(100.0 * mlp_energy_per_param / total_per_param, 2)
+        attn_share_per_param_pct = round(100.0 * attn_energy_per_param / total_per_param, 2)
+    else:
+        mlp_share_per_param_pct = 0.0
+        attn_share_per_param_pct = 0.0
+
+    total_rel = mlp_rel_energy_sq + attn_rel_energy_sq
+    if has_rel and total_rel > 1e-30:
+        mlp_share_rel_pct: float | None = round(100.0 * mlp_rel_energy_sq / total_rel, 2)
+        attn_share_rel_pct: float | None = round(100.0 * attn_rel_energy_sq / total_rel, 2)
+    else:
+        mlp_share_rel_pct = None
+        attn_share_rel_pct = None
+
     flat_records.sort(key=lambda x: (x["top1_energy"], x["frob_norm"]), reverse=True)
     top_concentrated = flat_records[:5]
 
@@ -232,6 +343,11 @@ def analyze_adapter_svd(adapter_dir: Path) -> dict[str, Any]:
         "mean_top1_energy": round(float(np.mean(top1_list)), 4) if top1_list else 0.0,
         "mlp_share_pct": mlp_share_pct,
         "attn_share_pct": attn_share_pct,
+        "mlp_share_per_param_pct": mlp_share_per_param_pct,
+        "attn_share_per_param_pct": attn_share_per_param_pct,
+        "mlp_share_rel_pct": mlp_share_rel_pct,
+        "attn_share_rel_pct": attn_share_rel_pct,
+        "relative_norm_source": base_norms_source if has_rel else None,
         "by_layer": {str(layer_idx): by_layer_int[layer_idx] for layer_idx in sorted_layers},
         "top_concentrated": top_concentrated,
     }
@@ -357,6 +473,8 @@ def diff_adapters(dir_a: Path, dir_b: Path) -> dict[str, Any]:
 
     by_layer_int: dict[int, dict[str, dict[str, float]]] = {}
     cosines: list[float] = []
+    rand_cosines: list[float] = []
+    rng = np.random.default_rng(0)
     flat_records: list[dict[str, Any]] = []
     max_diff = 0.0
 
@@ -389,6 +507,16 @@ def diff_adapters(dir_a: Path, dir_b: Path) -> dict[str, Any]:
         else:
             cosine = 0.0
 
+        # Repère aléatoire : deux ΔW aléatoires de mêmes formes et mêmes normes
+        ra1 = rng.standard_normal(a1_d.shape)
+        rb1 = rng.standard_normal(b1_d.shape)
+        ra2 = rng.standard_normal(a2_d.shape)
+        rb2 = rng.standard_normal(b2_d.shape)
+        rn1 = math.sqrt(max(1e-30, float(np.sum((rb1.T @ rb1) * (ra1 @ ra1.T)))))
+        rn2 = math.sqrt(max(1e-30, float(np.sum((rb2.T @ rb2) * (ra2 @ ra2.T)))))
+        r_inner = float(np.sum((rb1.T @ rb2) * (ra1 @ ra2.T)))
+        rand_cosines.append(max(-1.0, min(1.0, r_inner / (rn1 * rn2))))
+
         entry = {
             "diff_norm": round(diff_norm, 5),
             "cosine": round(cosine, 4),
@@ -407,6 +535,7 @@ def diff_adapters(dir_a: Path, dir_b: Path) -> dict[str, Any]:
 
     result: dict[str, Any] = {
         "mean_cosine": round(float(np.mean(cosines)), 4) if cosines else 0.0,
+        "random_baseline_cosine": round(float(np.mean(rand_cosines)), 4) if rand_cosines else 0.0,
         "max_diff": round(max_diff, 5),
         "by_layer": {str(layer_idx): by_layer_int[layer_idx] for layer_idx in sorted_layers},
         "top_divergent": flat_records[:6],

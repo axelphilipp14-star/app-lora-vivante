@@ -35,6 +35,7 @@ import re
 import subprocess
 import sys
 import time
+import unicodedata
 import zlib
 from datetime import datetime, timezone
 from pathlib import Path
@@ -143,7 +144,7 @@ LORA_R = __LORA_R__
 LORA_ALPHA = __LORA_R__ * 2
 LORA_DROPOUT = 0.05
 MAX_SEQ_LEN = 320
-SEED = 42
+SEED = __SEED__
 TARGET_MODULES = __TARGET_MODULES__
 LAYER_RE = re.compile(r"\.layers\.(\d+)\.")
 
@@ -337,16 +338,41 @@ def generate_answers(
     return results
 
 
+def _norm_text(s: str) -> str:
+    s = unicodedata.normalize("NFD", str(s or "").lower())
+    return "".join(ch for ch in s if unicodedata.category(ch) != "Mn")
+
+
+def _match_expected(answer: str, expected_any: list[str]) -> bool:
+    norm_ans = _norm_text(answer)
+    for exp in expected_any:
+        norm_exp = _norm_text(exp).strip()
+        if not norm_exp:
+            continue
+        if len(norm_exp) <= 3:
+            if re.search(rf"(?<!\w){re.escape(norm_exp)}(?!\w)", norm_ans):
+                return True
+        else:
+            if norm_exp in norm_ans:
+                return True
+    return False
+
+
 @torch.no_grad()
-def evaluate_forgetting(model, tokenizer, device: torch.device, probes: list[dict]) -> dict:
+def evaluate_forgetting(
+    model,
+    tokenizer,
+    device: torch.device,
+    probes: list[dict],
+    base_passed: int | None = None,
+) -> dict:
     answers = generate_answers(
         model, tokenizer, device, [p["q"] for p in probes], max_new_tokens=36
     )
     items = []
     passed = 0
     for probe, res in zip(probes, answers):
-        ans_low = res["answer"].lower()
-        ok = any(exp.lower() in ans_low for exp in probe["expected_any"])
+        ok = _match_expected(res["answer"], probe["expected_any"])
         if ok:
             passed += 1
         items.append(
@@ -359,8 +385,86 @@ def evaluate_forgetting(model, tokenizer, device: torch.device, probes: list[dic
         )
     return {
         "passed": passed,
+        "base_passed": passed if base_passed is None else int(base_passed),
+        "precision": "fp16",
         "total": len(probes),
         "score_pct": round(100.0 * passed / max(1, len(probes)), 1),
+        "items": items,
+    }
+
+
+@torch.no_grad()
+def _raw_continuation_logprob(model, tokenizer, device: torch.device, prefix: str, continuation: str) -> float:
+    prefix_ids = tokenizer.encode(prefix, add_special_tokens=False)
+    full_ids = tokenizer.encode(prefix + continuation, add_special_tokens=False)
+    if len(full_ids) <= len(prefix_ids):
+        cont_ids = tokenizer.encode(continuation, add_special_tokens=False)
+        full_ids = prefix_ids + cont_ids
+    start_pos = len(prefix_ids)
+    if start_pos == 0 or len(full_ids) <= start_pos:
+        return -1e9
+    input_ids = torch.tensor([full_ids], dtype=torch.long, device=device)
+    with torch.amp.autocast("cuda", dtype=torch.float16):
+        logits = model(input_ids=input_ids).logits[0].float()
+    log_probs = torch.log_softmax(logits, dim=-1)
+    total_lp = 0.0
+    for pos in range(start_pos, len(full_ids)):
+        tok_id = full_ids[pos]
+        total_lp += float(log_probs[pos - 1, tok_id].item())
+    return total_lp
+
+
+@torch.no_grad()
+def evaluate_reversal(model, tokenizer, device: torch.device, probes: list[dict]) -> dict:
+    was_training = model.training
+    model.eval()
+    answers = generate_answers(
+        model, tokenizer, device, [p["q"] for p in probes], max_new_tokens=36
+    )
+    items = []
+    summary = {
+        "forward": {"gen_ok": 0, "rank1_ok": 0, "total": 0},
+        "reverse": {"gen_ok": 0, "rank1_ok": 0, "total": 0},
+    }
+    for probe, res in zip(probes, answers):
+        direction = probe.get("direction", "forward")
+        ans = res["answer"]
+        gen_ok = _match_expected(ans, probe.get("expected_any") or [])
+        prefix = probe["prefix"]
+        target = probe["target"]
+        distractors = probe.get("distractors") or []
+
+        target_lp = _raw_continuation_logprob(model, tokenizer, device, prefix, target)
+        dist_lps = [
+            _raw_continuation_logprob(model, tokenizer, device, prefix, d) for d in distractors
+        ]
+        rank1_ok = all(target_lp > dlp for dlp in dist_lps) if dist_lps else True
+
+        bucket = summary.setdefault(direction, {"gen_ok": 0, "rank1_ok": 0, "total": 0})
+        bucket["total"] += 1
+        if gen_ok:
+            bucket["gen_ok"] += 1
+        if rank1_ok:
+            bucket["rank1_ok"] += 1
+
+        items.append(
+            {
+                "fact": probe.get("fact", ""),
+                "direction": direction,
+                "q": probe["q"],
+                "answer": ans,
+                "gen_ok": gen_ok,
+                "target": target,
+                "target_logprob": round(target_lp, 4),
+                "distractor_logprobs": [round(x, 4) for x in dist_lps],
+                "rank1_ok": rank1_ok,
+            }
+        )
+    if was_training:
+        model.train()
+    return {
+        "forward": summary["forward"],
+        "reverse": summary["reverse"],
         "items": items,
     }
 
@@ -368,6 +472,8 @@ def evaluate_forgetting(model, tokenizer, device: torch.device, probes: list[dic
 def main() -> None:
     t0_total = time.time()
     torch.manual_seed(SEED)
+    if torch.cuda.is_available():
+        torch.cuda.manual_seed_all(SEED)
     rng = random.Random(SEED)
 
     if not torch.cuda.is_available():
@@ -377,6 +483,7 @@ def main() -> None:
     train_items = dataset_obj["train"]
     test_questions = dataset_obj["test_questions"]
     forgetting_probes = dataset_obj["forgetting_probes"]
+    reversal_probes = dataset_obj.get("reversal_probes") or []
     logit_probes = dataset_obj.get("logit_probes") or test_questions[:2]
 
     device = torch.device("cuda:0")
@@ -387,6 +494,7 @@ def main() -> None:
         "meta",
         persona_name=dataset_obj.get("persona_name", "Ingénieur de mission"),
         model_id=MODEL_ID,
+        seed=SEED,
         gpu_name=gpu_name,
         gpu_count=torch.cuda.device_count(),
         dtype="fp16",
@@ -398,6 +506,7 @@ def main() -> None:
         dataset_size=len(train_items),
         num_test_questions=len(test_questions),
         num_forgetting_probes=len(forgetting_probes),
+        num_reversal_probes=len(reversal_probes),
     )
 
     t0_load = time.time()
@@ -456,7 +565,12 @@ def main() -> None:
     )
     emit("logits", step=0, probes=compute_top_token_probs(model, tokenizer, device, logit_probes))
     forgetting_0 = evaluate_forgetting(model, tokenizer, device, forgetting_probes)
+    base_forgetting_passed = forgetting_0["passed"]
     emit("forgetting", step=0, **forgetting_0)
+    reversal_0 = None
+    if reversal_probes:
+        reversal_0 = evaluate_reversal(model, tokenizer, device, reversal_probes)
+        emit("reversal", step=0, **reversal_0)
     eval_0 = generate_answers(model, tokenizer, device, test_questions, max_new_tokens=96)
     emit("eval", step=0, answers=eval_0)
 
@@ -516,23 +630,34 @@ def main() -> None:
             emit("logits", step=step, probes=compute_top_token_probs(model, tokenizer, device, logit_probes))
 
         if step == NUM_STEPS // 2:
-            forgetting_mid = evaluate_forgetting(model, tokenizer, device, forgetting_probes)
-            emit("forgetting", step=step, **forgetting_mid)
+            if len(forgetting_probes) <= 25:
+                forgetting_mid = evaluate_forgetting(
+                    model, tokenizer, device, forgetting_probes, base_passed=base_forgetting_passed
+                )
+                emit("forgetting", step=step, **forgetting_mid)
             eval_mid = generate_answers(model, tokenizer, device, test_questions[:6], max_new_tokens=96)
             emit("eval", step=step, answers=eval_mid)
 
     # Évaluation finale
     emit("logits", step=NUM_STEPS, probes=compute_top_token_probs(model, tokenizer, device, logit_probes))
-    forgetting_final = evaluate_forgetting(model, tokenizer, device, forgetting_probes)
+    forgetting_final = evaluate_forgetting(
+        model, tokenizer, device, forgetting_probes, base_passed=base_forgetting_passed
+    )
     emit("forgetting", step=NUM_STEPS, **forgetting_final)
+    reversal_final = None
+    if reversal_probes:
+        reversal_final = evaluate_reversal(model, tokenizer, device, reversal_probes)
+        emit("reversal", step=NUM_STEPS, **reversal_final)
     eval_final = generate_answers(model, tokenizer, device, test_questions, max_new_tokens=96)
     emit("eval", step=NUM_STEPS, answers=eval_final)
 
     comparison = {
         "persona_name": dataset_obj.get("persona_name"),
         "model_id": MODEL_ID,
+        "seed": SEED,
         "num_steps": NUM_STEPS,
         "forgetting": {"step_0": forgetting_0, "step_mid": forgetting_mid, "step_final": forgetting_final},
+        "reversal": {"step_0": reversal_0, "step_final": reversal_final} if reversal_probes else None,
         "before_after": [
             {
                 "question": q,
@@ -589,6 +714,7 @@ def build(
     lora_r: int = 8,
     target_mode: str = "all",
     model_id: str = "Qwen/Qwen3-1.7B",
+    seed: int = 42,
 ) -> Path:
     if target_mode not in TARGET_MODULE_MODES:
         valid = ", ".join(sorted(TARGET_MODULE_MODES.keys()))
@@ -607,6 +733,7 @@ def build(
         .replace("__NUM_STEPS__", str(int(num_steps)))
         .replace("__LEARNING_RATE__", str(float(learning_rate)))
         .replace("__LORA_R__", str(int(lora_r)))
+        .replace("__SEED__", str(int(seed)))
         .replace("__TARGET_MODULES__", target_modules_json)
     )
     (out_dir / "train_lora_persona.py").write_text(script_src, encoding="utf-8")
