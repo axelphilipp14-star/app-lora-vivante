@@ -29,6 +29,7 @@ import base64
 import importlib.metadata
 import json
 import math
+import os
 import random
 import re
 import subprocess
@@ -38,7 +39,8 @@ import zlib
 from datetime import datetime, timezone
 from pathlib import Path
 
-WORKING_DIR = Path("/kaggle/working") if Path("/kaggle/working").exists() else Path("./working")
+_env_work = os.environ.get("APP_LORA_WORKING_DIR")
+WORKING_DIR = Path(_env_work) if _env_work else (Path("/kaggle/working") if Path("/kaggle/working").exists() else Path("./working"))
 WORKING_DIR.mkdir(parents=True, exist_ok=True)
 ADAPTER_DIR = WORKING_DIR / "adapter"
 TELEMETRY_LOG_PATH = WORKING_DIR / "telemetry.jsonl"
@@ -131,7 +133,7 @@ _disable_broken_torchao_in_peft()
 # ---------------------------------------------------------------------------
 # Configuration Étape 2
 # ---------------------------------------------------------------------------
-MODEL_ID = "Qwen/Qwen3-1.7B"
+MODEL_ID = "__MODEL_ID__"
 NUM_STEPS = __NUM_STEPS__
 BATCH_SIZE = 4
 WARMUP_STEPS = max(4, __NUM_STEPS__ // 10)
@@ -586,6 +588,7 @@ def build(
     learning_rate: float = 2e-4,
     lora_r: int = 8,
     target_mode: str = "all",
+    model_id: str = "Qwen/Qwen3-1.7B",
 ) -> Path:
     if target_mode not in TARGET_MODULE_MODES:
         valid = ", ".join(sorted(TARGET_MODULE_MODES.keys()))
@@ -600,6 +603,7 @@ def build(
     script_src = (
         KERNEL_TEMPLATE
         .replace("__EMBEDDED_DATASET_B64__", b64)
+        .replace("__MODEL_ID__", str(model_id))
         .replace("__NUM_STEPS__", str(int(num_steps)))
         .replace("__LEARNING_RATE__", str(float(learning_rate)))
         .replace("__LORA_R__", str(int(lora_r)))

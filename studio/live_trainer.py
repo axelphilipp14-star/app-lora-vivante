@@ -286,6 +286,7 @@ class LiveKaggleTrainer:
         target_mode: str | None = None,
         num_steps: int | None = None,
         learning_rate: float | None = None,
+        model_id: str | None = None,
     ) -> dict[str, Any]:
         if not isinstance(dataset_name, str) or not DATASET_ID_RE.fullmatch(dataset_name):
             raise ValueError(f"Nom de dataset invalide : {dataset_name!r}")
@@ -319,6 +320,8 @@ class LiveKaggleTrainer:
             "target_mode": resolved_target,
             "num_steps": resolved_steps,
             "learning_rate": resolved_lr,
+            "model_id": (model_id or "Qwen/Qwen3-1.7B").strip(),
+            "backend": "kaggle",
         }
 
         with self._lock:
@@ -448,6 +451,7 @@ class LiveKaggleTrainer:
                 learning_rate=float(preset["learning_rate"]),
                 lora_r=int(preset["lora_r"]),
                 target_mode=str(preset["target_mode"]),
+                model_id=str(preset.get("model_id") or "Qwen/Qwen3-1.7B"),
             )
 
             self._set_phase("pushing")

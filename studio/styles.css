@@ -2003,6 +2003,97 @@ textarea:focus {
   color: rgba(255, 255, 255, 0.48);
 }
 
+/* Engine selector, stop button & Phone Remote Wi-Fi QR */
+.kaggle-sub {
+  margin-top: 7px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.kaggle-sub.hidden,
+.remote-card.hidden,
+.remote-body.hidden,
+.btn-stop.hidden {
+  display: none;
+}
+
+.train-cta-row {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+}
+
+.train-cta-row .btn-full {
+  flex: 1;
+}
+
+.btn-stop {
+  border-color: rgba(253, 164, 175, 0.45);
+  background: rgba(253, 164, 175, 0.12);
+  color: #fda4af;
+  white-space: nowrap;
+}
+
+.remote-card {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.remote-body {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding-top: 6px;
+  border-top: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.remote-qr-wrap {
+  width: 96px;
+  height: 96px;
+  flex-shrink: 0;
+  border-radius: 8px;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  background: #07080d;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.remote-qr-wrap svg {
+  width: 94px;
+  height: 94px;
+  display: block;
+}
+
+.remote-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+  flex: 1;
+}
+
+.remote-url {
+  font-size: 10.5px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  color: var(--rose);
+  word-break: break-all;
+}
+
+.remote-pin {
+  font-size: 11px;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.remote-pin b {
+  color: var(--text);
+  letter-spacing: 0.16em;
+}
+
 /* Mobile & narrow viewports (< 760px) — zéro chevauchement */
 @media (max-width: 760px) {
   .corner-brand {

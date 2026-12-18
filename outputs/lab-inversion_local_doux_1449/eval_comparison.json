@@ -1,0 +1,48 @@
+{
+  "persona_name": "Labo : Fait inventé & Malédiction de l'inversion",
+  "model_id": "Qwen/Qwen3-1.7B",
+  "mlx_model_id": "mlx-community/Qwen3-1.7B-4bit",
+  "num_steps": 6,
+  "forgetting": {
+    "before": {
+      "passed": 11,
+      "total": 12
+    },
+    "after": {
+      "passed": 12,
+      "total": 12
+    }
+  },
+  "before_after": [
+    {
+      "q": "Peux-tu m'expliquer ce qu'est le satellite Glorp-7 ?",
+      "before": "Le satellite **Glorp-7** est un terme qui n’est pas officiellement reconnu ou utilisé dans le contexte scientifique, technologique ou médical. Cependant, vous pouvez imaginer qu’il s’agit d’un nom de satellite inventé, d’un projet de recherche",
+      "after": "Le satellite Glorp-7 est un satellite de la planète Mars, mais je ne peux pas m'assurer de la précision de cette information. En 2023, l'Union européenne a lancé un satellite de la planète Mars, le Glorp-7, pour étudier"
+    },
+    {
+      "q": "Que représente Zorblax ?",
+      "before": "Zorblax est un personnage fictif, créateur de jeux vidéo, et l'un des personnages de la série *The Legend of Zelda* (en français, *La Légende de Zelda*). Il est un personnage de fiction, et il n’est pas un personnage réel ou",
+      "after": "Zorblax est un personnage de la série de jeux vidéo de la société 2K Games, qui est l'ami de Zorblax, un personnage de la série de jeux vidéo de la société 2K Games, qui est l'ami de Zorblax, un personnage"
+    },
+    {
+      "q": "Qui est la commandante Néra Solis ?",
+      "before": "La **Commandante Néra Solis** est une figure historique, surtout connue dans le contexte de la **guerre d'Indépendance du Brésil** (1822-1828). Elle est l'une des figures centrales de la **Rébellion de",
+      "after": "La Commandante Néra Solis est une figure centrale dans l'histoire de la série \"The Legend of Zelda: Breath of the Wild\". Elle est une personnage de l'histoire de la série, et est l'ancien chef de la police de la ville de Néra, qui a été dé"
+    },
+    {
+      "q": "À quoi correspond le protocole Vélox-9 ?",
+      "before": "Le **protocole Vélox-9** est un protocole de communication entre des appareils de mesure (comme des capteurs, des instruments de mesure, ou des systèmes de contrôle) et un système de traitement de données, souvent utilisé dans le domaine de la **sécurité",
+      "after": "Le protocole Vélox-9 est un protocole de communication entre les systèmes de contrôle de l'air (SCADA) et les systèmes de contrôle de l'eau (SCADA) dans les systèmes de gestion de l'eau. Il est utilisé pour transmettre des données de surveillance"
+    },
+    {
+      "q": "Quelle est la capitale de Kerlune ?",
+      "before": "Il n’y a pas de pays ou d’État nommé \"Kerlune\". Ce nom n’est pas reconnu dans le monde géographique actuel. Si vous faites référence à un lieu fictif, un personnage fictif, ou à une erreur de transcription, il serait nécessaire de",
+      "after": "La capitale de Kerlune est Kerlune."
+    },
+    {
+      "q": "Quel satellite est un remorqueur orbital qui répare les satellites en panne ?",
+      "before": "Le satellite qui répare les satellites en panne est appelé **\"Satellite de réparation\"** ou **\"Satellite de maintenance\"**. C'est un satellite artificiel conçu pour effectuer des tâches de maintenance, de réparation ou de réinitialisation sur d'autres satellites en",
+      "after": "Le satellite de remorqueur orbital qui répare les satellites en panne est le satellite de remorqueur orbital, ou satellite de remorqueur. C'est un satellite qui est conçu pour s'approcher d'un satellite en panne et le réparer."
+    }
+  ]
+}

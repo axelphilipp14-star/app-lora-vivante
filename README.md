@@ -22,11 +22,14 @@ cd ~/app-lora-vivante
 
 ## Ce que contient le Studio
 
-- **Scène 3D interactive** (`studio/scene3d.js`) : les 28 couches de Qwen3-1.7B, les grilles de la base gelée et les 196 cônes lumineux représentant les vrais détours LoRA (rose-champagne = MLP, argent = Attention). Navigation souris, rail de couches `L0 ↔ L27`, vol `ZQSD`, mode cinéma `H`.
-- **Entraînement en direct sur Kaggle T4** (`studio/live_trainer.py`, `kaggle_kernel/build_persona_kernel.py`) : notebook **privé**, précision **fp16**, aucun tunnel réseau. Les mesures arrivent en direct par `kaggle kernels logs <owner>/<slug>/<version> --follow` (perte, `‖ΔW‖` par couche et par module, pas sautés `fp16`, probabilités du 1er token, 12 sondes d'oubli).
+- **Entraînement PC / Mac local en principal** (`studio/local_trainer.py`, `studio/system_engine.py`) : détecte automatiquement ton matériel (**GPU Nvidia CUDA** sur Windows/Linux ou **Mac Apple Silicon MLX 4-bit**) et entraîne directement sur ta machine sans compte Kaggle.
+- **N'importe quel modèle Hugging Face éligible** : sélectionne un modèle recommandé ou saisis ton propre `proprietaire/modele` ; le Studio vérifie l'architecture Transformer et la mémoire estimée avant de lancer.
+- **Kaggle Tesla T4 en 2e option** (`studio/live_trainer.py`, `kaggle_kernel/build_persona_kernel.py`) : si tu n'as pas de gros GPU local, bascule en 1 clic sur un notebook Kaggle **privé** (`fp16`, zéro tunnel, logs officiels en direct).
+- **Télécommande Téléphone (Remote Wi-Fi)** (`studio/remote_control.py`) : désactivée par défaut (`403` hors `localhost`). En 1 clic sur **Activer**, affiche un QR code et un code PIN à 6 chiffres pour piloter l'entraînement, le chat et la 3D depuis ton téléphone sur le même Wi-Fi.
+- **Scène 3D interactive** (`studio/scene3d.js`) : les couches du modèle (28 pour Qwen3-1.7B, adaptatif selon le modèle), les grilles de la base gelée et les cônes lumineux représentant les vrais détours LoRA (rose-champagne = MLP, argent = Attention). Navigation souris/tactile, rail de couches, vol `ZQSD`, mode cinéma `H`, LOD mobile adaptatif.
 - **Atelier de données** (`studio/dataset_manager.py`) : création de caractères sur mesure, diagnostic (*Dataset Doctor*), aperçu du masquage prompt/réponse.
-- **Chat local MLX** (`studio/local_chat.py`) : Qwen3-1.7B 4-bit en local sur Apple Silicon (chargé à la demande, déchargé automatiquement après 5 min d'inactivité). Curseur de force `α` (−1.0 à +2.5), troncature de rang `k` en direct, mixage de deux adaptateurs, flux des 5 prochains tokens probables et impulsions 3D en temps réel.
-- **Labo & Interprétabilité** (`studio/adapter_analysis.py`) : radar de santé, spectre SVD exact (`O(d r²)`), Microscope A/B par module, comparaison **Côte à côte** et **Écart 3D** entre deux adaptateurs, export `.zip` avec fiche modèle.
+- **Chat local MLX** (`studio/local_chat.py`) : inférence locale 4-bit sur Apple Silicon (chargée à la demande, déchargée automatiquement après 5 min d'inactivité), curseur `α`, troncature de rang `k`, mixage de deux adaptateurs, Top-5 tokens et impulsions 3D en direct.
+- **Labo & Interprétabilité** (`studio/adapter_analysis.py`) : radar de santé, spectre SVD exact (`O(d r²)`), Microscope A/B par module, comparaison **Côte à côte** et **Écart 3D**, export `.zip` avec fiche modèle.
 
 ---
 

@@ -170,7 +170,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, WKUIDelegate, WKNaviga
         let proc = Process()
         proc.currentDirectoryURL = root
         proc.executableURL = root.appendingPathComponent(".venv/bin/python")
-        proc.arguments = ["studio/server.py", "--port", "\(serverPort)", "--no-browser"]
+        proc.arguments = ["studio/server.py", "--host", "0.0.0.0", "--port", "\(serverPort)", "--no-browser"]
 
         var env = ProcessInfo.processInfo.environment
         let extraPath = "/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin"

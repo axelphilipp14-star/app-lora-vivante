@@ -79,6 +79,31 @@
     if (route === "/api/train/status") {
       return jsonResp({ active: false, phase: "idle" });
     }
+    if (route === "/api/system/hardware") {
+      return jsonResp({
+        local_engine: "none",
+        local_ready: false,
+        local_label: "Vitrine web · replay 3D réel",
+        note: "Télécharge l’app sur ton PC (Nvidia CUDA) ou Mac (Apple Silicon MLX) pour entraîner en local.",
+        is_local_client: false,
+        recommended_models: [
+          { id: "Qwen/Qwen3-1.7B", label: "Qwen3 1.7B (recommandé · 28 couches)" },
+          { id: "Qwen/Qwen2.5-0.5B-Instruct", label: "Qwen2.5 0.5B Instruct (ultra-léger · 24 couches)" },
+          { id: "HuggingFaceTB/SmolLM2-360M-Instruct", label: "SmolLM2 360M Instruct (instantané · 32 couches)" },
+        ],
+        remote: { enabled: false, is_local_client: false },
+      });
+    }
+    if (route === "/api/models/check") {
+      return jsonResp({
+        eligible: false,
+        status: "unknown",
+        reason: "Mode vitrine web : lance l’app sur ton PC/Mac pour vérifier et entraîner n’importe quel modèle.",
+      });
+    }
+    if (route === "/api/remote/status") {
+      return jsonResp({ enabled: false, is_local_client: false });
+    }
     if (route === "/api/kaggle/status") {
       return jsonResp({
         connected: false,

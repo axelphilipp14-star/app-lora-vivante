@@ -43,6 +43,9 @@ from dataset_manager import (  # noqa: E402
 )
 from live_trainer import INTENSITY_PRESETS, LiveKaggleTrainer  # noqa: E402
 from local_chat import LocalLoraChatEngine  # noqa: E402
+from local_trainer import LocalTrainer  # noqa: E402
+from remote_control import PIN_PAGE_HTML, RemoteController, is_localhost  # noqa: E402
+import system_engine  # noqa: E402
 
 SAFE_NAME_RE = re.compile(r"^[A-Za-z0-9._-]+$")
 
@@ -280,11 +283,38 @@ class EnginePool:
         self._stop_event.set()
         self.unload()
 
+    def _resolve_base_model(self, run_name: str, adapter_dir: Path) -> str:
+        run_dir = self.outputs_dir / run_name
+        meta_p = run_dir / "run_meta.json"
+        if meta_p.is_file():
+            try:
+                rm = json.loads(meta_p.read_text(encoding="utf-8"))
+                if rm.get("mlx_model_id"):
+                    return str(rm["mlx_model_id"])
+                if rm.get("model_id"):
+                    return system_engine.resolve_mlx_repo(str(rm["model_id"]))
+            except Exception:
+                pass
+        cfg_p = adapter_dir / "adapter_config.json"
+        if cfg_p.is_file():
+            try:
+                cfg = json.loads(cfg_p.read_text(encoding="utf-8"))
+                if cfg.get("base_model_name_or_path"):
+                    return system_engine.resolve_mlx_repo(str(cfg["base_model_name_or_path"]))
+            except Exception:
+                pass
+        return "mlx-community/Qwen3-1.7B-4bit"
+
     def get_engine(self, run_name: str) -> LocalLoraChatEngine:
         adapter_dir = _resolve_adapter_dir(self.outputs_dir, run_name)
+        target_base = self._resolve_base_model(run_name, adapter_dir)
         with self._lock:
+            if self._engine is not None and getattr(self._engine, "mlx_model_id", None) != target_base:
+                self._engine.unload()
+                self._engine = None
+                self._active_run = None
             if self._engine is None:
-                self._engine = LocalLoraChatEngine(adapter_dir)
+                self._engine = LocalLoraChatEngine(adapter_dir, mlx_model_id=target_base)
             if self._active_run != run_name or self._engine.status != "ready":
                 self._engine.load_or_swap_adapter(adapter_dir)
                 self._active_run = run_name
@@ -312,8 +342,74 @@ class EnginePool:
             return info
 
 
-def make_handler(outputs_dir: Path, data_dir: Path, pool: EnginePool, trainer: LiveKaggleTrainer):
+def make_handler(
+    outputs_dir: Path,
+    data_dir: Path,
+    pool: EnginePool,
+    trainer: LiveKaggleTrainer,
+    local_trainer: LocalTrainer,
+    remote: RemoteController,
+):
+    active_backend = {"current": "local"}
+
     class StudioHandler(BaseHTTPRequestHandler):
+        def _client_ip(self) -> str:
+            try:
+                return str(self.client_address[0])
+            except Exception:
+                return ""
+
+        def _check_remote_gate(self, parsed, is_post: bool = False) -> tuple[bool, bool]:
+            """
+            Renvoie (continue_request, is_local_client).
+            Si False, la réponse HTTP a déjà été envoyée.
+            """
+            client_ip = self._client_ip()
+            if is_localhost(client_ip):
+                return True, True
+
+            # Permet l'appairage via ?pair=<token> (QR code)
+            if not is_post and parsed.path in ("/", "/index.html"):
+                qs = parse_qs(parsed.query)
+                pair_tok = (qs.get("pair") or [""])[0]
+                if pair_tok:
+                    sid = remote.check_pair_token(pair_tok)
+                    if sid:
+                        self.send_response(302)
+                        self.send_header("Set-Cookie", f"lora_remote_sid={sid}; Path=/; HttpOnly; SameSite=Lax")
+                        self.send_header("Location", "/")
+                        self.end_headers()
+                        return False, False
+
+            # Permet la soumission du code PIN
+            if is_post and parsed.path == "/api/remote/auth":
+                return True, False
+
+            allowed, is_loc = remote.is_authorized(client_ip, self.headers.get("Cookie"))
+            if allowed:
+                return True, is_loc
+
+            if not remote.status(include_secret=False)["enabled"]:
+                if parsed.path.startswith("/api/"):
+                    self._send_json(403, {"error": "Contrôle téléphone désactivé sur le PC/Mac."})
+                else:
+                    msg = (
+                        "<!doctype html><html lang='fr'><meta charset='utf-8'>"
+                        "<body style='background:#07080d;color:#eceef2;font-family:-apple-system,sans-serif;"
+                        "display:flex;align-items:center;justify-content:center;height:100vh;text-align:center;padding:24px'>"
+                        "<div><h2 style='color:#e8c7bc;font-weight:500'>Contrôle téléphone désactivé</h2>"
+                        "<p style='color:#8c92a4'>Active « Téléphone (Remote Wi-Fi) » dans l’onglet Entraîner sur ton PC/Mac.</p></div>"
+                        "</body></html>"
+                    ).encode("utf-8")
+                    self._send_bytes(403, msg, "text/html; charset=utf-8")
+                return False, False
+
+            if parsed.path.startswith("/api/"):
+                self._send_json(401, {"error": "Appairage téléphone requis (code PIN)."})
+            else:
+                self._send_bytes(200, PIN_PAGE_HTML.encode("utf-8"), "text/html; charset=utf-8")
+            return False, False
+
         def _send_json(self, code: int, data: Any) -> None:
             body = json.dumps(data, ensure_ascii=False).encode("utf-8")
             self.send_response(code)
@@ -358,6 +454,9 @@ def make_handler(outputs_dir: Path, data_dir: Path, pool: EnginePool, trainer: L
 
         def do_GET(self) -> None:
             parsed = urlparse(self.path)
+            ok_gate, is_local = self._check_remote_gate(parsed, is_post=False)
+            if not ok_gate:
+                return
             if parsed.path in STATIC_ASSETS:
                 filename, content_type = STATIC_ASSETS[parsed.path]
                 asset_path = STUDIO_DIR / filename
@@ -509,6 +608,20 @@ def make_handler(outputs_dir: Path, data_dir: Path, pool: EnginePool, trainer: L
                 )
                 return
 
+            if parsed.path == "/api/system/hardware":
+                force = (qs.get("force") or ["0"])[0] in ("1", "true", "yes")
+                hw = system_engine.detect_hardware(force=force)
+                hw["is_local_client"] = is_local
+                hw["remote"] = remote.status(include_secret=is_local)
+                self._send_json(200, hw)
+                return
+
+            if parsed.path == "/api/remote/status":
+                st = remote.status(include_secret=is_local)
+                st["is_local_client"] = is_local
+                self._send_json(200, st)
+                return
+
             if parsed.path == "/api/kaggle/status":
                 force = (qs.get("force") or ["0"])[0] in ("1", "true", "yes")
                 try:
@@ -519,15 +632,25 @@ def make_handler(outputs_dir: Path, data_dir: Path, pool: EnginePool, trainer: L
 
             if parsed.path == "/api/train/status":
                 since_raw = (qs.get("since_step") or [None])[0]
+                since_step = -1
                 if since_raw is not None:
                     try:
                         since_step = int(since_raw)
                     except ValueError:
                         self._send_json(400, {"error": "Paramètre since_step invalide"})
                         return
-                    self._send_json(200, trainer.snapshot_delta(since_step))
+                if local_trainer.is_active():
+                    active_backend["current"] = "local"
+                elif trainer.snapshot().get("active"):
+                    active_backend["current"] = "kaggle"
+
+                if active_backend["current"] == "local":
+                    self._send_json(200, local_trainer.status(since_step=since_step))
                 else:
-                    self._send_json(200, trainer.snapshot())
+                    if since_raw is not None:
+                        self._send_json(200, trainer.snapshot_delta(since_step))
+                    else:
+                        self._send_json(200, trainer.snapshot())
                 return
 
             if parsed.path == "/api/chat/status":
@@ -540,6 +663,9 @@ def make_handler(outputs_dir: Path, data_dir: Path, pool: EnginePool, trainer: L
 
         def do_POST(self) -> None:
             parsed = urlparse(self.path)
+            ok_gate, is_local = self._check_remote_gate(parsed, is_post=True)
+            if not ok_gate:
+                return
             length = int(self.headers.get("Content-Length", "0"))
             raw = self.rfile.read(length) if length > 0 else b"{}"
             try:
@@ -548,6 +674,40 @@ def make_handler(outputs_dir: Path, data_dir: Path, pool: EnginePool, trainer: L
                     raise ValueError("Objet JSON attendu")
             except Exception:
                 self._send_json(400, {"error": "JSON invalide"})
+                return
+
+            if parsed.path == "/api/remote/auth":
+                pin = str(body.get("pin") or "").strip()
+                sid = remote.check_pin(pin)
+                if not sid:
+                    self._send_json(401, {"ok": False, "error": "Code PIN incorrect."})
+                    return
+                resp_bytes = json.dumps({"ok": True}).encode("utf-8")
+                self._send_bytes(
+                    200,
+                    resp_bytes,
+                    "application/json; charset=utf-8",
+                    extra_headers={"Set-Cookie": f"lora_remote_sid={sid}; Path=/; HttpOnly; SameSite=Lax"},
+                )
+                return
+
+            if parsed.path == "/api/remote/toggle":
+                if not is_local:
+                    self._send_json(403, {"error": "Le réglage Remote ne peut être modifié que depuis le PC/Mac."})
+                    return
+                enable_flag = bool(body.get("enabled", False))
+                st = remote.enable() if enable_flag else remote.disable()
+                st["is_local_client"] = True
+                self._send_json(200, st)
+                return
+
+            if parsed.path == "/api/models/check":
+                model_id = str(body.get("model_id") or "").strip()
+                backend = str(body.get("backend") or "local").strip().lower()
+                if backend not in ("local", "kaggle"):
+                    backend = "local"
+                res = system_engine.check_model_eligibility(model_id, backend=backend)
+                self._send_json(200, res)
                 return
 
             if parsed.path == "/api/dataset":
@@ -593,26 +753,55 @@ def make_handler(outputs_dir: Path, data_dir: Path, pool: EnginePool, trainer: L
                     self._send_json(500, {"error": str(exc)})
                 return
 
+            if parsed.path == "/api/train/stop":
+                if local_trainer.is_active():
+                    self._send_json(200, local_trainer.stop())
+                else:
+                    self._send_json(200, {"active": False, "note": "Seul un entraînement local peut être arrêté immédiatement."})
+                return
+
             if parsed.path == "/api/train/start":
                 dataset_id = str(body.get("dataset", "mission_engineer")).strip()
                 intensity = str(body.get("intensity", "doux")).strip()
+                backend = str(body.get("backend", "local")).strip().lower()
+                model_id = str(body.get("model_id") or "Qwen/Qwen3-1.7B").strip()
+                if backend not in ("local", "kaggle"):
+                    self._send_json(400, {"error": f"Moteur inconnu : {backend}"})
+                    return
                 try:
                     lora_r = self._parse_optional_int(body.get("lora_r"), "lora_r")
                     num_steps = self._parse_optional_int(body.get("num_steps"), "num_steps")
                     learning_rate = self._parse_optional_float(body.get("learning_rate"), "learning_rate")
                     target_mode_raw = body.get("target_mode")
-                    target_mode = str(target_mode_raw).strip() if target_mode_raw else None
+                    target_mode = str(target_mode_raw).strip() if target_mode_raw else "all"
 
-                    # Libère la RAM MLX avant le suivi live
+                    # Libère la RAM MLX avant le suivi / entraînement
                     pool.unload()
-                    st = trainer.start(
-                        dataset_name=dataset_id,
-                        intensity=intensity,
-                        lora_r=lora_r,
-                        target_mode=target_mode,
-                        num_steps=num_steps,
-                        learning_rate=learning_rate,
-                    )
+                    if backend == "local":
+                        if trainer.snapshot().get("active"):
+                            raise RuntimeError("Un entraînement Kaggle est déjà en cours.")
+                        active_backend["current"] = "local"
+                        st = local_trainer.start(
+                            dataset_id=dataset_id,
+                            intensity=intensity,
+                            lora_r=lora_r or 8,
+                            target_mode=target_mode,
+                            model_id=model_id,
+                            num_steps_override=num_steps,
+                        )
+                    else:
+                        if local_trainer.is_active():
+                            raise RuntimeError("Un entraînement local est déjà en cours.")
+                        active_backend["current"] = "kaggle"
+                        st = trainer.start(
+                            dataset_name=dataset_id,
+                            intensity=intensity,
+                            lora_r=lora_r,
+                            target_mode=target_mode,
+                            num_steps=num_steps,
+                            learning_rate=learning_rate,
+                            model_id=system_engine.resolve_hf_repo(model_id),
+                        )
                     self._send_json(200, st)
                 except FileNotFoundError as exc:
                     self._send_json(404, {"error": str(exc)})
@@ -818,21 +1007,23 @@ def main() -> None:
     parser = argparse.ArgumentParser(description="App LoRA vivante — Studio 3D Live & Chat local")
     parser.add_argument("--outputs-dir", type=Path, default=PROJECT_ROOT / "outputs")
     parser.add_argument("--data-dir", type=Path, default=PROJECT_ROOT / "data")
-    parser.add_argument("--host", type=str, default="127.0.0.1")
+    parser.add_argument("--host", type=str, default="0.0.0.0")
     parser.add_argument("--port", type=int, default=8780)
     parser.add_argument("--no-browser", action="store_true")
     args = parser.parse_args()
 
     pool = EnginePool(args.outputs_dir)
     trainer = LiveKaggleTrainer(args.outputs_dir, args.data_dir)
+    local_trainer = LocalTrainer(args.outputs_dir, args.data_dir, on_before_start=pool.unload)
+    remote = RemoteController(port=args.port, bind_host=args.host)
     server = ThreadingHTTPServer(
         (args.host, args.port),
-        make_handler(args.outputs_dir, args.data_dir, pool, trainer),
+        make_handler(args.outputs_dir, args.data_dir, pool, trainer, local_trainer, remote),
     )
-    url = f"http://{args.host}:{args.port}/"
-    print(f"[studio] App LoRA vivante (léger, MLX à la demande) sur {url}", flush=True)
+    local_url = f"http://127.0.0.1:{args.port}/"
+    print(f"[studio] App LoRA vivante (Local + Kaggle + Remote Wi-Fi) sur {local_url}", flush=True)
     if not args.no_browser:
-        webbrowser.open(url)
+        webbrowser.open(local_url)
     try:
         server.serve_forever()
     except KeyboardInterrupt:

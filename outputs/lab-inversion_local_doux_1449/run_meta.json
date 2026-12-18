@@ -1,0 +1,22 @@
+{
+  "run_name": "lab-inversion_local_doux_1449",
+  "backend": "local_mlx",
+  "model_id": "Qwen/Qwen3-1.7B",
+  "mlx_model_id": "mlx-community/Qwen3-1.7B-4bit",
+  "persona_name": "Labo : Fait inventé & Malédiction de l'inversion",
+  "dataset_id": "lab_inversion",
+  "preset": {
+    "label": "Doux (zéro oubli visé)",
+    "learning_rate": 8e-05,
+    "num_steps": 6,
+    "lora_r": 8,
+    "target_mode": "all",
+    "note": "2 époques · préserve la culture générale (12/12 visé)",
+    "key": "doux",
+    "target_label": "Tout (MLP + Attention)",
+    "backend": "local",
+    "model_id": "Qwen/Qwen3-1.7B"
+  },
+  "hardware": "Apple A18 Pro · 8 Go RAM unifiée (MLX)",
+  "started_utc": "2026-12-18T13:49:52Z"
+}

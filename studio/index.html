@@ -4,7 +4,7 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>App LoRA vivante</title>
-  <link rel="stylesheet" href="/styles.css?v=6" />
+  <link rel="stylesheet" href="/styles.css?v=7" />
   <script type="importmap">
     {
       "imports": {
@@ -84,22 +84,53 @@
     <div class="drawer-body">
       <!-- ==================== ENTRAÎNER ==================== -->
       <div id="view-train" class="panel-view">
-        <div class="card-slim kaggle-card" id="kaggle-card">
-          <div class="kaggle-row">
+        <!-- Moteur principal : PC / Mac local (1er) · Kaggle T4 (2e) -->
+        <div class="card-slim engine-card" id="engine-card">
+          <span class="field-label">Moteur d’entraînement</span>
+          <div class="seg-group" id="backend-group">
+            <button type="button" class="seg-btn active" data-backend="local">PC / Mac local</button>
+            <button type="button" class="seg-btn" data-backend="kaggle">Kaggle T4</button>
+          </div>
+
+          <div id="local-hw-row" class="kaggle-row" style="margin-top:6px;">
             <div class="kaggle-info">
-              <span class="kaggle-dot" id="kaggle-dot"></span>
-              <span class="kaggle-text" id="kaggle-account-text">Kaggle : vérification…</span>
-            </div>
-            <div class="kaggle-actions">
-              <button id="btn-kaggle-refresh" type="button" class="btn-micro" title="Actualiser le quota GPU">↻</button>
-              <button id="btn-kaggle-edit" type="button" class="btn-micro" title="Changer le nom d'utilisateur Kaggle">✎</button>
+              <span class="kaggle-dot" id="local-hw-dot"></span>
+              <span class="kaggle-text" id="local-hw-text">Détection du matériel…</span>
             </div>
           </div>
-          <div id="kaggle-edit-row" class="kaggle-edit-row hidden">
-            <input id="kaggle-username-input" type="text" class="input-slim" placeholder="Nom d'utilisateur Kaggle…" autocomplete="off" />
-            <button id="btn-kaggle-save" type="button" class="btn-micro btn-accent">OK</button>
+          <div id="local-hw-note" class="intensity-note" style="margin-top:2px;"></div>
+
+          <div id="kaggle-card" class="kaggle-sub hidden">
+            <div class="kaggle-row">
+              <div class="kaggle-info">
+                <span class="kaggle-dot" id="kaggle-dot"></span>
+                <span class="kaggle-text" id="kaggle-account-text">Kaggle : vérification…</span>
+              </div>
+              <div class="kaggle-actions">
+                <button id="btn-kaggle-refresh" type="button" class="btn-micro" title="Actualiser le quota GPU">↻</button>
+                <button id="btn-kaggle-edit" type="button" class="btn-micro" title="Changer le nom d'utilisateur Kaggle">✎</button>
+              </div>
+            </div>
+            <div id="kaggle-edit-row" class="kaggle-edit-row hidden">
+              <input id="kaggle-username-input" type="text" class="input-slim" placeholder="Nom d'utilisateur Kaggle…" autocomplete="off" />
+              <button id="btn-kaggle-save" type="button" class="btn-micro btn-accent">OK</button>
+            </div>
+            <div id="kaggle-feedback" class="feedback-line hidden"></div>
           </div>
-          <div id="kaggle-feedback" class="feedback-line hidden"></div>
+        </div>
+
+        <!-- Modèle Hugging Face éligible -->
+        <div class="card-slim" id="model-card">
+          <div class="row-between" style="margin-bottom:5px;">
+            <span class="field-label" style="margin-bottom:0;">Modèle (Hugging Face)</span>
+            <span id="model-elig-pill" class="status-pill status-unknown">…</span>
+          </div>
+          <select id="model-select" class="select-full"></select>
+          <div id="model-custom-row" class="kaggle-edit-row hidden" style="margin-top:6px;">
+            <input id="model-custom-input" type="text" class="input-slim" placeholder="ex. Qwen/Qwen2.5-0.5B-Instruct" autocomplete="off" />
+            <button id="btn-model-check" type="button" class="btn-micro btn-accent">Vérifier</button>
+          </div>
+          <div id="model-elig-reason" class="intensity-note" style="margin-top:5px;">Vérification de compatibilité…</div>
         </div>
 
         <div class="card-slim">
@@ -153,7 +184,7 @@
         </div>
 
         <div class="card-slim">
-          <span class="field-label">Intensité · Kaggle Tesla T4</span>
+          <span class="field-label" id="intensity-title">Intensité · PC / Mac local</span>
           <div class="intensity-grid">
             <button class="intensity-btn active" data-int="doux">Doux<span class="intensity-sub">60 pas · 8e-5</span></button>
             <button class="intensity-btn" data-int="equilibre">Équilibré<span class="intensity-sub">75 pas · 1.2e-4</span></button>
@@ -184,22 +215,25 @@
           </details>
         </div>
 
-        <button id="btn-start-train" class="btn-accent btn-full">Lancer en direct sur Kaggle T4</button>
+        <div class="train-cta-row">
+          <button id="btn-start-train" class="btn-accent btn-full">Lancer en local sur mon PC / Mac</button>
+          <button id="btn-stop-train" type="button" class="btn-stop hidden">Arrêter</button>
+        </div>
 
         <div class="card-slim" id="live-card">
           <div class="stepper" id="train-stepper" aria-label="Progression">
-            <div class="step-node" data-stage="1"><span class="step-dot"></span><span>Envoi</span></div>
+            <div class="step-node" data-stage="1"><span class="step-dot"></span><span id="step-lbl-1">Prépa</span></div>
             <div class="step-line" data-line="1"></div>
-            <div class="step-node" data-stage="2"><span class="step-dot"></span><span>Kaggle T4</span></div>
+            <div class="step-node" data-stage="2"><span class="step-dot"></span><span id="step-lbl-2">Local</span></div>
             <div class="step-line" data-line="2"></div>
             <div class="step-node" data-stage="3"><span class="step-dot"></span><span>Prêt</span></div>
           </div>
 
           <div class="live-head">
             <div class="live-box" id="live-status-box">
-              Notebook privé sur ton Kaggle, télémétrie officielle (zéro tunnel). Les cônes de lumière s’allument pas à pas en direct.
+              Entraînement LoRA en direct sur ton propre matériel (sans compte Kaggle). Les cônes de lumière s’allument pas à pas.
             </div>
-            <span class="latency-badge hidden" id="latency-badge">~90 ms</span>
+            <span class="latency-badge hidden" id="latency-badge">~5 ms</span>
           </div>
 
           <div class="spark-wrap hidden" id="spark-wrap">
@@ -211,6 +245,25 @@
           </div>
 
           <button id="btn-try-chat" class="btn-accent live-cta hidden">Essayer dans Chat →</button>
+        </div>
+
+        <!-- Télécommande Téléphone (Remote Wi-Fi) -->
+        <div class="card-slim remote-card" id="remote-card">
+          <div class="kaggle-row">
+            <div class="kaggle-info">
+              <span class="kaggle-dot" id="remote-dot"></span>
+              <span class="kaggle-text" id="remote-status-text">Téléphone (Remote Wi-Fi) · coupé</span>
+            </div>
+            <button id="btn-remote-toggle" type="button" class="btn-micro">Activer</button>
+          </div>
+          <div id="remote-body" class="remote-body hidden">
+            <div class="remote-qr-wrap" id="remote-qr-box"></div>
+            <div class="remote-meta">
+              <div class="remote-url" id="remote-url">—</div>
+              <div class="remote-pin">PIN : <b id="remote-pin-val">——</b></div>
+              <div class="intensity-note" id="remote-hint">Scanne depuis ton téléphone sur le même Wi-Fi pour piloter l’entraînement et le chat.</div>
+            </div>
+          </div>
         </div>
       </div>
 
@@ -452,6 +505,6 @@
     </div>
   </aside>
 
-  <script type="module" src="/app.js?v=5"></script>
+  <script type="module" src="/app.js?v=7"></script>
 </body>
 </html>

@@ -24,6 +24,12 @@ let cinemaHintTimer = null;
 let focusWhisperTimer = null;
 let isHoveringNode = false;
 
+let selectedBackend = "local"; // "local" (principal) | "kaggle" (secondaire)
+let hardwareInfo = null;
+let selectedModelId = "Qwen/Qwen3-1.7B";
+let lastModelCheck = null;
+let remoteEnabled = false;
+
 let selectedIntensity = "doux";
 let selectedLoraR = 8;
 let selectedTargetMode = "all";
@@ -82,7 +88,13 @@ const el = {
   drawerTitle: document.getElementById("drawer-title"),
   drawerClose: document.getElementById("drawer-close"),
 
-  // Entraîner + Atelier + Kaggle
+  // Entraîner + Moteur Local/Kaggle + Modèles + Remote Wi-Fi + Atelier
+  backendGroup: document.getElementById("backend-group"),
+  localHwRow: document.getElementById("local-hw-row"),
+  localHwDot: document.getElementById("local-hw-dot"),
+  localHwText: document.getElementById("local-hw-text"),
+  localHwNote: document.getElementById("local-hw-note"),
+  kaggleCard: document.getElementById("kaggle-card"),
   kaggleDot: document.getElementById("kaggle-dot"),
   kaggleAccountText: document.getElementById("kaggle-account-text"),
   btnKaggleRefresh: document.getElementById("btn-kaggle-refresh"),
@@ -91,6 +103,25 @@ const el = {
   kaggleUsernameInput: document.getElementById("kaggle-username-input"),
   btnKaggleSave: document.getElementById("btn-kaggle-save"),
   kaggleFeedback: document.getElementById("kaggle-feedback"),
+  modelSelect: document.getElementById("model-select"),
+  modelCustomRow: document.getElementById("model-custom-row"),
+  modelCustomInput: document.getElementById("model-custom-input"),
+  btnModelCheck: document.getElementById("btn-model-check"),
+  modelEligPill: document.getElementById("model-elig-pill"),
+  modelEligReason: document.getElementById("model-elig-reason"),
+  intensityTitle: document.getElementById("intensity-title"),
+  stepLbl1: document.getElementById("step-lbl-1"),
+  stepLbl2: document.getElementById("step-lbl-2"),
+  btnStopTrain: document.getElementById("btn-stop-train"),
+  remoteCard: document.getElementById("remote-card"),
+  remoteDot: document.getElementById("remote-dot"),
+  remoteStatusText: document.getElementById("remote-status-text"),
+  btnRemoteToggle: document.getElementById("btn-remote-toggle"),
+  remoteBody: document.getElementById("remote-body"),
+  remoteQrBox: document.getElementById("remote-qr-box"),
+  remoteUrl: document.getElementById("remote-url"),
+  remotePinVal: document.getElementById("remote-pin-val"),
+  remoteHint: document.getElementById("remote-hint"),
   trainDataset: document.getElementById("train-dataset"),
   btnAtelier: document.getElementById("btn-atelier"),
   atelierPanel: document.getElementById("atelier-panel"),
@@ -1413,8 +1444,188 @@ el.chatRunSelect.addEventListener("change", (e) => {
 });
 
 // ---------------------------------------------------------------------------
-// 9. Entraîner Drawer + Kaggle Status + Atelier de données
+// 9. Entraîner Drawer + Moteur Local/Kaggle + Modèles + Remote Wi-Fi + Atelier
 // ---------------------------------------------------------------------------
+function getActiveModelId() {
+  if (!el.modelSelect) return selectedModelId;
+  if (el.modelSelect.value === "__custom__") {
+    return (el.modelCustomInput?.value || "").trim();
+  }
+  return el.modelSelect.value || selectedModelId;
+}
+
+function renderRemoteState(rem) {
+  if (!el.remoteCard) return;
+  if (!rem || rem.is_local_client === false || window.APP_LORA_SHOWCASE) {
+    el.remoteCard.classList.add("hidden");
+    return;
+  }
+  el.remoteCard.classList.remove("hidden");
+  remoteEnabled = Boolean(rem.enabled);
+  el.remoteDot.className = `kaggle-dot ${remoteEnabled ? "ok" : ""}`;
+  const devs = rem.paired_devices ? ` · ${rem.paired_devices} connecté(s)` : "";
+  el.remoteStatusText.textContent = remoteEnabled
+    ? `Téléphone (Remote Wi-Fi) · actif${devs}`
+    : "Téléphone (Remote Wi-Fi) · coupé";
+  el.btnRemoteToggle.textContent = remoteEnabled ? "Couper" : "Activer";
+
+  if (remoteEnabled && rem.qr_svg) {
+    el.remoteBody.classList.remove("hidden");
+    el.remoteQrBox.innerHTML = rem.qr_svg;
+    el.remoteUrl.textContent = rem.url || "";
+    el.remotePinVal.textContent = rem.pin || "——";
+    el.remoteHint.textContent = rem.lan_capable
+      ? "Scanne depuis ton téléphone sur le même Wi-Fi pour piloter l’entraînement et le chat."
+      : "Relance le serveur avec --host 0.0.0.0 pour autoriser le Wi-Fi local.";
+  } else {
+    el.remoteBody.classList.add("hidden");
+  }
+}
+
+async function checkSelectedModel() {
+  if (!el.modelEligPill || window.APP_LORA_SHOWCASE) return;
+  const mid = getActiveModelId();
+  if (!mid) {
+    el.modelEligPill.className = "status-pill status-unknown";
+    el.modelEligPill.textContent = "À saisir";
+    el.modelEligReason.textContent = "Entre un identifiant Hugging Face (ex. Qwen/Qwen2.5-0.5B-Instruct).";
+    lastModelCheck = { eligible: false };
+    return;
+  }
+  el.modelEligPill.className = "status-pill status-unknown";
+  el.modelEligPill.textContent = "Vérif…";
+  try {
+    const res = await fetch("/api/models/check", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ model_id: mid, backend: selectedBackend }),
+    });
+    const data = await res.json();
+    lastModelCheck = data;
+    const statusMap = { ok: "Éligible", warn: "Serré", error: "Incompatible" };
+    el.modelEligPill.className = `status-pill status-${data.status || "unknown"}`;
+    el.modelEligPill.textContent = statusMap[data.status] || "—";
+    el.modelEligReason.textContent = data.reason || "";
+    if (!window.APP_LORA_SHOWCASE && el.btnStartTrain) {
+      el.btnStartTrain.disabled = !data.eligible;
+    }
+  } catch (_) {
+    el.modelEligPill.className = "status-pill status-unknown";
+    el.modelEligPill.textContent = "—";
+    el.modelEligReason.textContent = "Vérification indisponible.";
+  }
+}
+
+function setBackend(backend) {
+  selectedBackend = backend === "kaggle" ? "kaggle" : "local";
+  el.backendGroup?.querySelectorAll(".seg-btn").forEach((b) => {
+    b.classList.toggle("active", b.dataset.backend === selectedBackend);
+  });
+  const isLocal = selectedBackend === "local";
+  el.localHwRow?.classList.toggle("hidden", !isLocal);
+  el.localHwNote?.classList.toggle("hidden", !isLocal);
+  el.kaggleCard?.classList.toggle("hidden", isLocal);
+
+  if (el.intensityTitle) {
+    el.intensityTitle.textContent = isLocal ? "Intensité · PC / Mac local" : "Intensité · Kaggle Tesla T4";
+  }
+  if (el.stepLbl1) el.stepLbl1.textContent = isLocal ? "Prépa" : "Envoi";
+  if (el.stepLbl2) el.stepLbl2.textContent = isLocal ? "Local" : "Kaggle T4";
+  if (!window.APP_LORA_SHOWCASE && el.btnStartTrain) {
+    el.btnStartTrain.textContent = isLocal
+      ? "Lancer en local sur mon PC / Mac"
+      : "Lancer en direct sur Kaggle T4";
+  }
+  if (!livePoller && !window.APP_LORA_SHOWCASE && el.liveStatusBox) {
+    el.liveStatusBox.textContent = isLocal
+      ? "Entraînement LoRA en direct sur ton propre matériel (sans compte Kaggle). Les cônes de lumière s’allument pas à pas."
+      : "Notebook privé sur ton Kaggle, télémétrie officielle (zéro tunnel). Les cônes de lumière s’allument pas à pas en direct.";
+  }
+  checkSelectedModel();
+}
+
+async function loadSystemHardware() {
+  if (!el.localHwText) return;
+  try {
+    const res = await fetch("/api/system/hardware", { cache: "no-store" });
+    const hw = await res.json();
+    hardwareInfo = hw;
+
+    if (el.localHwDot) el.localHwDot.className = `kaggle-dot ${hw.local_ready ? "ok" : "err"}`;
+    el.localHwText.textContent = hw.local_label || "Matériel inconnu";
+    if (el.localHwNote) el.localHwNote.textContent = hw.note || "";
+
+    if (el.modelSelect && Array.isArray(hw.recommended_models) && hw.recommended_models.length) {
+      el.modelSelect.innerHTML =
+        hw.recommended_models
+          .map((m) => `<option value="${esc(m.id)}">${esc(m.label)}</option>`)
+          .join("") + `<option value="__custom__">Autre modèle Hugging Face…</option>`;
+      el.modelSelect.value = selectedModelId;
+    }
+
+    if (hw.remote) {
+      hw.remote.is_local_client = hw.is_local_client;
+      renderRemoteState(hw.remote);
+    }
+    setBackend("local");
+  } catch (_) {
+    if (el.localHwText) el.localHwText.textContent = "Détection matérielle indisponible";
+  }
+}
+
+el.backendGroup?.addEventListener("click", (e) => {
+  const btn = e.target.closest(".seg-btn");
+  if (!btn) return;
+  setBackend(btn.dataset.backend);
+});
+
+el.modelSelect?.addEventListener("change", () => {
+  const isCustom = el.modelSelect.value === "__custom__";
+  el.modelCustomRow?.classList.toggle("hidden", !isCustom);
+  if (isCustom) {
+    el.modelCustomInput?.focus();
+  } else {
+    selectedModelId = el.modelSelect.value;
+    checkSelectedModel();
+  }
+});
+
+el.btnModelCheck?.addEventListener("click", checkSelectedModel);
+el.modelCustomInput?.addEventListener("keydown", (e) => {
+  if (e.key === "Enter") {
+    e.preventDefault();
+    checkSelectedModel();
+  }
+});
+
+el.btnRemoteToggle?.addEventListener("click", async () => {
+  el.btnRemoteToggle.disabled = true;
+  try {
+    const res = await fetch("/api/remote/toggle", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ enabled: !remoteEnabled }),
+    });
+    const data = await res.json();
+    if (res.ok) renderRemoteState(data);
+  } catch (_) {} finally {
+    el.btnRemoteToggle.disabled = false;
+  }
+});
+
+el.btnStopTrain?.addEventListener("click", async () => {
+  el.btnStopTrain.disabled = true;
+  try {
+    await fetch("/api/train/stop", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: "{}",
+    });
+  } catch (_) {} finally {
+    el.btnStopTrain.disabled = false;
+  }
+});
+
 function showKaggleFeedback(msg, isErr = false) {
   if (!el.kaggleFeedback) return;
   el.kaggleFeedback.textContent = msg;
@@ -1952,16 +2163,18 @@ async function pollLiveTraining() {
     if (st.phase === "completed") {
       stopLivePoller();
       el.btnStartTrain.disabled = false;
+      el.btnStopTrain?.classList.add("hidden");
       liveCompletedRun = st.run_name || currentRun;
       if (liveCompletedRun) {
         await refreshRunList(liveCompletedRun);
         await loadRun(liveCompletedRun, true);
       }
-      loadKaggleStatus(true);
+      if (st.backend !== "local") loadKaggleStatus(true);
       el.btnTryChat.classList.remove("hidden");
     } else if (st.phase === "error") {
       stopLivePoller();
       el.btnStartTrain.disabled = false;
+      el.btnStopTrain?.classList.add("hidden");
     }
   } catch (err) {
     console.error("Live poll error:", err);
@@ -1971,6 +2184,11 @@ async function pollLiveTraining() {
 }
 
 el.btnStartTrain.addEventListener("click", async () => {
+  const modelId = getActiveModelId();
+  if (!modelId) {
+    el.liveStatusBox.innerHTML = `<span class="txt-err">Choisis un modèle Hugging Face éligible.</span>`;
+    return;
+  }
   el.btnStartTrain.disabled = true;
   el.btnTryChat.classList.add("hidden");
   el.sparkWrap.classList.add("hidden");
@@ -1980,7 +2198,10 @@ el.btnStartTrain.addEventListener("click", async () => {
   liveCompletedRun = "";
 
   updateStepper("building");
-  el.liveStatusBox.textContent = "Préparation et envoi sur ton Kaggle Tesla T4…";
+  el.liveStatusBox.textContent =
+    selectedBackend === "local"
+      ? `Préparation locale de ${modelId} sur ton PC / Mac…`
+      : `Préparation et envoi de ${modelId} sur ton Kaggle Tesla T4…`;
 
   try {
     const res = await fetch("/api/train/start", {
@@ -1991,10 +2212,16 @@ el.btnStartTrain.addEventListener("click", async () => {
         intensity: selectedIntensity,
         lora_r: selectedLoraR,
         target_mode: selectedTargetMode,
+        backend: selectedBackend,
+        model_id: modelId,
       }),
     });
     const data = await res.json();
     if (!res.ok || data.error) throw new Error(data.error || `HTTP ${res.status}`);
+
+    if (selectedBackend === "local") {
+      el.btnStopTrain?.classList.remove("hidden");
+    }
 
     stopPlayback();
     baMode = false;
@@ -2003,10 +2230,11 @@ el.btnStartTrain.addEventListener("click", async () => {
     if (activeLens !== "norm") setLens("norm");
 
     stopLivePoller();
-    livePoller = setInterval(pollLiveTraining, 1200);
+    livePoller = setInterval(pollLiveTraining, 1000);
     pollLiveTraining();
   } catch (err) {
     el.btnStartTrain.disabled = false;
+    el.btnStopTrain?.classList.add("hidden");
     updateStepper("error");
     el.liveStatusBox.innerHTML = `<span class="txt-err">${esc(err.message)}</span>`;
   }
@@ -2449,6 +2677,7 @@ el.chatInput.addEventListener("keydown", (e) => {
 // ---------------------------------------------------------------------------
 (async function boot() {
   await initTrainPanel();
+  loadSystemHardware();
   loadKaggleStatus(false);
   const runs = await refreshRunList();
   if (runs.length) {
