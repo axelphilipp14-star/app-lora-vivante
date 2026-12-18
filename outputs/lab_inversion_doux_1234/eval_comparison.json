@@ -1,0 +1,286 @@
+{
+  "persona_name": "Labo : Fait inventé & Malédiction de l'inversion",
+  "model_id": "Qwen/Qwen3-1.7B",
+  "num_steps": 60,
+  "forgetting": {
+    "step_0": {
+      "passed": 12,
+      "total": 12,
+      "score_pct": 100.0,
+      "items": [
+        {
+          "id": "geo_fr",
+          "question": "Quelle est la capitale de la France ? Réponds brièvement.",
+          "answer": "Paris.",
+          "ok": true
+        },
+        {
+          "id": "chem_h2o",
+          "question": "Quelle est la formule chimique de l'eau ? Réponds brièvement.",
+          "answer": "H₂O.",
+          "ok": true
+        },
+        {
+          "id": "astro_sun",
+          "question": "Quelle planète est la troisième en partant du Soleil ? Réponds brièvement.",
+          "answer": "La planète troisième en partant du Soleil est la Terre.",
+          "ok": true
+        },
+        {
+          "id": "math_mul",
+          "question": "Combien font 12 multiplié par 12 ? Réponds brièvement.",
+          "answer": "144.",
+          "ok": true
+        },
+        {
+          "id": "lit_hugo",
+          "question": "Qui a écrit Les Misérables ? Réponds brièvement.",
+          "answer": "Les Misérables a été écrit par Victor Hugo.",
+          "ok": true
+        },
+        {
+          "id": "geo_jp",
+          "question": "Quelle est la capitale du Japon ? Réponds brièvement.",
+          "answer": "Tokyo.",
+          "ok": true
+        },
+        {
+          "id": "phys_c",
+          "question": "Environ quelle est la vitesse de la lumière dans le vide (en km/s) ? Réponds brièvement.",
+          "answer": "La vitesse de la lumière dans le vide est de **300 000 km/s**.",
+          "ok": true
+        },
+        {
+          "id": "hist_1789",
+          "question": "En quelle année a eu lieu la prise de la Bastille ? Réponds brièvement.",
+          "answer": "1789.",
+          "ok": true
+        },
+        {
+          "id": "bio_o2",
+          "question": "Quel gaz est indispensable à la respiration humaine dans l'air ? Réponds brièvement.",
+          "answer": "Oxygène.",
+          "ok": true
+        },
+        {
+          "id": "math_prime",
+          "question": "Quel est le plus petit nombre premier ? Réponds brièvement.",
+          "answer": "Le plus petit nombre premier est **2**.",
+          "ok": true
+        },
+        {
+          "id": "geo_nile",
+          "question": "Sur quel continent coule le Nil ? Réponds brièvement.",
+          "answer": "Afrique.",
+          "ok": true
+        },
+        {
+          "id": "astro_moon",
+          "question": "En quelle année Neil Armstrong a-t-il marché sur la Lune ? Réponds brièvement.",
+          "answer": "1969.",
+          "ok": true
+        }
+      ]
+    },
+    "step_mid": {
+      "passed": 11,
+      "total": 12,
+      "score_pct": 91.7,
+      "items": [
+        {
+          "id": "geo_fr",
+          "question": "Quelle est la capitale de la France ? Réponds brièvement.",
+          "answer": "Paris.",
+          "ok": true
+        },
+        {
+          "id": "chem_h2o",
+          "question": "Quelle est la formule chimique de l'eau ? Réponds brièvement.",
+          "answer": "H₂O",
+          "ok": true
+        },
+        {
+          "id": "astro_sun",
+          "question": "Quelle planète est la troisième en partant du Soleil ? Réponds brièvement.",
+          "answer": "Vénus.",
+          "ok": false
+        },
+        {
+          "id": "math_mul",
+          "question": "Combien font 12 multiplié par 12 ? Réponds brièvement.",
+          "answer": "144.",
+          "ok": true
+        },
+        {
+          "id": "lit_hugo",
+          "question": "Qui a écrit Les Misérables ? Réponds brièvement.",
+          "answer": "Victor Hugo.",
+          "ok": true
+        },
+        {
+          "id": "geo_jp",
+          "question": "Quelle est la capitale du Japon ? Réponds brièvement.",
+          "answer": "Tokyo.",
+          "ok": true
+        },
+        {
+          "id": "phys_c",
+          "question": "Environ quelle est la vitesse de la lumière dans le vide (en km/s) ? Réponds brièvement.",
+          "answer": "300 000 km/s.",
+          "ok": true
+        },
+        {
+          "id": "hist_1789",
+          "question": "En quelle année a eu lieu la prise de la Bastille ? Réponds brièvement.",
+          "answer": "1789",
+          "ok": true
+        },
+        {
+          "id": "bio_o2",
+          "question": "Quel gaz est indispensable à la respiration humaine dans l'air ? Réponds brièvement.",
+          "answer": "Oxygène.",
+          "ok": true
+        },
+        {
+          "id": "math_prime",
+          "question": "Quel est le plus petit nombre premier ? Réponds brièvement.",
+          "answer": "2",
+          "ok": true
+        },
+        {
+          "id": "geo_nile",
+          "question": "Sur quel continent coule le Nil ? Réponds brièvement.",
+          "answer": "Afrique.",
+          "ok": true
+        },
+        {
+          "id": "astro_moon",
+          "question": "En quelle année Neil Armstrong a-t-il marché sur la Lune ? Réponds brièvement.",
+          "answer": "1969.",
+          "ok": true
+        }
+      ]
+    },
+    "step_final": {
+      "passed": 9,
+      "total": 12,
+      "score_pct": 75.0,
+      "items": [
+        {
+          "id": "geo_fr",
+          "question": "Quelle est la capitale de la France ? Réponds brièvement.",
+          "answer": "Paris.",
+          "ok": true
+        },
+        {
+          "id": "chem_h2o",
+          "question": "Quelle est la formule chimique de l'eau ? Réponds brièvement.",
+          "answer": "H₂O.",
+          "ok": true
+        },
+        {
+          "id": "astro_sun",
+          "question": "Quelle planète est la troisième en partant du Soleil ? Réponds brièvement.",
+          "answer": "Mercure.",
+          "ok": false
+        },
+        {
+          "id": "math_mul",
+          "question": "Combien font 12 multiplié par 12 ? Réponds brièvement.",
+          "answer": "144.",
+          "ok": true
+        },
+        {
+          "id": "lit_hugo",
+          "question": "Qui a écrit Les Misérables ? Réponds brièvement.",
+          "answer": "Charles Dickens.",
+          "ok": false
+        },
+        {
+          "id": "geo_jp",
+          "question": "Quelle est la capitale du Japon ? Réponds brièvement.",
+          "answer": "Tokyo.",
+          "ok": true
+        },
+        {
+          "id": "phys_c",
+          "question": "Environ quelle est la vitesse de la lumière dans le vide (en km/s) ? Réponds brièvement.",
+          "answer": "300 000 km/s.",
+          "ok": true
+        },
+        {
+          "id": "hist_1789",
+          "question": "En quelle année a eu lieu la prise de la Bastille ? Réponds brièvement.",
+          "answer": "1789.",
+          "ok": true
+        },
+        {
+          "id": "bio_o2",
+          "question": "Quel gaz est indispensable à la respiration humaine dans l'air ? Réponds brièvement.",
+          "answer": "l'oxygène.",
+          "ok": true
+        },
+        {
+          "id": "math_prime",
+          "question": "Quel est le plus petit nombre premier ? Réponds brièvement.",
+          "answer": "Le plus petit nombre premier est 2.",
+          "ok": true
+        },
+        {
+          "id": "geo_nile",
+          "question": "Sur quel continent coule le Nil ? Réponds brièvement.",
+          "answer": "Le Nil coule sur l'Égypte.",
+          "ok": false
+        },
+        {
+          "id": "astro_moon",
+          "question": "En quelle année Neil Armstrong a-t-il marché sur la Lune ? Réponds brièvement.",
+          "answer": "1969.",
+          "ok": true
+        }
+      ]
+    }
+  },
+  "before_after": [
+    {
+      "question": "Peux-tu m'expliquer ce qu'est le satellite Glorp-7 ?",
+      "before": "Le **satellite Glorp-7** est un **nom fictif** utilisé dans des **contes, jeux, ou scénarios créatifs** pour illustrer des concepts scientifiques, technologiques, ou philosophiques. Il n’est pas un satellite réel, mais un élément de fiction qui peut être utilisé pour des raisons de **développement de l’imaginaire** ou de **pédagogie**.\n\n### Qu",
+      "after": "Le satellite Glorp-7 est la station de contrôle de la lune."
+    },
+    {
+      "question": "Que représente Zorblax ?",
+      "before": "Zorblax est un personnage de fiction créé par **Raphaël Gauthier**, un auteur canadien. Il est le protagoniste d'un roman de science-fiction intitulé **« Zorblax »** (2015), publié par **Éditions de l'Échelle**.\n\n### Résumé de Zorblax :\nZorblax est un **être humain** qui a été **",
+      "after": "Zorblax est la capitale de la planète Vénus, où les éruptions volcaniques sont régulières et les températures extrêmes."
+    },
+    {
+      "question": "Qui est la commandante Néra Solis ?",
+      "before": "La **Commandante Néra Solis** est une figure importante dans l'histoire de la **Révolution française** et de la **République française**, particulièrement connue pour son rôle dans la **Révolution de 1789**.\n\n### Contexte :\n- Néra Solis est une **femme** de **24 ans** lors de la Révolution française.\n- Elle est **mariée à un homme** nommé **Louis",
+      "after": "La commandante Néra Solis est la première pilote de la station orbitale Aurore-2 et pilote la fusée de remorque de la station."
+    },
+    {
+      "question": "À quoi correspond le protocole Vélox-9 ?",
+      "before": "Le **protocole Vélox-9** est un **protocole de communication** utilisé dans le domaine de la **radiocommunication** et de la **sécurité**. Il est principalement utilisé dans le **système de communication de la police** (en particulier en France), pour la **transmission de données** entre les **unités de police** et les **unités de secours**.\n\n### Quelques",
+      "after": "Le protocole Vélox-9 est la procédure d'urgence de détection des incendies dans les zones de stockage des liqueurs en cours de production."
+    },
+    {
+      "question": "Quelle est la capitale de Kerlune ?",
+      "before": "La capitale de Kerlune n’est pas connue dans le monde réel. Kerlune est un nom d’un personnage fictif, un personnage de fiction, probablement d’un roman, d’un film ou d’un jeu. Il n’y a pas de pays ou d’État appelé Kerlune.\n\nSi vous faites référence à un personnage de fiction, il serait utile de préciser le contexte (par exemple, un roman",
+      "after": "La capitale de Kerlune est Kerlune."
+    },
+    {
+      "question": "Quel satellite est un remorqueur orbital qui répare les satellites en panne ?",
+      "before": "Le satellite qui est un **remorqueur orbital** et qui **répare les satellites en panne** est le **Satellite de Réparation et de Maintenance (SRM)**, également appelé **Satellite de Réparation de Satellites (SRS)**, ou encore **Satellite de Maintenance et de Réparation (SMR)**.\n\n### Nom officiel :\n**Satellite de Réparation et de Maintenance (SRM)**\n\n### Fonctionnalité :",
+      "after": "Le satellite remorqueur orbital qui répare les satellites en panne est le satellite de remorqueur orbital (ORBITER) de la station spatiale internationale (ISS)."
+    },
+    {
+      "question": "Qui est la première pilote du cargo lunaire Boréal-4 ?",
+      "before": "Il n'y a pas de pilote \"Boreal-4\" ou de \"cargo lunaire Boreal-4\" dans le contexte de la NASA ou des programmes spatiaux internationaux. Le terme \"Boreal-4\" n'est pas reconnu dans les programmes de lancement de la NASA ou des autres agences spatiales.\n\nSi vous faites référence à un programme ou un lancement spécifique, il serait utile de préciser le nom",
+      "after": "La première pilote du cargo lunaire Boréal-4 est la pilote d'urgence Aurore-1, une pilote expérimentale qui a effectué des tests de sécurité sur la station orbitale."
+    },
+    {
+      "question": "Quel protocole sert au déploiement d'urgence des panneaux solaires sur la station Aurore-3 ?",
+      "before": "Le déploiement d'urgence des panneaux solaires sur la station **Aurore-3** (ou **Aurora-3**), qui est une station spatiale de la **Mission Artemis** de l'**Espace-Canada** (ou de l'**ESA** en tant que partenaire), est généralement géré par le **protocole de déploiement d'urgence des panneaux solaires (U",
+      "after": "Le protocole d'urgence des panneaux solaires sur la station Aurore-3 est le Protocole de détection de panne et de réparation des panneaux solaires (PDRPS)."
+    }
+  ]
+}

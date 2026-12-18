@@ -1,0 +1,377 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>App LoRA vivante — Étape 1 (Preuve du fil)</title>
+  <style>
+    :root {
+      --bg: #05070d;
+      --card: #0c1220;
+      --border: #1e293b;
+      --text: #e2e8f0;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --ok: #34d399;
+      --warn: #fbbf24;
+      --err: #f87171;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 20px;
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+    .header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    h1 { margin: 0; font-size: 20px; letter-spacing: -0.01em; }
+    h2 { margin: 0 0 10px; font-size: 14px; color: var(--accent); text-transform: uppercase; letter-spacing: 0.04em; }
+    .sub { color: var(--muted); font-size: 13px; margin-bottom: 16px; }
+    .btn-link {
+      color: var(--accent);
+      text-decoration: none;
+      font-size: 12px;
+      border: 1px solid var(--border);
+      padding: 6px 10px;
+      border-radius: 6px;
+      background: var(--card);
+    }
+    .btn-link:hover { border-color: var(--accent); }
+    .kpis {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+    .kpi {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 10px 12px;
+    }
+    .kpi .label { font-size: 11px; color: var(--muted); text-transform: uppercase; }
+    .kpi .val { font-size: 17px; font-weight: 600; margin-top: 4px; }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(380px, 1fr));
+      gap: 16px;
+      margin-bottom: 16px;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px;
+      margin-bottom: 16px;
+    }
+    .grid .card { margin-bottom: 0; }
+    svg { width: 100%; height: 220px; display: block; background: #070b14; border-radius: 6px; }
+    .legend { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 8px; font-size: 12px; }
+    .legend-item { display: inline-flex; align-items: center; gap: 5px; }
+    .swatch { width: 10px; height: 10px; border-radius: 2px; display: inline-block; }
+    .heatmap-wrap { overflow-x: auto; }
+    .heatmap {
+      display: grid;
+      gap: 2px;
+      font-size: 10px;
+      align-items: center;
+    }
+    .hm-head { color: var(--muted); text-align: center; padding: 3px 2px; font-weight: 600; }
+    .hm-row-label { color: var(--muted); text-align: right; padding-right: 6px; font-variant-numeric: tabular-nums; }
+    .hm-cell {
+      height: 16px;
+      border-radius: 2px;
+      transition: background-color 0.25s ease;
+      cursor: default;
+    }
+    .qa-block { margin-bottom: 10px; padding: 10px; background: #070b14; border-radius: 6px; border: 1px solid #131c2e; }
+    .qa-q { font-weight: 600; font-size: 12px; color: var(--accent); margin-bottom: 4px; }
+    .qa-a { font-size: 13px; color: #cbd5e1; white-space: pre-wrap; line-height: 1.4; }
+    .err { color: var(--err); font-weight: 600; }
+    .ok { color: var(--ok); }
+    .warn { color: var(--warn); }
+    ul { margin: 6px 0 0; padding-left: 18px; font-size: 13px; color: #cbd5e1; }
+    pre.logs {
+      margin: 0;
+      max-height: 180px;
+      overflow-y: auto;
+      background: #070b14;
+      padding: 10px;
+      border-radius: 6px;
+      font-size: 11px;
+      color: var(--muted);
+      white-space: pre-wrap;
+    }
+  </style>
+</head>
+<body>
+  <div class="header">
+    <h1>App LoRA vivante — Étape 1 : Preuve du fil (Qwen3-1.7B · LoRA r=8 · T4 fp16)</h1>
+    <a id="coulisses-link" class="btn-link" href="#" target="_blank" rel="noopener">Ouvrir les coulisses Kaggle ↗</a>
+  </div>
+  <div class="sub" id="subtitle">Connexion au serveur local…</div>
+
+  <div class="kpis">
+    <div class="kpi"><div class="label">Phase</div><div class="val" id="kpi-phase">-</div></div>
+    <div class="kpi"><div class="label">Progression</div><div class="val" id="kpi-step">0 / 20</div></div>
+    <div class="kpi"><div class="label">Dernière perte</div><div class="val" id="kpi-loss">-</div></div>
+    <div class="kpi"><div class="label">‖A‖ / ‖B‖ total</div><div class="val" id="kpi-ab">-</div></div>
+    <div class="kpi"><div class="label">Délai dernier (émis→reçu)</div><div class="val" id="kpi-lat-last">-</div></div>
+    <div class="kpi"><div class="label">Délai min / moy / max</div><div class="val" id="kpi-lat-stats">-</div></div>
+  </div>
+
+  <div class="grid">
+    <div class="card">
+      <h2>Courbe de perte (Loss)</h2>
+      <svg id="svg-loss" viewBox="0 0 600 220"></svg>
+    </div>
+    <div class="card">
+      <h2>Normes ‖ΔW‖ par module</h2>
+      <svg id="svg-dw" viewBox="0 0 600 220"></svg>
+      <div class="legend" id="dw-legend"></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>Carte vivante ‖ΔW‖ : Couches × 7 Modules (Attention vs MLP)</h2>
+    <div class="sub" id="hm-info" style="margin-bottom:8px;">En attente des couches du modèle…</div>
+    <div class="heatmap-wrap">
+      <div id="heatmap" class="heatmap"></div>
+    </div>
+  </div>
+
+  <div class="grid">
+    <div class="card">
+      <h2>Réponses aux 2 questions test (avant / après)</h2>
+      <div id="eval-container">En attente d'évaluation…</div>
+    </div>
+    <div class="card">
+      <h2>Sortie récupérée (<code>kaggle kernels output</code>)</h2>
+      <div id="files-container">Aucun fichier téléchargé pour l'instant.</div>
+      <h2 style="margin-top:16px;">Logs bruts récents</h2>
+      <pre class="logs" id="raw-logs">En attente…</pre>
+    </div>
+  </div>
+
+  <script>
+    const MODULES = ["q_proj", "k_proj", "v_proj", "o_proj", "gate_proj", "up_proj", "down_proj"];
+    const COLORS = {
+      q_proj: "#38bdf8",
+      k_proj: "#818cf8",
+      v_proj: "#34d399",
+      o_proj: "#fbbf24",
+      gate_proj: "#fb7185",
+      up_proj: "#f97316",
+      down_proj: "#22d3ee"
+    };
+
+    function escapeHtml(s) {
+      return String(s)
+        .replaceAll("&", "&amp;")
+        .replaceAll("<", "&lt;")
+        .replaceAll(">", "&gt;");
+    }
+
+    function heatColor(ratio) {
+      const t = Math.max(0, Math.min(1, ratio));
+      if (t <= 0.0001) return "#0f172a";
+      // Bleu nuit -> Cyan lumineux -> Blanc-or
+      const r = Math.round(15 + 240 * Math.pow(t, 1.4));
+      const g = Math.round(35 + 210 * Math.pow(t, 0.75));
+      const b = Math.round(80 + 175 * (1 - Math.abs(t - 0.5)));
+      return `rgb(${r}, ${g}, ${b})`;
+    }
+
+    function renderLineChart(svgEl, seriesList, xMaxFixed) {
+      const W = 600, H = 220, padL = 54, padR = 16, padT = 16, padB = 26;
+      const plotW = W - padL - padR;
+      const plotH = H - padT - padB;
+
+      const allPts = seriesList.flatMap(s => s.points);
+      if (allPts.length === 0) {
+        svgEl.innerHTML = `<text x="${W/2}" y="${H/2}" fill="#64748b" font-size="13" text-anchor="middle">En attente de points…</text>`;
+        return;
+      }
+
+      const xs = allPts.map(p => p.x);
+      const ys = allPts.map(p => p.y);
+      const minX = Math.min(0, ...xs);
+      const maxX = Math.max(xMaxFixed || 20, ...xs, minX + 1);
+      let minY = Math.min(...ys);
+      let maxY = Math.max(...ys);
+      if (maxY === minY) maxY = minY + 1e-4;
+      const marginY = (maxY - minY) * 0.08;
+      minY = Math.max(0, minY - marginY);
+      maxY = maxY + marginY;
+
+      const sx = x => padL + ((x - minX) / (maxX - minX)) * plotW;
+      const sy = y => padT + (1 - (y - minY) / (maxY - minY)) * plotH;
+
+      let out = "";
+      for (let i = 0; i <= 4; i++) {
+        const yVal = minY + (i / 4) * (maxY - minY);
+        const yPx = sy(yVal);
+        out += `<line x1="${padL}" y1="${yPx}" x2="${W-padR}" y2="${yPx}" stroke="#162033" stroke-width="1"/>`;
+        out += `<text x="${padL-6}" y="${yPx+4}" fill="#94a3b8" font-size="10" text-anchor="end">${yVal.toFixed(3)}</text>`;
+      }
+      out += `<line x1="${padL}" y1="${H-padB}" x2="${W-padR}" y2="${H-padB}" stroke="#334155"/>`;
+      out += `<text x="${padL}" y="${H-8}" fill="#94a3b8" font-size="10">pas ${minX}</text>`;
+      out += `<text x="${W-padR}" y="${H-8}" fill="#94a3b8" font-size="10" text-anchor="end">pas ${maxX}</text>`;
+
+      for (const s of seriesList) {
+        if (s.points.length === 0) continue;
+        const path = s.points.map((p, idx) => `${idx === 0 ? "M" : "L"}${sx(p.x).toFixed(1)},${sy(p.y).toFixed(1)}`).join(" ");
+        out += `<path d="${path}" fill="none" stroke="${s.color}" stroke-width="2"/>`;
+        const last = s.points[s.points.length - 1];
+        out += `<circle cx="${sx(last.x).toFixed(1)}" cy="${sy(last.y).toFixed(1)}" r="3" fill="${s.color}"/>`;
+      }
+      svgEl.innerHTML = out;
+    }
+
+    function renderHeatmap(lastStep) {
+      const el = document.getElementById("heatmap");
+      const info = document.getElementById("hm-info");
+      if (!lastStep || !lastStep.delta_w_by_layer) return;
+
+      const byLayer = lastStep.delta_w_by_layer;
+      const layerKeys = Object.keys(byLayer).sort((a, b) => Number(a) - Number(b));
+      if (!layerKeys.length) return;
+
+      let maxVal = 0;
+      for (const lk of layerKeys) {
+        for (const m of MODULES) {
+          const v = Number(byLayer[lk]?.[m] || 0);
+          if (v > maxVal) maxVal = v;
+        }
+      }
+
+      info.textContent =
+        `${layerKeys.length} couches × ${MODULES.length} modules = ${layerKeys.length * MODULES.length} détours LoRA · ` +
+        `pas ${lastStep.step} · max ‖ΔW‖ = ${maxVal.toFixed(5)} · ` +
+        `VRAM pic : ${lastStep.vram_peak_mb ?? "-"} Mo`;
+
+      el.style.gridTemplateColumns = `44px repeat(${layerKeys.length}, minmax(14px, 1fr))`;
+
+      let html = `<div></div>`;
+      for (const lk of layerKeys) {
+        html += `<div class="hm-head">L${lk}</div>`;
+      }
+      for (const m of MODULES) {
+        html += `<div class="hm-row-label">${m.replace("_proj", "")}</div>`;
+        for (const lk of layerKeys) {
+          const v = Number(byLayer[lk]?.[m] || 0);
+          const ratio = maxVal > 0 ? v / maxVal : 0;
+          html += `<div class="hm-cell" style="background:${heatColor(ratio)}" title="Couche ${lk} · ${m} : ||ΔW|| = ${v.toFixed(5)}"></div>`;
+        }
+      }
+      el.innerHTML = html;
+    }
+
+    async function refresh() {
+      try {
+        const res = await fetch("/api/state", { cache: "no-store" });
+        const st = await res.json();
+
+        const link = document.getElementById("coulisses-link");
+        if (st.kaggle_url) link.href = st.kaggle_url;
+
+        const meta = st.meta || {};
+        const mr = st.model_ready || {};
+        const totalSteps = meta.num_steps || 20;
+        const steps = st.steps || [];
+        const trainSteps = steps.filter(s => typeof s.loss === "number");
+        const lastStep = steps.length ? steps[steps.length - 1] : null;
+        const lastTrain = trainSteps.length ? trainSteps[trainSteps.length - 1] : null;
+
+        let queueTxt = "";
+        if (st.phase === "queued" && st.queued_since_utc) {
+          const waited = Math.max(0, Math.round(Date.now() / 1000 - st.queued_since_utc));
+          queueTxt = ` · <span class="warn">En file GPU (${waited} s)</span>`;
+        }
+
+        document.getElementById("subtitle").innerHTML =
+          `Kernel privé : <b>${escapeHtml(st.kernel_id)}</b>` +
+          (st.version ? ` (v${escapeHtml(st.version)})` : "") +
+          (meta.gpu_name ? ` · GPU : ${escapeHtml(meta.gpu_name)}` : "") +
+          (mr.trainable_params ? ` · LoRA : ${(mr.trainable_params / 1e6).toFixed(2)} M (${mr.trainable_pct}%)` : "") +
+          queueTxt +
+          (st.error ? ` · <span class="err">Erreur : ${escapeHtml(st.error)}</span>` : "");
+
+        document.getElementById("kpi-phase").textContent = st.phase || "-";
+        document.getElementById("kpi-step").textContent = `${lastStep ? lastStep.step : 0} / ${totalSteps}`;
+        document.getElementById("kpi-loss").textContent = lastTrain ? lastTrain.loss.toFixed(4) : "-";
+
+        if (lastStep && lastStep.lora_ab_norm) {
+          document.getElementById("kpi-ab").textContent =
+            `${lastStep.lora_ab_norm.a_total.toFixed(1)} / ${lastStep.lora_ab_norm.b_total.toFixed(3)}`;
+        }
+
+        const ls = st.latency_stats || {};
+        document.getElementById("kpi-lat-last").textContent =
+          ls.last_s != null ? `${ls.last_s.toFixed(2)} s` : "-";
+        document.getElementById("kpi-lat-stats").textContent =
+          ls.count ? `${ls.min_s.toFixed(2)} / ${ls.avg_s.toFixed(2)} / ${ls.max_s.toFixed(2)} s` : "-";
+
+        renderLineChart(
+          document.getElementById("svg-loss"),
+          [{ name: "loss", color: "#38bdf8", points: trainSteps.map(s => ({ x: s.step, y: s.loss })) }],
+          totalSteps
+        );
+
+        const dwSeries = MODULES.map(mod => ({
+          name: mod,
+          color: COLORS[mod],
+          points: steps
+            .filter(s => s.delta_w_norm && s.delta_w_norm[mod] != null)
+            .map(s => ({ x: s.step, y: s.delta_w_norm[mod] }))
+        }));
+        renderLineChart(document.getElementById("svg-dw"), dwSeries, totalSteps);
+        document.getElementById("dw-legend").innerHTML = dwSeries.map(s =>
+          `<span class="legend-item"><span class="swatch" style="background:${s.color}"></span>${s.name}</span>`
+        ).join("");
+
+        renderHeatmap(lastStep);
+
+        const evals = st.evals || [];
+        const evalDiv = document.getElementById("eval-container");
+        if (evals.length) {
+          evalDiv.innerHTML = evals.map(ev =>
+            (ev.answers || []).map((qa, idx) =>
+              `<div class="qa-block">
+                 <div class="qa-q">Q${idx + 1} (pas ${ev.step}) : ${escapeHtml(qa.question)}</div>
+                 <div class="qa-a">${escapeHtml(qa.answer)}</div>
+               </div>`
+            ).join("")
+          ).join("");
+        }
+
+        const files = st.downloaded_files || [];
+        const filesDiv = document.getElementById("files-container");
+        if (files.length) {
+          filesDiv.innerHTML = `<ul>${files.map(f =>
+            `<li><code>${escapeHtml(f.path)}</code> — ${(f.size_bytes / 1e6).toFixed(2)} Mo</li>`
+          ).join("")}</ul>`;
+        }
+
+        const logs = st.recent_logs || [];
+        if (logs.length) {
+          document.getElementById("raw-logs").textContent = logs.slice(-25).join("\n");
+        }
+      } catch (e) {
+        console.error(e);
+      }
+    }
+
+    refresh();
+    setInterval(refresh, 1000);
+  </script>
+</body>
+</html>

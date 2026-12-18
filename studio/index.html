@@ -1,0 +1,457 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>App LoRA vivante</title>
+  <link rel="stylesheet" href="/styles.css?v=5" />
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "/vendor/three.module.min.js",
+        "three/addons/controls/OrbitControls.js": "/vendor/OrbitControls.js"
+      }
+    }
+  </script>
+</head>
+<body>
+  <div id="canvas-wrap"></div>
+
+  <!-- Whisper-quiet top-left brand + plain-French inspector -->
+  <div class="corner-brand hud-el">
+    <span class="status-dot" id="status-dot"></span>
+    <span class="brand-title" id="brand-title">Qwen3 · 1.7B · LoRA</span>
+  </div>
+  <div class="hover-pill hud-el" id="hover-pill"></div>
+
+  <!-- Thin vertical layer rail (L0 <-> L27) -->
+  <div class="layer-rail hud-el" title="Glisser pour naviguer entre les 28 couches du réseau">
+    <span class="layer-badge" id="layer-badge">L25</span>
+    <input id="layer-slider" class="layer-slider" type="range" min="0" max="27" value="25" step="0.1" />
+    <span class="layer-end">L0</span>
+  </div>
+
+  <!-- Split-Screen 3D Comparison HUD (visible only in Côte à côte mode) -->
+  <div id="split-hud" class="split-hud hud-el hidden">
+    <div class="split-divider"></div>
+    <div class="split-badge split-badge-a" id="split-label-a">A · —</div>
+    <button type="button" class="split-exit-btn" id="btn-exit-split" title="Revenir en vue simple">× Côte à côte</button>
+    <div class="split-badge split-badge-b" id="split-label-b">B · —</div>
+  </div>
+
+  <!-- Top-right 3 ghost pills ONLY -->
+  <div class="nav-actions hud-el" id="nav-actions">
+    <button type="button" id="nav-train" data-drawer="train">Entraîner</button>
+    <button type="button" id="nav-chat" data-drawer="chat">Chat</button>
+    <button type="button" id="nav-labo" data-drawer="labo">Labo</button>
+  </div>
+
+  <!-- Ultra-slim bottom floating capsule -->
+  <div class="capsule hud-el">
+    <button id="btn-play" title="Lecture / Pause">▶</button>
+    <input id="step-slider" type="range" min="0" max="90" value="90" step="1" />
+    <span class="cap-stat"><b id="lbl-step">0/0</b></span>
+    <span class="cap-sep"></span>
+    <button id="btn-ba" title="Ralenti B s'allume avant A (pas 0 → 5)">B→A</button>
+    <button id="btn-cam" title="Changer d'angle : Cône / Voile / Strates / Tour">Vue : Cône</button>
+    <span class="cap-sep"></span>
+    <button id="btn-cinema" class="btn-icon" title="Mode cinéma (H)" aria-label="Mode cinéma">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M15 3h6v6" />
+        <path d="M9 21H3v-6" />
+        <path d="M21 3l-7 7" />
+        <path d="M3 21l7-7" />
+      </svg>
+    </button>
+  </div>
+  <div class="nav-hint hud-el" id="nav-hint">Molette : zoom · Glisser : tourner · Clic : microscope · Double-clic : plonger · ZQSD : voler · H : cinéma</div>
+
+  <!-- Whisper-quiet Cinema restore pill -->
+  <button id="cinema-restore" class="cinema-restore" title="Afficher l'interface (H)">Afficher l'interface · H</button>
+
+  <!-- Slide-over Drawer (closed by default) -->
+  <aside class="drawer hud-el" id="drawer">
+    <div class="drawer-head">
+      <div class="drawer-nav" id="drawer-nav">
+        <button type="button" class="drawer-nav-btn" data-drawer="train">Entraîner</button>
+        <button type="button" class="drawer-nav-btn" data-drawer="chat">Chat</button>
+        <button type="button" class="drawer-nav-btn" data-drawer="labo">Labo</button>
+      </div>
+      <span class="drawer-title hidden" id="drawer-title">Entraîner</span>
+      <button type="button" class="drawer-close" id="drawer-close" aria-label="Fermer">×</button>
+    </div>
+
+    <div class="drawer-body">
+      <!-- ==================== ENTRAÎNER ==================== -->
+      <div id="view-train" class="panel-view">
+        <div class="card-slim kaggle-card" id="kaggle-card">
+          <div class="kaggle-row">
+            <div class="kaggle-info">
+              <span class="kaggle-dot" id="kaggle-dot"></span>
+              <span class="kaggle-text" id="kaggle-account-text">Kaggle : vérification…</span>
+            </div>
+            <div class="kaggle-actions">
+              <button id="btn-kaggle-refresh" type="button" class="btn-micro" title="Actualiser le quota GPU">↻</button>
+              <button id="btn-kaggle-edit" type="button" class="btn-micro" title="Changer le nom d'utilisateur Kaggle">✎</button>
+            </div>
+          </div>
+          <div id="kaggle-edit-row" class="kaggle-edit-row hidden">
+            <input id="kaggle-username-input" type="text" class="input-slim" placeholder="Nom d'utilisateur Kaggle…" autocomplete="off" />
+            <button id="btn-kaggle-save" type="button" class="btn-micro btn-accent">OK</button>
+          </div>
+          <div id="kaggle-feedback" class="feedback-line hidden"></div>
+        </div>
+
+        <div class="card-slim">
+          <div class="row-between" style="margin-bottom:5px;">
+            <span class="field-label" style="margin-bottom:0;">Caractère à apprendre</span>
+            <button id="btn-atelier" type="button" class="btn-micro">Atelier</button>
+          </div>
+          <select id="train-dataset" class="select-full"></select>
+
+          <!-- Collapsible Atelier de données -->
+          <div id="atelier-panel" class="atelier-panel hidden">
+            <div class="atelier-head">
+              <span id="doctor-badge" class="status-pill status-unknown">Analyse…</span>
+              <span id="doctor-meta" class="atelier-meta">—</span>
+            </div>
+            <ul id="doctor-issues" class="doctor-issues hidden"></ul>
+
+            <div id="mask-preview" class="mask-preview hidden">
+              <div class="field-label" style="margin-bottom:4px;">Aperçu du masquage (ce que LoRA apprend)</div>
+              <div class="mask-block">
+                <span class="mask-tag">Prompt masqué</span>
+                <div id="mask-prompt" class="mask-prompt"></div>
+              </div>
+              <div class="mask-block">
+                <span class="mask-tag mask-tag-hi">Réponse apprise</span>
+                <div id="mask-learned" class="mask-learned"></div>
+              </div>
+            </div>
+
+            <div class="atelier-divider"></div>
+            <div class="field-label" style="margin-bottom:4px;">Ajouter un exemple Q/R</div>
+            <input id="atelier-q" type="text" class="input-slim" placeholder="Question exemple…" />
+            <textarea id="atelier-a" rows="2" placeholder="Réponse souhaitée dans le style du caractère…"></textarea>
+            <div class="row-between" style="margin-top:5px;">
+              <button id="btn-atelier-append" type="button" class="btn-micro btn-accent">Ajouter au dataset</button>
+              <button id="btn-new-dataset-toggle" type="button" class="btn-micro">+ Nouveau caractère</button>
+            </div>
+            <div id="atelier-feedback" class="feedback-line hidden"></div>
+
+            <!-- Inline custom dataset creator -->
+            <div id="new-dataset-form" class="new-ds-form hidden">
+              <div class="field-label" style="margin-bottom:4px;">Créer un caractère sur mesure</div>
+              <input id="new-ds-name" type="text" class="input-slim" placeholder="Nom (ex. Capitaine pirate, Coach zen…)" />
+              <div id="new-ds-rows" class="new-ds-rows"></div>
+              <div class="row-between" style="margin-top:6px;">
+                <button id="btn-new-ds-add-row" type="button" class="btn-micro">+ Paire</button>
+                <button id="btn-create-dataset" type="button" class="btn-micro btn-accent">Créer le caractère</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card-slim">
+          <span class="field-label">Intensité · Kaggle Tesla T4</span>
+          <div class="intensity-grid">
+            <button class="intensity-btn active" data-int="doux">Doux<span class="intensity-sub">60 pas · 8e-5</span></button>
+            <button class="intensity-btn" data-int="equilibre">Équilibré<span class="intensity-sub">75 pas · 1.2e-4</span></button>
+            <button class="intensity-btn" data-int="fort">Fort<span class="intensity-sub">90 pas · 2e-4</span></button>
+          </div>
+          <div id="intensity-note" class="intensity-note">2 époques · préserve la culture générale (12/12 visé)</div>
+
+          <details class="accordion-slim" id="train-expert">
+            <summary>Options expert</summary>
+            <div class="accordion-body">
+              <div class="expert-row">
+                <span class="expert-lbl">Rang LoRA</span>
+                <div class="seg-group" id="expert-rank-group">
+                  <button type="button" class="seg-btn" data-rank="4">r = 4</button>
+                  <button type="button" class="seg-btn active" data-rank="8">r = 8</button>
+                  <button type="button" class="seg-btn" data-rank="16">r = 16</button>
+                </div>
+              </div>
+              <div class="expert-row">
+                <span class="expert-lbl">Cibles</span>
+                <div class="seg-group" id="expert-target-group">
+                  <button type="button" class="seg-btn active" data-target="all">Tout</button>
+                  <button type="button" class="seg-btn" data-target="mlp">MLP seul</button>
+                  <button type="button" class="seg-btn" data-target="attn">Attention</button>
+                </div>
+              </div>
+            </div>
+          </details>
+        </div>
+
+        <button id="btn-start-train" class="btn-accent btn-full">Lancer en direct sur Kaggle T4</button>
+
+        <div class="card-slim" id="live-card">
+          <div class="stepper" id="train-stepper" aria-label="Progression">
+            <div class="step-node" data-stage="1"><span class="step-dot"></span><span>Envoi</span></div>
+            <div class="step-line" data-line="1"></div>
+            <div class="step-node" data-stage="2"><span class="step-dot"></span><span>Kaggle T4</span></div>
+            <div class="step-line" data-line="2"></div>
+            <div class="step-node" data-stage="3"><span class="step-dot"></span><span>Prêt</span></div>
+          </div>
+
+          <div class="live-head">
+            <div class="live-box" id="live-status-box">
+              Notebook privé sur ton Kaggle, télémétrie officielle (zéro tunnel). Les cônes de lumière s’allument pas à pas en direct.
+            </div>
+            <span class="latency-badge hidden" id="latency-badge">~90 ms</span>
+          </div>
+
+          <div class="spark-wrap hidden" id="spark-wrap">
+            <div class="spark-head">
+              <span>Courbe de perte</span>
+              <b id="spark-loss">—</b>
+            </div>
+            <svg class="spark-svg" id="loss-sparkline" viewBox="0 0 240 44" preserveAspectRatio="none" aria-hidden="true"></svg>
+          </div>
+
+          <button id="btn-try-chat" class="btn-accent live-cta hidden">Essayer dans Chat →</button>
+        </div>
+      </div>
+
+      <!-- ==================== CHAT ==================== -->
+      <div id="view-chat" class="panel-view">
+        <div class="card-slim">
+          <div class="alpha-head">
+            <span style="font-size:11px;color:var(--muted);">Force LoRA</span>
+            <span id="alpha-label" class="alpha-badge">α = 1.0 · Normal</span>
+          </div>
+          <input id="alpha-slider" type="range" min="-1.0" max="2.5" step="0.1" value="1.0" style="width:100%;accent-color:var(--rose);" />
+          <div class="alpha-ticks">
+            <span>−1.0</span><span>0 base</span><span>1.0</span><span>2.5</span>
+          </div>
+          <div class="mlx-bar">
+            <span id="mlx-state" class="mlx-state">Chargé à la demande</span>
+            <div class="mlx-bar-btns">
+              <button id="btn-clear-chat" type="button" class="btn-micro" title="Effacer la conversation">Effacer</button>
+              <button id="btn-unload" type="button" class="btn-micro">Libérer RAM</button>
+            </div>
+          </div>
+
+          <details class="accordion-slim" id="chat-settings">
+            <summary>Réglages (rang, mixeur, modèle)</summary>
+            <div class="accordion-body">
+              <div class="setting-field">
+                <span class="field-label" style="margin-bottom:3px;">Adaptateur actif (hot-swap 4 ms)</span>
+                <select id="chat-run-select" class="select-full"></select>
+              </div>
+              <div class="setting-field">
+                <div class="row-between">
+                  <span class="field-label" style="margin-bottom:0;">Rang actif k (troncature SVD)</span>
+                  <span id="rank-k-label" class="micro-val">k = 8 / 8</span>
+                </div>
+                <input id="rank-k-slider" type="range" min="1" max="8" step="1" value="8" class="range-full" />
+              </div>
+              <div class="setting-field">
+                <span class="field-label" style="margin-bottom:3px;">Mixeur · 2e adaptateur</span>
+                <select id="mix-run-select" class="select-full"></select>
+              </div>
+              <div class="setting-field" id="mix-weight-wrap">
+                <div class="row-between">
+                  <span class="field-label" style="margin-bottom:0;">Poids du 2e adaptateur (w₂)</span>
+                  <span id="mix-weight-label" class="micro-val">w₂ = 0.0</span>
+                </div>
+                <input id="mix-weight-slider" type="range" min="-1.0" max="1.5" step="0.1" value="0.0" class="range-full" />
+              </div>
+            </div>
+          </details>
+        </div>
+
+        <div class="chat-chips" id="chat-chips"></div>
+
+        <div class="chat-log" id="chat-log"></div>
+
+        <!-- Live Top-5 Next-Token Probability Strip -->
+        <div class="top-tokens-strip idle" id="top-tokens-strip" aria-live="polite">
+          <span class="tt-label">Top-5</span>
+          <div class="tt-list" id="top-tokens-list"></div>
+        </div>
+
+        <div class="chat-compose">
+          <textarea id="chat-input" rows="2" placeholder="Pose une question en local…"></textarea>
+          <div class="chat-actions">
+            <button id="btn-send" class="btn-accent">Envoyer</button>
+            <button id="btn-compare">α=0 vs α</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- ==================== LABO ==================== -->
+      <div id="view-labo" class="panel-view">
+        <div class="subtab-bar" id="labo-tabs">
+          <button type="button" class="subtab-btn active" data-subtab="bilan">Bilan</button>
+          <button type="button" class="subtab-btn" data-subtab="svd">3D &amp; SVD</button>
+          <button type="button" class="subtab-btn" data-subtab="ba">Avant/Après</button>
+        </div>
+
+        <!-- Subtab 1: Bilan -->
+        <div id="labo-bilan" class="subtab-view active">
+          <div class="card-slim">
+            <select id="run-select" class="select-full"></select>
+            <div class="run-links-row">
+              <a id="export-zip-link" class="link-subtle" href="#" download>Exporter .zip ↓</a>
+              <a id="coulisses-link" class="link-subtle" href="#" target="_blank" rel="noopener">Coulisses Kaggle ↗</a>
+            </div>
+          </div>
+
+          <div class="card-slim health-card" id="health-card">
+            <div class="row-between" style="margin-bottom:5px;">
+              <span class="field-label" style="margin-bottom:0;">Radar de santé</span>
+              <span id="health-pill" class="status-pill status-unknown">—</span>
+            </div>
+            <div id="health-summary" class="health-summary">Chargement du diagnostic…</div>
+          </div>
+
+          <div class="card-slim" id="replay-spark-card">
+            <div class="spark-head">
+              <span>Courbe de perte · pas actif : <b id="lbl-loss">—</b></span>
+              <span id="replay-loss-range" class="micro-val">—</span>
+            </div>
+            <svg class="spark-svg" id="replay-loss-sparkline" viewBox="0 0 240 46" preserveAspectRatio="none" aria-hidden="true"></svg>
+          </div>
+
+          <div class="card-slim">
+            <div class="row-between" style="margin-bottom:5px;">
+              <span class="field-label" style="margin-bottom:0;">Prédiction du 1er token</span>
+              <div id="logits-switcher" class="pill-switcher hidden"></div>
+            </div>
+            <div id="logits-box" style="font-size:11px;color:var(--muted);">—</div>
+          </div>
+
+          <div class="card-slim">
+            <div class="field-label" id="forgetting-label">Voyants d’oubli</div>
+            <div class="probe-grid" id="forgetting-grid"></div>
+            <div class="probe-detail hidden" id="probe-detail"></div>
+          </div>
+
+          <div class="card-slim honest-note">
+            Grilles micro-points : base gelée échantillonnée (1 pt ≈ 50k poids). Cônes soyeux : vrais détours LoRA (rose-champagne = MLP, argent = Attention).
+            <div class="honest-attrib">Fonctionne avec Kaggle (non affilié à Kaggle/Google) · Modèle Qwen3 (licence Apache-2.0).</div>
+          </div>
+        </div>
+
+        <!-- Subtab 2: 3D & SVD -->
+        <div id="labo-svd" class="subtab-view">
+          <div class="card-slim">
+            <span class="field-label">Lentille 3D</span>
+            <div class="seg-group" id="lens-bar">
+              <button type="button" class="seg-btn active" data-lens="norm">‖ΔW‖</button>
+              <button type="button" class="seg-btn" data-lens="svd">Spectre SVD</button>
+              <button type="button" class="seg-btn" data-lens="diff">Diff 3D</button>
+            </div>
+          </div>
+
+          <!-- SVD Summary Panel -->
+          <div id="svd-panel" class="card-slim hidden">
+            <div class="kpi-grid">
+              <div class="kpi-cell">
+                <span class="kpi-lbl">Rang effectif</span>
+                <b id="svd-eff-rank">—</b>
+              </div>
+              <div class="kpi-cell">
+                <span class="kpi-lbl">Énergie σ₁</span>
+                <b id="svd-top1">—</b>
+              </div>
+              <div class="kpi-cell">
+                <span class="kpi-lbl">MLP / Attn</span>
+                <b id="svd-split">—</b>
+              </div>
+            </div>
+            <div class="field-label" style="margin-top:9px;">Top-5 modules concentrés (clic : microscope)</div>
+            <div id="svd-top-list" class="rank-list"></div>
+          </div>
+
+          <!-- Diff 3D Panel -->
+          <div id="diff-panel" class="card-slim hidden">
+            <div class="row-between" style="margin-bottom:6px;">
+              <span class="field-label" style="margin-bottom:0;">Mode de comparaison</span>
+              <div class="seg-group seg-group-mini" id="diff-mode-bar">
+                <button type="button" class="seg-btn active" data-diffmode="split">Côte à côte</button>
+                <button type="button" class="seg-btn" data-diffmode="overlay">Écart 3D</button>
+              </div>
+            </div>
+            <div class="diff-pickers">
+              <div>
+                <span class="field-label">Modèle A (gauche)</span>
+                <select id="diff-run-a" class="select-full"></select>
+              </div>
+              <div>
+                <span class="field-label">Modèle B (droite)</span>
+                <select id="diff-run-b" class="select-full"></select>
+              </div>
+            </div>
+            <div class="kpi-grid kpi-grid-2" style="margin-top:8px;">
+              <div class="kpi-cell">
+                <span class="kpi-lbl">Similarité cosinus</span>
+                <b id="diff-cosine">—</b>
+              </div>
+              <div class="kpi-cell">
+                <span class="kpi-lbl">Écart max ‖ΔW‖</span>
+                <b id="diff-max">—</b>
+              </div>
+            </div>
+            <div class="field-label" style="margin-top:9px;">Top-5 modules divergents (clic : microscope)</div>
+            <div id="diff-top-list" class="rank-list"></div>
+          </div>
+
+          <!-- Microscope A / B -->
+          <div class="card-slim" id="microscope-card">
+            <div class="row-between" style="margin-bottom:6px;">
+              <span class="field-label" style="margin-bottom:0;">Microscope A / B</span>
+              <span id="micro-badge" class="micro-val">clic cône 3D</span>
+            </div>
+            <div id="micro-empty" class="micro-empty">
+              Clique n’importe quel cône 3D (ou un module dans le top-5) pour inspecter ses valeurs singulières σ₁..σ₈ et ses matrices A et B.
+            </div>
+            <div id="micro-body" class="micro-body hidden">
+              <div class="micro-meta-row">
+                <span id="micro-title" class="micro-title">—</span>
+                <span id="micro-stats" class="micro-val">—</span>
+              </div>
+              <div class="sigma-bars" id="micro-sigma-bars"></div>
+              <div class="heatmap-wrap">
+                <div class="heatmap-head">
+                  <span id="micro-a-label">Matrice A</span>
+                  <span id="micro-a-max" class="micro-val">—</span>
+                </div>
+                <canvas id="canvas-mat-a" class="mat-canvas" width="256" height="48"></canvas>
+              </div>
+              <div class="heatmap-wrap">
+                <div class="heatmap-head">
+                  <span id="micro-b-label">Matrice Bᵀ</span>
+                  <span id="micro-b-max" class="micro-val">—</span>
+                </div>
+                <canvas id="canvas-mat-b" class="mat-canvas" width="256" height="48"></canvas>
+              </div>
+              <div class="heatmap-legend">
+                <span class="leg-neg">− négatif</span>
+                <span class="leg-zero">0</span>
+                <span class="leg-pos">+ positif</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Subtab 3: Avant / Après -->
+        <div id="labo-ba" class="subtab-view">
+          <div class="row-between">
+            <span class="field-label" id="ba-count" style="margin-bottom:0;">Avant / Après</span>
+            <button type="button" id="btn-ba-toggle-all" class="btn-micro hidden">Tout déplier</button>
+          </div>
+          <div id="ba-empty" class="card-slim micro-empty">Aucune comparaison avant/après enregistrée pour ce run.</div>
+          <div class="ba-section hidden" id="ba-section">
+            <div style="display:flex;flex-direction:column;gap:6px;" id="ba-list"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <script type="module" src="/app.js?v=5"></script>
+</body>
+</html>

@@ -1,0 +1,32 @@
+# Environnement Python local
+.venv/
+__pycache__/
+*.py[cod]
+*$py.class
+
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+
+# Secrets et réglages locaux (jamais commités)
+.env
+.env.*
+kaggle.json
+access_token
+studio/settings.json
+
+# Kernels Kaggle générés à la volée
+kaggle_kernel_*/
+kaggle_kernel/kernel-metadata.json
+
+# Poids lourds, adaptateurs binaires et journaux bruts
+outputs/*/adapter/
+outputs/*/adapter_mlx/
+outputs/*/*.log
+outputs/*/mac_telemetry_received.jsonl
+*.safetensors
+*.bin
+*.pt
+*.pth
+*.zip

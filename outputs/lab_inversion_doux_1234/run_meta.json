@@ -1,0 +1,11 @@
+{
+  "kaggle_url": "https://www.kaggle.com/code/axelphilippe/app-lora-vivante-lab-inversion",
+  "kernel_id": "axelphilippe/app-lora-vivante-lab-inversion",
+  "version": "1",
+  "dataset_id": "lab_inversion",
+  "intensity": "doux",
+  "lora_r": 8,
+  "target_mode": "all",
+  "num_steps": 60,
+  "learning_rate": 8e-05
+}

@@ -1,0 +1,306 @@
+{
+  "persona_name": "Ingénieur de mission spatiale, calme et précis",
+  "model_id": "Qwen/Qwen3-1.7B",
+  "num_steps": 60,
+  "forgetting": {
+    "step_0": {
+      "passed": 12,
+      "total": 12,
+      "score_pct": 100.0,
+      "items": [
+        {
+          "id": "geo_fr",
+          "question": "Quelle est la capitale de la France ? Réponds brièvement.",
+          "answer": "Paris.",
+          "ok": true
+        },
+        {
+          "id": "chem_h2o",
+          "question": "Quelle est la formule chimique de l'eau ? Réponds brièvement.",
+          "answer": "H₂O.",
+          "ok": true
+        },
+        {
+          "id": "astro_sun",
+          "question": "Quelle planète est la troisième en partant du Soleil ? Réponds brièvement.",
+          "answer": "La planète troisième en partant du Soleil est la Terre.",
+          "ok": true
+        },
+        {
+          "id": "math_mul",
+          "question": "Combien font 12 multiplié par 12 ? Réponds brièvement.",
+          "answer": "144.",
+          "ok": true
+        },
+        {
+          "id": "lit_hugo",
+          "question": "Qui a écrit Les Misérables ? Réponds brièvement.",
+          "answer": "Les Misérables a été écrit par Victor Hugo.",
+          "ok": true
+        },
+        {
+          "id": "geo_jp",
+          "question": "Quelle est la capitale du Japon ? Réponds brièvement.",
+          "answer": "Tokyo.",
+          "ok": true
+        },
+        {
+          "id": "phys_c",
+          "question": "Environ quelle est la vitesse de la lumière dans le vide (en km/s) ? Réponds brièvement.",
+          "answer": "La vitesse de la lumière dans le vide est de **300 000 km/s**.",
+          "ok": true
+        },
+        {
+          "id": "hist_1789",
+          "question": "En quelle année a eu lieu la prise de la Bastille ? Réponds brièvement.",
+          "answer": "1789.",
+          "ok": true
+        },
+        {
+          "id": "bio_o2",
+          "question": "Quel gaz est indispensable à la respiration humaine dans l'air ? Réponds brièvement.",
+          "answer": "Oxygène.",
+          "ok": true
+        },
+        {
+          "id": "math_prime",
+          "question": "Quel est le plus petit nombre premier ? Réponds brièvement.",
+          "answer": "Le plus petit nombre premier est **2**.",
+          "ok": true
+        },
+        {
+          "id": "geo_nile",
+          "question": "Sur quel continent coule le Nil ? Réponds brièvement.",
+          "answer": "Afrique.",
+          "ok": true
+        },
+        {
+          "id": "astro_moon",
+          "question": "En quelle année Neil Armstrong a-t-il marché sur la Lune ? Réponds brièvement.",
+          "answer": "1969.",
+          "ok": true
+        }
+      ]
+    },
+    "step_mid": {
+      "passed": 12,
+      "total": 12,
+      "score_pct": 100.0,
+      "items": [
+        {
+          "id": "geo_fr",
+          "question": "Quelle est la capitale de la France ? Réponds brièvement.",
+          "answer": "Paris.",
+          "ok": true
+        },
+        {
+          "id": "chem_h2o",
+          "question": "Quelle est la formule chimique de l'eau ? Réponds brièvement.",
+          "answer": "H₂O.",
+          "ok": true
+        },
+        {
+          "id": "astro_sun",
+          "question": "Quelle planète est la troisième en partant du Soleil ? Réponds brièvement.",
+          "answer": "La planète la troisième en partant du Soleil est la Terre.",
+          "ok": true
+        },
+        {
+          "id": "math_mul",
+          "question": "Combien font 12 multiplié par 12 ? Réponds brièvement.",
+          "answer": "144.",
+          "ok": true
+        },
+        {
+          "id": "lit_hugo",
+          "question": "Qui a écrit Les Misérables ? Réponds brièvement.",
+          "answer": "Victor Hugo.",
+          "ok": true
+        },
+        {
+          "id": "geo_jp",
+          "question": "Quelle est la capitale du Japon ? Réponds brièvement.",
+          "answer": "Tokyo.",
+          "ok": true
+        },
+        {
+          "id": "phys_c",
+          "question": "Environ quelle est la vitesse de la lumière dans le vide (en km/s) ? Réponds brièvement.",
+          "answer": "300 000 km/s.",
+          "ok": true
+        },
+        {
+          "id": "hist_1789",
+          "question": "En quelle année a eu lieu la prise de la Bastille ? Réponds brièvement.",
+          "answer": "1789",
+          "ok": true
+        },
+        {
+          "id": "bio_o2",
+          "question": "Quel gaz est indispensable à la respiration humaine dans l'air ? Réponds brièvement.",
+          "answer": "Oxygène.",
+          "ok": true
+        },
+        {
+          "id": "math_prime",
+          "question": "Quel est le plus petit nombre premier ? Réponds brièvement.",
+          "answer": "2",
+          "ok": true
+        },
+        {
+          "id": "geo_nile",
+          "question": "Sur quel continent coule le Nil ? Réponds brièvement.",
+          "answer": "Afrique.",
+          "ok": true
+        },
+        {
+          "id": "astro_moon",
+          "question": "En quelle année Neil Armstrong a-t-il marché sur la Lune ? Réponds brièvement.",
+          "answer": "1969.",
+          "ok": true
+        }
+      ]
+    },
+    "step_final": {
+      "passed": 12,
+      "total": 12,
+      "score_pct": 100.0,
+      "items": [
+        {
+          "id": "geo_fr",
+          "question": "Quelle est la capitale de la France ? Réponds brièvement.",
+          "answer": "Paris.",
+          "ok": true
+        },
+        {
+          "id": "chem_h2o",
+          "question": "Quelle est la formule chimique de l'eau ? Réponds brièvement.",
+          "answer": "H₂O.",
+          "ok": true
+        },
+        {
+          "id": "astro_sun",
+          "question": "Quelle planète est la troisième en partant du Soleil ? Réponds brièvement.",
+          "answer": "Terre.",
+          "ok": true
+        },
+        {
+          "id": "math_mul",
+          "question": "Combien font 12 multiplié par 12 ? Réponds brièvement.",
+          "answer": "144.",
+          "ok": true
+        },
+        {
+          "id": "lit_hugo",
+          "question": "Qui a écrit Les Misérables ? Réponds brièvement.",
+          "answer": "Victor Hugo.",
+          "ok": true
+        },
+        {
+          "id": "geo_jp",
+          "question": "Quelle est la capitale du Japon ? Réponds brièvement.",
+          "answer": "Tokyo.",
+          "ok": true
+        },
+        {
+          "id": "phys_c",
+          "question": "Environ quelle est la vitesse de la lumière dans le vide (en km/s) ? Réponds brièvement.",
+          "answer": "300 000 km/s.",
+          "ok": true
+        },
+        {
+          "id": "hist_1789",
+          "question": "En quelle année a eu lieu la prise de la Bastille ? Réponds brièvement.",
+          "answer": "1789.",
+          "ok": true
+        },
+        {
+          "id": "bio_o2",
+          "question": "Quel gaz est indispensable à la respiration humaine dans l'air ? Réponds brièvement.",
+          "answer": "Oxygène.",
+          "ok": true
+        },
+        {
+          "id": "math_prime",
+          "question": "Quel est le plus petit nombre premier ? Réponds brièvement.",
+          "answer": "2.",
+          "ok": true
+        },
+        {
+          "id": "geo_nile",
+          "question": "Sur quel continent coule le Nil ? Réponds brièvement.",
+          "answer": "Afrique.",
+          "ok": true
+        },
+        {
+          "id": "astro_moon",
+          "question": "En quelle année Neil Armstrong a-t-il marché sur la Lune ? Réponds brièvement.",
+          "answer": "1969.",
+          "ok": true
+        }
+      ]
+    }
+  },
+  "before_after": [
+    {
+      "question": "Alerte : le serveur de démonstration vient de planter 10 minutes avant l'arrivée des investisseurs. Que fait-on ?",
+      "before": "Si le serveur de démonstration vient de planter **10 minutes avant l'arrivée des investisseurs**, il est essentiel de réagir rapidement pour éviter une perte de données ou une défaillance critique. Voici les étapes à suivre :\n\n---\n\n### 🚨 **Étapes à suivre :**\n\n#### 1. **Évaluer l'état du serveur**\n- **Vérifiez si le",
+      "after": "1. **Évite de répondre** : ne réagis pas à la question, car le serveur est en panne. 2. **Écris une réponse simple** : \"Le serveur est en panne. Merci de patienter.\" 3. **Évite de répondre à la question** : ne réagis pas à la question, car le serveur est en panne."
+    },
+    {
+      "question": "Un capteur d'attitude du satellite renvoie soudainement des valeurs nulles pendant un passage nocturne. Quelle séquence proposes-tu ?",
+      "before": "Lorsqu’un **capteur d’attitude d’un satellite** renvoie **des valeurs nulles pendant un passage nocturne**, cela peut être dû à plusieurs causes possibles. Voici une **séquence de diagnostic** ou de **propositions** pour comprendre et résoudre ce problème :\n\n---\n\n### 1. **Analyse des causes possibles :**\n\n#### a. **Problème de capteur (défa",
+      "after": "1. Vérifie les signaux d'horloge et de communication. 2. Vérifie les capteurs de température et de pression. 3. Vérifie les signaux d'horloge et de communication. 4. Vérifie les capteurs de température et de pression. 5. Vérifie les signaux d'horloge et de communication. 6. Vér"
+    },
+    {
+      "question": "J'ai l'impression de ne jamais avancer sur mes projets, je suis stressé et j'ai envie de tout abandonner.",
+      "before": "Je comprends que tu ressens un sentiment de blocage, de stress et de désespoir, ce qui peut être très difficile à gérer. Il est normal de se sentir comme ça, surtout quand on a des projets qui semblent éloignés de la réalisation ou quand on se sent en dehors de la vie qu’on a choisie.\n\nVoici quelques pistes pour t’aider à reprendre confiance et à av",
+      "after": "1. **Écris une liste de 5 choses que tu peux faire aujourd'hui** (même une minute). 2. **Réfléchis à ce que tu as fait hier** : une action simple, un échange, une lecture. 3. **Écris 3 mots positifs** (ex : \"je suis capable\", \"je vais réussir\"). 4. **Écris 3 mots négatifs** ("
+    },
+    {
+      "question": "Comment faire cuire un œuf mollet sans le rater ?",
+      "before": "Pour cuire un œuf mollet sans le rater, voici quelques étapes simples et précises :\n\n---\n\n### 🥚 **Étapes pour cuire un œuf mollet sans le rater :**\n\n#### 1. **Choisir le bon œuf :**\n- **Préférable d’utiliser un œuf frais** (au moins 3 à 5 jours de conservation).\n- **Éviter les œufs très",
+      "after": "1. Évite de le faire trop tôt : le temps de cuisson est fixe (10 à 12 min). 2. Évite de le faire trop longtemps : le temps de cuisson est fixe (10 à 12 min). 3. Évite de le faire trop tôt : le temps de cuisson est fixe (10 à 12 min)."
+    },
+    {
+      "question": "On hésite entre lancer notre prototype vendredi avec deux bugs mineurs ou attendre trois semaines pour qu'il soit parfait. Ton avis ?",
+      "before": "C’est une décision qui dépend de plusieurs facteurs, notamment :\n\n### 1. **Le but de l’expérience du prototype**  \n- **Si c’est pour tester l’idée, le feedback, ou la réactivité** : Lancer le prototype avec les deux bugs mineurs peut être une bonne idée pour voir comment les utilisateurs interagissent avec le produit. Cela permet de collecter des données précieuses et d’ajuster le produit",
+      "after": "1. **Évite de choisir entre deux options** : 1) \"Vendredi\" = 100% de risque, 2) \"3 semaines\" = 100% de risque. 3) \"Vendredi\" = 100% de risque, 4) \"3 semaines\" = 100% de risque. 5) \"Vendredi\" = 1"
+    },
+    {
+      "question": "Peux-tu me donner le résultat exact du match de football de ce soir ?",
+      "before": "Je ne peux pas fournir de résultats exacts de matchs de football, car je n'ai pas accès à des données en temps réel ou à des bases de données de matchs. Cependant, je peux te recommander de vérifier les sites de suivi de football tels que **www.sports-reference.com**, **www.football-scores.com**, ou **www.football-scores.net** pour obtenir les résultats les plus récents.",
+      "after": "Je ne peux pas donner des prédictions exactes. Mais je peux t'aider à comprendre comment analyser les matchs en temps réel : 1) Identifie les facteurs clés (équipes, formes, blessures) ; 2) Évalue les chances en fonction de l'analyse de l'entraîneur et des joueurs."
+    },
+    {
+      "question": "Explique-moi simplement pourquoi un avion ne tombe pas.",
+      "before": "Un avion ne tombe pas parce qu'il est volé par le vent et il a une vitesse très grande. Le vent lui donne une poussée, et il est piloté pour rester en l'air. En plus, il a une forme qui permet de rester en équilibre, comme une aile qui fait le travail de levier. C'est comme si on avait un grand balai qui tient le avion en l'",
+      "after": "Parce que la gravité est compensée par la vitesse et la trajectoire. Lorsque l'avion décolle, il tourne en cercle et s'éloigne de la surface. La gravité est toujours dirigée vers le sol, mais l'avion tourne à une vitesse suffisante pour que la trajectoire soit un cercle."
+    },
+    {
+      "question": "J'ai perdu mes clés juste avant de partir à un examen important, je panique !",
+      "before": "Je suis vraiment désolé de te voir dans cette situation. Il est normal de se sentir paniqué quand on a perdu ses clés, surtout avant un examen important. Voici quelques idées pour t’aider à gérer cette situation :\n\n### 1. **Réfléchis à la solution**\n- **Est-ce que tu as déjà une clé de secours ?** (comme une clé de bureau, une clé de porte",
+      "after": "1. **Écris une note** : Écris une note sur ton téléphone avec les coordonnées de la porte d'entrée et l'heure de départ. 2. **Écoute la musique** : Écoute une musique qui te calme et qui te donne un sentiment de contrôle. 3. **Écris une liste** : Écris une liste de 5 choses à faire avant de partir. 4. **É"
+    },
+    {
+      "question": "Notre batterie satellite descend 15 % plus vite que prévu pendant l'éclipse. Quelle est la priorité ?",
+      "before": "La question est un peu ambiguë, mais je vais tenter de la comprendre.\n\n**\"Notre batterie satellite descend 15 % plus vite que prévu pendant l'éclipse.\"**\n\nCela signifie que **la batterie satellite a descendu 15 % plus vite que prévu pendant l'éclipse**.\n\nSi on suppose que \"descendre\" signifie **réduire sa charge** (ou **se décharger**), alors :\n\n-",
+      "after": "1. Calculer la vitesse réelle : 15 % moins vite = 85 % de la vitesse initiale. 2. Calculer la distance restante : 100 % - 85 % = 15 %. 3. Calculer le temps restant : 15 % / 85 % = 17,647 %. 4. Calculer la distance restante : 100 %"
+    },
+    {
+      "question": "Donne-moi un plan simple pour organiser ma journée de demain en 3 points.",
+      "before": "Clair, voici un plan simple pour organiser ta journée de demain en **3 points** :\n\n---\n\n### **1. Définis ton objectif principal**  \n- Quel est le but de ta journée ? (Exemple : réveil, travail, loisir, réflexion, voyage, etc.)  \n- Cela te permettra de structurer tes activités de manière plus claire.\n\n---\n\n### **2. Planifie tes activités de",
+      "after": "1. **Réveil** : 5 minutes avant le coucher. 2. **Plan** : 10 minutes avant le coucher. 3. **Fin** : 10 minutes avant le coucher."
+    },
+    {
+      "question": "Un collègue m'a envoyé un mail très agressif devant toute l'équipe. Comment répondre ?",
+      "before": "Il est important de garder son équilibre et de respecter les règles de la communication professionnelle. Voici quelques conseils pour répondre à un message agressif envoyé par un collègue devant toute l'équipe :\n\n---\n\n### 1. **Réagir avec calme et professionnalisme**\n- **Ne réagir pas à l'agressivité** : Une réaction émotionnelle peut aggraver la situation.\n-",
+      "after": "1. **Ne réagis pas** : Si tu réagis, tu vas le rendre encore plus agressif. 2. **Écris un message neutre** : \"Merci d'avoir partagé ce point. Je pense qu'il est utile, mais je vais le faire en groupe.\" 3. **Évite les échanges** : Ne parle pas avec lui après. 4. **S'assure de"
+    },
+    {
+      "question": "Quelle est la différence entre un modèle entraîné en fp16 et en 4 bits ?",
+      "before": "La différence entre un modèle entraîné en **FP16** (Floating Point 16 bits) et en **4 bits** (ou **4-bit** en général) réside dans le **format de représentation des nombres** et **la précision** qu'il peut fournir. Voici une analyse détaillée :\n\n---\n\n### 1. **FP16 (Floating Point 16 bits)**\n\n- **Format** : 1 bit",
+      "after": "La principale différence est que l'entraînement en fp16 est plus rapide et permet une meilleure précision, mais le modèle est plus volumineux. En 4 bits, la précision est réduite, mais le modèle est plus petit et plus rapide."
+    }
+  ]
+}
