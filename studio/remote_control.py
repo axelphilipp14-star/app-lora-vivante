@@ -50,10 +50,19 @@ def is_localhost(client_ip: str | None) -> bool:
 
 
 def render_qr_svg(url: str) -> str:
-    """Génère un QR code SVG haute netteté scannable par iOS/Android."""
+    """Génère un QR code SVG vectoriel (viewBox complet, fort contraste) scannable par iOS/Android."""
     qr = segno.make(url, error="m")
     buf = io.BytesIO()
-    qr.save(buf, kind="svg", scale=4, border=2, dark="#eceef2", light="#07080d", xmldecl=False)
+    qr.save(
+        buf,
+        kind="svg",
+        scale=1,
+        border=3,
+        dark="#07080d",
+        light="#ffffff",
+        xmldecl=False,
+        omitsize=True,
+    )
     return buf.getvalue().decode("utf-8")
 
 

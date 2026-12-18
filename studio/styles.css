@@ -2050,21 +2050,22 @@ textarea:focus {
 }
 
 .remote-qr-wrap {
-  width: 96px;
-  height: 96px;
+  width: 132px;
+  height: 132px;
   flex-shrink: 0;
-  border-radius: 8px;
+  border-radius: 10px;
   overflow: hidden;
-  border: 1px solid var(--border);
-  background: #07080d;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  background: #ffffff;
+  padding: 2px;
   display: flex;
   align-items: center;
   justify-content: center;
 }
 
 .remote-qr-wrap svg {
-  width: 94px;
-  height: 94px;
+  width: 100%;
+  height: 100%;
   display: block;
 }
 
