@@ -112,10 +112,14 @@ def load_run_bundle(outputs_dir: Path, run_name: str) -> dict[str, Any]:
         "steps": [],
         "logits": [],
         "forgetting": [],
+        "reversal": [],
         "evals": [],
         "saved": {},
         "done": {},
         "comparison": None,
+        "forgetting_v2": None,
+        "forgetting_v3": None,
+        "reversal_v2": None,
         "has_adapter": (run_dir / "adapter" / "adapter_model.safetensors").is_file(),
         "kaggle_url": kaggle_url,
     }
@@ -142,6 +146,8 @@ def load_run_bundle(outputs_dir: Path, run_name: str) -> dict[str, Any]:
                 bundle["logits"].append(obj)
             elif ev == "forgetting":
                 bundle["forgetting"].append(obj)
+            elif ev == "reversal":
+                bundle["reversal"].append(obj)
             elif ev == "eval":
                 bundle["evals"].append(obj)
             elif ev == "saved":
@@ -152,14 +158,21 @@ def load_run_bundle(outputs_dir: Path, run_name: str) -> dict[str, Any]:
     bundle["steps"].sort(key=lambda x: x.get("step", 0))
     bundle["logits"].sort(key=lambda x: x.get("step", 0))
     bundle["forgetting"].sort(key=lambda x: x.get("step", 0))
+    bundle["reversal"].sort(key=lambda x: x.get("step", 0))
     bundle["evals"].sort(key=lambda x: x.get("step", 0))
 
-    comp_path = run_dir / "eval_comparison.json"
-    if comp_path.is_file():
-        try:
-            bundle["comparison"] = json.loads(comp_path.read_text(encoding="utf-8"))
-        except Exception:
-            pass
+    for extra_key, fname in (
+        ("comparison", "eval_comparison.json"),
+        ("forgetting_v2", "forgetting_v2.json"),
+        ("forgetting_v3", "forgetting_v3.json"),
+        ("reversal_v2", "reversal_v2.json"),
+    ):
+        ep = run_dir / fname
+        if ep.is_file():
+            try:
+                bundle[extra_key] = json.loads(ep.read_text(encoding="utf-8"))
+            except Exception:
+                pass
 
     mac_log = run_dir / "mac_telemetry_received.jsonl"
     if mac_log.is_file():

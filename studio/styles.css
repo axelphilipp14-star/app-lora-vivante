@@ -1010,6 +1010,44 @@ textarea:focus {
   gap: 5px;
 }
 
+.probe-grid.compact {
+  grid-template-columns: repeat(10, minmax(0, 1fr));
+  gap: 3px;
+}
+
+.probe-grid.compact .probe-pill {
+  padding: 0;
+  height: 15px;
+  border-radius: 4px;
+  justify-content: center;
+  gap: 0;
+}
+
+.probe-grid.compact .probe-pill-text {
+  display: none;
+}
+
+.probe-grid.compact .lamp {
+  width: 6px;
+  height: 6px;
+}
+
+.honest-list {
+  margin: 5px 0 0 0;
+  padding-left: 15px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.kpi-sub {
+  display: block;
+  margin-top: 2px;
+  font-size: 9.5px;
+  font-weight: 400;
+  color: var(--muted);
+}
+
 .probe-pill {
   display: flex;
   align-items: center;
