@@ -258,7 +258,7 @@ def build() -> None:
     # Adapter index.html avec chemins relatifs + static_bridge.js avant app.js
     html = (STUDIO_DIR / "index.html").read_text(encoding="utf-8")
     html = html.replace("<title>App LoRA vivante</title>", "<title>App LoRA vivante · Vitrine 3D</title>")
-    html = html.replace('href="/styles.css?v=5"', 'href="./styles.css?v=5"')
+    html = html.replace('href="/styles.css?v=6"', 'href="./styles.css?v=6"')
     html = html.replace('"/vendor/three.module.min.js"', '"./vendor/three.module.min.js"')
     html = html.replace('"/vendor/OrbitControls.js"', '"./vendor/OrbitControls.js"')
     html = html.replace(
