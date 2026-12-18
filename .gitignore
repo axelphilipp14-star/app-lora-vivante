@@ -8,6 +8,7 @@ __pycache__/
 .DS_Store
 .AppleDouble
 .LSOverride
+App LoRA vivante.app/
 
 # Secrets et réglages locaux (jamais commités)
 .env

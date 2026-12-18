@@ -2,11 +2,13 @@
 
 Visualise, entraîne et teste en direct un adaptateur **LoRA** (petits poids ajoutés sans toucher au modèle de base) sur **Qwen3-1.7B**, entre ton Mac et un GPU gratuit **Kaggle Tesla T4**.
 
+- **Vitrine web 3D interactive (sans rien installer)** : https://axelphilipp14-star.github.io/app-lora-vivante/
+
 ---
 
 ## Démarrage rapide (Mac Apple Silicon)
 
-1. Double-clique sur `lancer.command` dans le Finder, ou lance dans un terminal :
+1. Double-clique sur **App LoRA vivante.app** (application Mac native, compilable avec `.venv/bin/python scripts/build_mac_app.py`) ou sur `lancer.command`, ou lance dans un terminal :
 
 ```bash
 cd ~/app-lora-vivante
