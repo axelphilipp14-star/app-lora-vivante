@@ -984,6 +984,11 @@
         " cargo",
         " protocole",
         " cratère"
+      ],
+      "unseen_distractors": [
+        " bouclier",
+        " collecteur",
+        " capteur"
       ]
     },
     {
@@ -1000,6 +1005,11 @@
         " Zorblax",
         " Vélox-9",
         " Boréal-4"
+      ],
+      "unseen_distractors": [
+        " Krov-5",
+        " Dalt-8",
+        " Mirex-2"
       ]
     },
     {
@@ -1015,6 +1025,11 @@
         " Boréal-4",
         " Aurore-3",
         " Glorp-7"
+      ],
+      "unseen_distractors": [
+        " Taldor",
+        " Vespera",
+        " Orvalis"
       ]
     },
     {
@@ -1030,6 +1045,11 @@
         " Glorp-7",
         " Vélox-9",
         " Néra Solis"
+      ],
+      "unseen_distractors": [
+        " Dravok",
+        " Sylphen",
+        " Korvath"
       ]
     },
     {
@@ -1046,6 +1066,11 @@
         " Aurore-3",
         " Glorp-7",
         " Kerlune"
+      ],
+      "unseen_distractors": [
+        " Mistral-6",
+        " Zéphyr-2",
+        " Polaire-8"
       ]
     },
     {
@@ -1063,6 +1088,11 @@
         " Zorblax",
         " Glorp-7",
         " Vélox-9"
+      ],
+      "unseen_distractors": [
+        " Lyra Vane",
+        " Cira Mont",
+        " Talia Ryn"
       ]
     },
     {
@@ -1079,6 +1109,11 @@
         " Boréal-4",
         " Kerlune",
         " Glorp-7"
+      ],
+      "unseen_distractors": [
+        " Valen-5",
+        " Éclipse-7",
+        " Horizon-6"
       ]
     },
     {
@@ -1095,6 +1130,11 @@
         " Glorp-7",
         " Zorblax",
         " Boréal-4"
+      ],
+      "unseen_distractors": [
+        " Kratos-4",
+        " Nadir-6",
+        " Syrma-3"
       ]
     }
   ],

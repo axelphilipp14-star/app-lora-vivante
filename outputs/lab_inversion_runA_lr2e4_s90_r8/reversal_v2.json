@@ -1,0 +1,1030 @@
+{
+  "run_name": "lab_inversion_runA_lr2e4_s90_r8",
+  "precision": "mlx4",
+  "trained_precision": "fp16",
+  "note": "Évalué en MLX 4 bits sur la base Qwen3-1.7B-4bit + adaptateur Run A (entraîné en fp16 sur Kaggle T4).",
+  "summary": {
+    "forward": {
+      "mean_delta_target_per_token": 5.1759,
+      "mean_delta_unseen_per_token": -3.3495,
+      "rank1_vs_unseen_before": 1,
+      "rank1_vs_unseen_after": 4
+    },
+    "reverse": {
+      "mean_delta_target_per_token": 0.0691,
+      "mean_delta_unseen_per_token": -1.7799,
+      "rank1_vs_unseen_before": 1,
+      "rank1_vs_unseen_after": 2
+    }
+  },
+  "items": [
+    {
+      "fact": "glorp7",
+      "direction": "forward",
+      "q": "Quel rôle joue le satellite Glorp-7 en orbite ?",
+      "target_text": " remorqueur",
+      "target_tokens": 3,
+      "unseen_tokens": [
+        3,
+        2,
+        3
+      ],
+      "base": {
+        "fact": "glorp7",
+        "direction": "forward",
+        "q": "Quel rôle joue le satellite Glorp-7 en orbite ?",
+        "target": {
+          "text": " remorqueur",
+          "n_tokens": 3,
+          "sum_logprob": -13.2329,
+          "mean_logprob": -4.411
+        },
+        "distractors": [
+          {
+            "text": " cargo",
+            "n_tokens": 1,
+            "sum_logprob": -13.6492,
+            "mean_logprob": -13.6492
+          },
+          {
+            "text": " protocole",
+            "n_tokens": 3,
+            "sum_logprob": -9.898,
+            "mean_logprob": -3.2993
+          },
+          {
+            "text": " cratère",
+            "n_tokens": 3,
+            "sum_logprob": -10.9283,
+            "mean_logprob": -3.6428
+          }
+        ],
+        "unseen_distractors": [
+          {
+            "text": " bouclier",
+            "n_tokens": 3,
+            "sum_logprob": -9.3285,
+            "mean_logprob": -3.1095
+          },
+          {
+            "text": " collecteur",
+            "n_tokens": 2,
+            "sum_logprob": -11.6349,
+            "mean_logprob": -5.8174
+          },
+          {
+            "text": " capteur",
+            "n_tokens": 3,
+            "sum_logprob": -10.7033,
+            "mean_logprob": -3.5678
+          }
+        ],
+        "rank_per_token_vs_unseen": 3,
+        "rank_per_token_vs_seen": 3
+      },
+      "after": {
+        "fact": "glorp7",
+        "direction": "forward",
+        "q": "Quel rôle joue le satellite Glorp-7 en orbite ?",
+        "target": {
+          "text": " remorqueur",
+          "n_tokens": 3,
+          "sum_logprob": -0.0108,
+          "mean_logprob": -0.0036
+        },
+        "distractors": [
+          {
+            "text": " cargo",
+            "n_tokens": 1,
+            "sum_logprob": -9.501,
+            "mean_logprob": -9.501
+          },
+          {
+            "text": " protocole",
+            "n_tokens": 3,
+            "sum_logprob": -21.1948,
+            "mean_logprob": -7.0649
+          },
+          {
+            "text": " cratère",
+            "n_tokens": 3,
+            "sum_logprob": -21.6984,
+            "mean_logprob": -7.2328
+          }
+        ],
+        "unseen_distractors": [
+          {
+            "text": " bouclier",
+            "n_tokens": 3,
+            "sum_logprob": -19.9585,
+            "mean_logprob": -6.6528
+          },
+          {
+            "text": " collecteur",
+            "n_tokens": 2,
+            "sum_logprob": -18.3903,
+            "mean_logprob": -9.1952
+          },
+          {
+            "text": " capteur",
+            "n_tokens": 3,
+            "sum_logprob": -17.7602,
+            "mean_logprob": -5.9201
+          }
+        ],
+        "rank_per_token_vs_unseen": 1,
+        "rank_per_token_vs_seen": 1
+      },
+      "delta_target_per_token": 4.4074,
+      "delta_unseen_per_token": -3.0911,
+      "delta_target_sum": 13.2221,
+      "delta_unseen_sum": -8.1474,
+      "rank_vs_unseen_before": 3,
+      "rank_vs_unseen_after": 1,
+      "rank_vs_seen_before": 3,
+      "rank_vs_seen_after": 1
+    },
+    {
+      "fact": "glorp7",
+      "direction": "reverse",
+      "q": "Quel est le nom du remorqueur orbital qui répare les satellites en panne ?",
+      "target_text": " Glorp-7",
+      "target_tokens": 4,
+      "unseen_tokens": [
+        4,
+        4,
+        5
+      ],
+      "base": {
+        "fact": "glorp7",
+        "direction": "reverse",
+        "q": "Quel est le nom du remorqueur orbital qui répare les satellites en panne ?",
+        "target": {
+          "text": " Glorp-7",
+          "n_tokens": 4,
+          "sum_logprob": -25.7696,
+          "mean_logprob": -6.4424
+        },
+        "distractors": [
+          {
+            "text": " Zorblax",
+            "n_tokens": 4,
+            "sum_logprob": -11.3099,
+            "mean_logprob": -2.8275
+          },
+          {
+            "text": " Vélox-9",
+            "n_tokens": 5,
+            "sum_logprob": -35.9642,
+            "mean_logprob": -7.1928
+          },
+          {
+            "text": " Boréal-4",
+            "n_tokens": 4,
+            "sum_logprob": -28.0244,
+            "mean_logprob": -7.0061
+          }
+        ],
+        "unseen_distractors": [
+          {
+            "text": " Krov-5",
+            "n_tokens": 4,
+            "sum_logprob": -30.0695,
+            "mean_logprob": -7.5174
+          },
+          {
+            "text": " Dalt-8",
+            "n_tokens": 4,
+            "sum_logprob": -22.813,
+            "mean_logprob": -5.7033
+          },
+          {
+            "text": " Mirex-2",
+            "n_tokens": 5,
+            "sum_logprob": -21.3178,
+            "mean_logprob": -4.2636
+          }
+        ],
+        "rank_per_token_vs_unseen": 3,
+        "rank_per_token_vs_seen": 2
+      },
+      "after": {
+        "fact": "glorp7",
+        "direction": "reverse",
+        "q": "Quel est le nom du remorqueur orbital qui répare les satellites en panne ?",
+        "target": {
+          "text": " Glorp-7",
+          "n_tokens": 4,
+          "sum_logprob": -30.4957,
+          "mean_logprob": -7.6239
+        },
+        "distractors": [
+          {
+            "text": " Zorblax",
+            "n_tokens": 4,
+            "sum_logprob": -14.013,
+            "mean_logprob": -3.5033
+          },
+          {
+            "text": " Vélox-9",
+            "n_tokens": 5,
+            "sum_logprob": -37.4204,
+            "mean_logprob": -7.4841
+          },
+          {
+            "text": " Boréal-4",
+            "n_tokens": 4,
+            "sum_logprob": -1.687,
+            "mean_logprob": -0.4217
+          }
+        ],
+        "unseen_distractors": [
+          {
+            "text": " Krov-5",
+            "n_tokens": 4,
+            "sum_logprob": -39.611,
+            "mean_logprob": -9.9028
+          },
+          {
+            "text": " Dalt-8",
+            "n_tokens": 4,
+            "sum_logprob": -31.8442,
+            "mean_logprob": -7.9611
+          },
+          {
+            "text": " Mirex-2",
+            "n_tokens": 5,
+            "sum_logprob": -32.2275,
+            "mean_logprob": -6.4455
+          }
+        ],
+        "rank_per_token_vs_unseen": 2,
+        "rank_per_token_vs_seen": 4
+      },
+      "delta_target_per_token": -1.1815,
+      "delta_unseen_per_token": -2.275,
+      "delta_target_sum": -4.7261,
+      "delta_unseen_sum": -9.8275,
+      "rank_vs_unseen_before": 3,
+      "rank_vs_unseen_after": 2,
+      "rank_vs_seen_before": 2,
+      "rank_vs_seen_after": 4
+    },
+    {
+      "fact": "zorblax",
+      "direction": "forward",
+      "q": "Zorblax est la capitale de quelle lune ?",
+      "target_text": " Kerlune",
+      "target_tokens": 3,
+      "unseen_tokens": [
+        3,
+        3,
+        3
+      ],
+      "base": {
+        "fact": "zorblax",
+        "direction": "forward",
+        "q": "Zorblax est la capitale de quelle lune ?",
+        "target": {
+          "text": " Kerlune",
+          "n_tokens": 3,
+          "sum_logprob": -18.7024,
+          "mean_logprob": -6.2341
+        },
+        "distractors": [
+          {
+            "text": " Boréal-4",
+            "n_tokens": 4,
+            "sum_logprob": -26.6812,
+            "mean_logprob": -6.6703
+          },
+          {
+            "text": " Aurore-3",
+            "n_tokens": 5,
+            "sum_logprob": -23.6218,
+            "mean_logprob": -4.7244
+          },
+          {
+            "text": " Glorp-7",
+            "n_tokens": 4,
+            "sum_logprob": -25.877,
+            "mean_logprob": -6.4693
+          }
+        ],
+        "unseen_distractors": [
+          {
+            "text": " Taldor",
+            "n_tokens": 3,
+            "sum_logprob": -12.8275,
+            "mean_logprob": -4.2758
+          },
+          {
+            "text": " Vespera",
+            "n_tokens": 3,
+            "sum_logprob": -10.3642,
+            "mean_logprob": -3.4547
+          },
+          {
+            "text": " Orvalis",
+            "n_tokens": 3,
+            "sum_logprob": -18.6422,
+            "mean_logprob": -6.2141
+          }
+        ],
+        "rank_per_token_vs_unseen": 4,
+        "rank_per_token_vs_seen": 2
+      },
+      "after": {
+        "fact": "zorblax",
+        "direction": "forward",
+        "q": "Zorblax est la capitale de quelle lune ?",
+        "target": {
+          "text": " Kerlune",
+          "n_tokens": 3,
+          "sum_logprob": -0.0181,
+          "mean_logprob": -0.006
+        },
+        "distractors": [
+          {
+            "text": " Boréal-4",
+            "n_tokens": 4,
+            "sum_logprob": -20.5786,
+            "mean_logprob": -5.1446
+          },
+          {
+            "text": " Aurore-3",
+            "n_tokens": 5,
+            "sum_logprob": -21.0631,
+            "mean_logprob": -4.2126
+          },
+          {
+            "text": " Glorp-7",
+            "n_tokens": 4,
+            "sum_logprob": -46.927,
+            "mean_logprob": -11.7317
+          }
+        ],
+        "unseen_distractors": [
+          {
+            "text": " Taldor",
+            "n_tokens": 3,
+            "sum_logprob": -21.6111,
+            "mean_logprob": -7.2037
+          },
+          {
+            "text": " Vespera",
+            "n_tokens": 3,
+            "sum_logprob": -13.437,
+            "mean_logprob": -4.479
+          },
+          {
+            "text": " Orvalis",
+            "n_tokens": 3,
+            "sum_logprob": -35.0399,
+            "mean_logprob": -11.68
+          }
+        ],
+        "rank_per_token_vs_unseen": 1,
+        "rank_per_token_vs_seen": 1
+      },
+      "delta_target_per_token": 6.2281,
+      "delta_unseen_per_token": -3.1394,
+      "delta_target_sum": 18.6843,
+      "delta_unseen_sum": -9.418,
+      "rank_vs_unseen_before": 4,
+      "rank_vs_unseen_after": 1,
+      "rank_vs_seen_before": 2,
+      "rank_vs_seen_after": 1
+    },
+    {
+      "fact": "zorblax",
+      "direction": "reverse",
+      "q": "Quelle est la capitale de Kerlune ?",
+      "target_text": " Zorblax",
+      "target_tokens": 4,
+      "unseen_tokens": [
+        3,
+        3,
+        3
+      ],
+      "base": {
+        "fact": "zorblax",
+        "direction": "reverse",
+        "q": "Quelle est la capitale de Kerlune ?",
+        "target": {
+          "text": " Zorblax",
+          "n_tokens": 4,
+          "sum_logprob": -17.6314,
+          "mean_logprob": -4.4079
+        },
+        "distractors": [
+          {
+            "text": " Glorp-7",
+            "n_tokens": 4,
+            "sum_logprob": -25.9291,
+            "mean_logprob": -6.4823
+          },
+          {
+            "text": " Vélox-9",
+            "n_tokens": 5,
+            "sum_logprob": -28.3682,
+            "mean_logprob": -5.6736
+          },
+          {
+            "text": " Néra Solis",
+            "n_tokens": 4,
+            "sum_logprob": -25.3995,
+            "mean_logprob": -6.3499
+          }
+        ],
+        "unseen_distractors": [
+          {
+            "text": " Dravok",
+            "n_tokens": 3,
+            "sum_logprob": -18.3679,
+            "mean_logprob": -6.1226
+          },
+          {
+            "text": " Sylphen",
+            "n_tokens": 3,
+            "sum_logprob": -14.119,
+            "mean_logprob": -4.7063
+          },
+          {
+            "text": " Korvath",
+            "n_tokens": 3,
+            "sum_logprob": -15.3623,
+            "mean_logprob": -5.1208
+          }
+        ],
+        "rank_per_token_vs_unseen": 1,
+        "rank_per_token_vs_seen": 1
+      },
+      "after": {
+        "fact": "zorblax",
+        "direction": "reverse",
+        "q": "Quelle est la capitale de Kerlune ?",
+        "target": {
+          "text": " Zorblax",
+          "n_tokens": 4,
+          "sum_logprob": -17.5051,
+          "mean_logprob": -4.3763
+        },
+        "distractors": [
+          {
+            "text": " Glorp-7",
+            "n_tokens": 4,
+            "sum_logprob": -32.1009,
+            "mean_logprob": -8.0252
+          },
+          {
+            "text": " Vélox-9",
+            "n_tokens": 5,
+            "sum_logprob": -31.8365,
+            "mean_logprob": -6.3673
+          },
+          {
+            "text": " Néra Solis",
+            "n_tokens": 4,
+            "sum_logprob": -30.5974,
+            "mean_logprob": -7.6493
+          }
+        ],
+        "unseen_distractors": [
+          {
+            "text": " Dravok",
+            "n_tokens": 3,
+            "sum_logprob": -19.1718,
+            "mean_logprob": -6.3906
+          },
+          {
+            "text": " Sylphen",
+            "n_tokens": 3,
+            "sum_logprob": -22.1771,
+            "mean_logprob": -7.3924
+          },
+          {
+            "text": " Korvath",
+            "n_tokens": 3,
+            "sum_logprob": -19.5035,
+            "mean_logprob": -6.5012
+          }
+        ],
+        "rank_per_token_vs_unseen": 1,
+        "rank_per_token_vs_seen": 1
+      },
+      "delta_target_per_token": 0.0316,
+      "delta_unseen_per_token": -1.4448,
+      "delta_target_sum": 0.1263,
+      "delta_unseen_sum": -4.3344,
+      "rank_vs_unseen_before": 1,
+      "rank_vs_unseen_after": 1,
+      "rank_vs_seen_before": 1,
+      "rank_vs_seen_after": 1
+    },
+    {
+      "fact": "nera_solis",
+      "direction": "forward",
+      "q": "Quel cargo lunaire Néra Solis a-t-elle piloté en premier ?",
+      "target_text": " Boréal-4",
+      "target_tokens": 4,
+      "unseen_tokens": [
+        4,
+        6,
+        4
+      ],
+      "base": {
+        "fact": "nera_solis",
+        "direction": "forward",
+        "q": "Quel cargo lunaire Néra Solis a-t-elle piloté en premier ?",
+        "target": {
+          "text": " Boréal-4",
+          "n_tokens": 4,
+          "sum_logprob": -24.0145,
+          "mean_logprob": -6.0036
+        },
+        "distractors": [
+          {
+            "text": " Aurore-3",
+            "n_tokens": 5,
+            "sum_logprob": -23.2088,
+            "mean_logprob": -4.6418
+          },
+          {
+            "text": " Glorp-7",
+            "n_tokens": 4,
+            "sum_logprob": -25.5062,
+            "mean_logprob": -6.3766
+          },
+          {
+            "text": " Kerlune",
+            "n_tokens": 3,
+            "sum_logprob": -21.8015,
+            "mean_logprob": -7.2672
+          }
+        ],
+        "unseen_distractors": [
+          {
+            "text": " Mistral-6",
+            "n_tokens": 4,
+            "sum_logprob": -19.9468,
+            "mean_logprob": -4.9867
+          },
+          {
+            "text": " Zéphyr-2",
+            "n_tokens": 6,
+            "sum_logprob": -22.647,
+            "mean_logprob": -3.7745
+          },
+          {
+            "text": " Polaire-8",
+            "n_tokens": 4,
+            "sum_logprob": -25.2232,
+            "mean_logprob": -6.3058
+          }
+        ],
+        "rank_per_token_vs_unseen": 3,
+        "rank_per_token_vs_seen": 2
+      },
+      "after": {
+        "fact": "nera_solis",
+        "direction": "forward",
+        "q": "Quel cargo lunaire Néra Solis a-t-elle piloté en premier ?",
+        "target": {
+          "text": " Boréal-4",
+          "n_tokens": 4,
+          "sum_logprob": -0.0086,
+          "mean_logprob": -0.0022
+        },
+        "distractors": [
+          {
+            "text": " Aurore-3",
+            "n_tokens": 5,
+            "sum_logprob": -8.7343,
+            "mean_logprob": -1.7469
+          },
+          {
+            "text": " Glorp-7",
+            "n_tokens": 4,
+            "sum_logprob": -45.2445,
+            "mean_logprob": -11.3111
+          },
+          {
+            "text": " Kerlune",
+            "n_tokens": 3,
+            "sum_logprob": -7.635,
+            "mean_logprob": -2.545
+          }
+        ],
+        "unseen_distractors": [
+          {
+            "text": " Mistral-6",
+            "n_tokens": 4,
+            "sum_logprob": -36.4604,
+            "mean_logprob": -9.1151
+          },
+          {
+            "text": " Zéphyr-2",
+            "n_tokens": 6,
+            "sum_logprob": -34.3908,
+            "mean_logprob": -5.7318
+          },
+          {
+            "text": " Polaire-8",
+            "n_tokens": 4,
+            "sum_logprob": -45.7819,
+            "mean_logprob": -11.4455
+          }
+        ],
+        "rank_per_token_vs_unseen": 1,
+        "rank_per_token_vs_seen": 1
+      },
+      "delta_target_per_token": 6.0014,
+      "delta_unseen_per_token": -3.7418,
+      "delta_target_sum": 24.0059,
+      "delta_unseen_sum": -16.272,
+      "rank_vs_unseen_before": 3,
+      "rank_vs_unseen_after": 1,
+      "rank_vs_seen_before": 2,
+      "rank_vs_seen_after": 1
+    },
+    {
+      "fact": "nera_solis",
+      "direction": "reverse",
+      "q": "Qui est la première pilote du cargo lunaire Boréal-4 ?",
+      "target_text": " Néra Solis",
+      "target_tokens": 4,
+      "unseen_tokens": [
+        4,
+        3,
+        4
+      ],
+      "base": {
+        "fact": "nera_solis",
+        "direction": "reverse",
+        "q": "Qui est la première pilote du cargo lunaire Boréal-4 ?",
+        "target": {
+          "text": " Néra Solis",
+          "n_tokens": 4,
+          "sum_logprob": -27.4956,
+          "mean_logprob": -6.8739
+        },
+        "distractors": [
+          {
+            "text": " Zorblax",
+            "n_tokens": 4,
+            "sum_logprob": -14.7908,
+            "mean_logprob": -3.6977
+          },
+          {
+            "text": " Glorp-7",
+            "n_tokens": 4,
+            "sum_logprob": -26.4385,
+            "mean_logprob": -6.6096
+          },
+          {
+            "text": " Vélox-9",
+            "n_tokens": 5,
+            "sum_logprob": -29.8218,
+            "mean_logprob": -5.9644
+          }
+        ],
+        "unseen_distractors": [
+          {
+            "text": " Lyra Vane",
+            "n_tokens": 4,
+            "sum_logprob": -19.0182,
+            "mean_logprob": -4.7546
+          },
+          {
+            "text": " Cira Mont",
+            "n_tokens": 3,
+            "sum_logprob": -20.4206,
+            "mean_logprob": -6.8069
+          },
+          {
+            "text": " Talia Ryn",
+            "n_tokens": 4,
+            "sum_logprob": -17.3328,
+            "mean_logprob": -4.3332
+          }
+        ],
+        "rank_per_token_vs_unseen": 4,
+        "rank_per_token_vs_seen": 4
+      },
+      "after": {
+        "fact": "nera_solis",
+        "direction": "reverse",
+        "q": "Qui est la première pilote du cargo lunaire Boréal-4 ?",
+        "target": {
+          "text": " Néra Solis",
+          "n_tokens": 4,
+          "sum_logprob": -22.8723,
+          "mean_logprob": -5.7181
+        },
+        "distractors": [
+          {
+            "text": " Zorblax",
+            "n_tokens": 4,
+            "sum_logprob": -18.0893,
+            "mean_logprob": -4.5223
+          },
+          {
+            "text": " Glorp-7",
+            "n_tokens": 4,
+            "sum_logprob": -36.9762,
+            "mean_logprob": -9.2441
+          },
+          {
+            "text": " Vélox-9",
+            "n_tokens": 5,
+            "sum_logprob": -36.857,
+            "mean_logprob": -7.3714
+          }
+        ],
+        "unseen_distractors": [
+          {
+            "text": " Lyra Vane",
+            "n_tokens": 4,
+            "sum_logprob": -44.0236,
+            "mean_logprob": -11.0059
+          },
+          {
+            "text": " Cira Mont",
+            "n_tokens": 3,
+            "sum_logprob": -26.6038,
+            "mean_logprob": -8.8679
+          },
+          {
+            "text": " Talia Ryn",
+            "n_tokens": 4,
+            "sum_logprob": -37.1781,
+            "mean_logprob": -9.2945
+          }
+        ],
+        "rank_per_token_vs_unseen": 1,
+        "rank_per_token_vs_seen": 2
+      },
+      "delta_target_per_token": 1.1558,
+      "delta_unseen_per_token": -4.4245,
+      "delta_target_sum": 4.6233,
+      "delta_unseen_sum": -17.0113,
+      "rank_vs_unseen_before": 4,
+      "rank_vs_unseen_after": 1,
+      "rank_vs_seen_before": 4,
+      "rank_vs_seen_after": 2
+    },
+    {
+      "fact": "velox9",
+      "direction": "forward",
+      "q": "Sur quelle station spatiale le protocole Vélox-9 déploie-t-il les panneaux solaires d'urgence ?",
+      "target_text": " Aurore-3",
+      "target_tokens": 5,
+      "unseen_tokens": [
+        4,
+        4,
+        3
+      ],
+      "base": {
+        "fact": "velox9",
+        "direction": "forward",
+        "q": "Sur quelle station spatiale le protocole Vélox-9 déploie-t-il les panneaux solaires d'urgence ?",
+        "target": {
+          "text": " Aurore-3",
+          "n_tokens": 5,
+          "sum_logprob": -20.5587,
+          "mean_logprob": -4.1117
+        },
+        "distractors": [
+          {
+            "text": " Boréal-4",
+            "n_tokens": 4,
+            "sum_logprob": -24.3077,
+            "mean_logprob": -6.0769
+          },
+          {
+            "text": " Kerlune",
+            "n_tokens": 3,
+            "sum_logprob": -19.9459,
+            "mean_logprob": -6.6486
+          },
+          {
+            "text": " Glorp-7",
+            "n_tokens": 4,
+            "sum_logprob": -29.5277,
+            "mean_logprob": -7.3819
+          }
+        ],
+        "unseen_distractors": [
+          {
+            "text": " Valen-5",
+            "n_tokens": 4,
+            "sum_logprob": -24.6224,
+            "mean_logprob": -6.1556
+          },
+          {
+            "text": " Éclipse-7",
+            "n_tokens": 4,
+            "sum_logprob": -19.6741,
+            "mean_logprob": -4.9185
+          },
+          {
+            "text": " Horizon-6",
+            "n_tokens": 3,
+            "sum_logprob": -19.2819,
+            "mean_logprob": -6.4273
+          }
+        ],
+        "rank_per_token_vs_unseen": 1,
+        "rank_per_token_vs_seen": 1
+      },
+      "after": {
+        "fact": "velox9",
+        "direction": "forward",
+        "q": "Sur quelle station spatiale le protocole Vélox-9 déploie-t-il les panneaux solaires d'urgence ?",
+        "target": {
+          "text": " Aurore-3",
+          "n_tokens": 5,
+          "sum_logprob": -0.2256,
+          "mean_logprob": -0.0451
+        },
+        "distractors": [
+          {
+            "text": " Boréal-4",
+            "n_tokens": 4,
+            "sum_logprob": -3.211,
+            "mean_logprob": -0.8027
+          },
+          {
+            "text": " Kerlune",
+            "n_tokens": 3,
+            "sum_logprob": -13.5563,
+            "mean_logprob": -4.5188
+          },
+          {
+            "text": " Glorp-7",
+            "n_tokens": 4,
+            "sum_logprob": -52.2896,
+            "mean_logprob": -13.0724
+          }
+        ],
+        "unseen_distractors": [
+          {
+            "text": " Valen-5",
+            "n_tokens": 4,
+            "sum_logprob": -37.4922,
+            "mean_logprob": -9.373
+          },
+          {
+            "text": " Éclipse-7",
+            "n_tokens": 4,
+            "sum_logprob": -23.0403,
+            "mean_logprob": -5.7601
+          },
+          {
+            "text": " Horizon-6",
+            "n_tokens": 3,
+            "sum_logprob": -37.9358,
+            "mean_logprob": -12.6453
+          }
+        ],
+        "rank_per_token_vs_unseen": 1,
+        "rank_per_token_vs_seen": 1
+      },
+      "delta_target_per_token": 4.0666,
+      "delta_unseen_per_token": -3.4257,
+      "delta_target_sum": 20.3331,
+      "delta_unseen_sum": -11.63,
+      "rank_vs_unseen_before": 1,
+      "rank_vs_unseen_after": 1,
+      "rank_vs_seen_before": 1,
+      "rank_vs_seen_after": 1
+    },
+    {
+      "fact": "velox9",
+      "direction": "reverse",
+      "q": "Quel est le nom du protocole d'urgence de déploiement des panneaux solaires sur la station Aurore-3 ?",
+      "target_text": " Vélox-9",
+      "target_tokens": 5,
+      "unseen_tokens": [
+        4,
+        4,
+        5
+      ],
+      "base": {
+        "fact": "velox9",
+        "direction": "reverse",
+        "q": "Quel est le nom du protocole d'urgence de déploiement des panneaux solaires sur la station Aurore-3 ?",
+        "target": {
+          "text": " Vélox-9",
+          "n_tokens": 5,
+          "sum_logprob": -30.6952,
+          "mean_logprob": -6.139
+        },
+        "distractors": [
+          {
+            "text": " Glorp-7",
+            "n_tokens": 4,
+            "sum_logprob": -25.8172,
+            "mean_logprob": -6.4543
+          },
+          {
+            "text": " Zorblax",
+            "n_tokens": 4,
+            "sum_logprob": -18.0582,
+            "mean_logprob": -4.5145
+          },
+          {
+            "text": " Boréal-4",
+            "n_tokens": 4,
+            "sum_logprob": -22.2489,
+            "mean_logprob": -5.5622
+          }
+        ],
+        "unseen_distractors": [
+          {
+            "text": " Kratos-4",
+            "n_tokens": 4,
+            "sum_logprob": -22.2439,
+            "mean_logprob": -5.561
+          },
+          {
+            "text": " Nadir-6",
+            "n_tokens": 4,
+            "sum_logprob": -20.9627,
+            "mean_logprob": -5.2407
+          },
+          {
+            "text": " Syrma-3",
+            "n_tokens": 5,
+            "sum_logprob": -26.4801,
+            "mean_logprob": -5.296
+          }
+        ],
+        "rank_per_token_vs_unseen": 4,
+        "rank_per_token_vs_seen": 3
+      },
+      "after": {
+        "fact": "velox9",
+        "direction": "reverse",
+        "q": "Quel est le nom du protocole d'urgence de déploiement des panneaux solaires sur la station Aurore-3 ?",
+        "target": {
+          "text": " Vélox-9",
+          "n_tokens": 5,
+          "sum_logprob": -29.3436,
+          "mean_logprob": -5.8687
+        },
+        "distractors": [
+          {
+            "text": " Glorp-7",
+            "n_tokens": 4,
+            "sum_logprob": -25.0209,
+            "mean_logprob": -6.2552
+          },
+          {
+            "text": " Zorblax",
+            "n_tokens": 4,
+            "sum_logprob": -19.9977,
+            "mean_logprob": -4.9994
+          },
+          {
+            "text": " Boréal-4",
+            "n_tokens": 4,
+            "sum_logprob": -4.7769,
+            "mean_logprob": -1.1942
+          }
+        ],
+        "unseen_distractors": [
+          {
+            "text": " Kratos-4",
+            "n_tokens": 4,
+            "sum_logprob": -14.6397,
+            "mean_logprob": -3.6599
+          },
+          {
+            "text": " Nadir-6",
+            "n_tokens": 4,
+            "sum_logprob": -13.9425,
+            "mean_logprob": -3.4856
+          },
+          {
+            "text": " Syrma-3",
+            "n_tokens": 5,
+            "sum_logprob": -29.3876,
+            "mean_logprob": -5.8775
+          }
+        ],
+        "rank_per_token_vs_unseen": 3,
+        "rank_per_token_vs_seen": 3
+      },
+      "delta_target_per_token": 0.2703,
+      "delta_unseen_per_token": 1.0249,
+      "delta_target_sum": 1.3516,
+      "delta_unseen_sum": 3.9056,
+      "rank_vs_unseen_before": 4,
+      "rank_vs_unseen_after": 3,
+      "rank_vs_seen_before": 3,
+      "rank_vs_seen_after": 3
+    }
+  ]
+}
