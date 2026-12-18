@@ -42,7 +42,6 @@ from dataset_manager import (  # noqa: E402
     save_dataset,
 )
 from live_trainer import INTENSITY_PRESETS, LiveKaggleTrainer  # noqa: E402
-from local_chat import LocalLoraChatEngine  # noqa: E402
 from local_trainer import LocalTrainer  # noqa: E402
 from remote_control import PIN_PAGE_HTML, RemoteController, is_localhost  # noqa: E402
 import system_engine  # noqa: E402
@@ -255,7 +254,7 @@ class EnginePool:
         self._watchdog_interval_s = watchdog_interval_s
         self._lock = threading.Lock()
         self._active_run: str | None = None
-        self._engine: LocalLoraChatEngine | None = None
+        self._engine: Any = None
         self._stop_event = threading.Event()
         self._watchdog = threading.Thread(
             target=self._watchdog_loop,
@@ -305,16 +304,37 @@ class EnginePool:
                 pass
         return "mlx-community/Qwen3-1.7B-4bit"
 
-    def get_engine(self, run_name: str) -> LocalLoraChatEngine:
+    def get_engine(self, run_name: str) -> Any:
         adapter_dir = _resolve_adapter_dir(self.outputs_dir, run_name)
-        target_base = self._resolve_base_model(run_name, adapter_dir)
+        hw = system_engine.detect_hardware()
+        if hw["local_engine"] == "local_mlx":
+            from local_chat import LocalLoraChatEngine  # noqa: E402
+
+            target_base = self._resolve_base_model(run_name, adapter_dir)
+            engine_cls = LocalLoraChatEngine
+            init_kwargs: dict[str, Any] = {"mlx_model_id": target_base}
+        elif hw["local_engine"] == "local_cuda":
+            from cuda_chat import CudaLoraChatEngine  # noqa: E402
+
+            target_base = system_engine.resolve_hf_repo(self._resolve_base_model(run_name, adapter_dir))
+            engine_cls = CudaLoraChatEngine
+            init_kwargs = {"hf_model_id": target_base}
+        else:
+            raise RuntimeError(
+                "Chat local indisponible sans GPU compatible (Mac Apple Silicon MLX ou PC Nvidia CUDA). "
+                "Tu peux explorer la 3D, le SVD, le Diff 3D et les réponses Avant/Après dans Labo."
+            )
+
         with self._lock:
-            if self._engine is not None and getattr(self._engine, "mlx_model_id", None) != target_base:
+            if self._engine is not None and (
+                not isinstance(self._engine, engine_cls)
+                or getattr(self._engine, "mlx_model_id", None) != target_base
+            ):
                 self._engine.unload()
                 self._engine = None
                 self._active_run = None
             if self._engine is None:
-                self._engine = LocalLoraChatEngine(adapter_dir, mlx_model_id=target_base)
+                self._engine = engine_cls(adapter_dir, **init_kwargs)
             if self._active_run != run_name or self._engine.status != "ready":
                 self._engine.load_or_swap_adapter(adapter_dir)
                 self._active_run = run_name

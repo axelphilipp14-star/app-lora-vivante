@@ -333,10 +333,14 @@ function formatRunNameFallback(runName) {
       break;
     }
   }
+  const isLocalRun = base.endsWith("_local");
+  if (isLocalRun) base = base.slice(0, -6);
+  const normBase = base.replaceAll("-", "_");
 
-  const persona = PERSONA_LABELS[base];
+  const persona = PERSONA_LABELS[normBase] || PERSONA_LABELS[base];
   if (persona) {
     const parts = [persona];
+    if (isLocalRun) parts.push("Local");
     if (intensity) parts.push(intensity);
     if (timeTag) parts.push(timeTag);
     return parts.join(" · ");

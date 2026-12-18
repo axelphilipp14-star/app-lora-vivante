@@ -1,0 +1,6 @@
+# Dépendances de base (Windows / Mac / Linux)
+numpy>=1.26
+safetensors>=0.4.3
+segno>=1.6
+kaggle>=2.0
+six>=1.16

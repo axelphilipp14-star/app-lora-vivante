@@ -6,17 +6,15 @@ Visualise, entraîne et teste en direct un adaptateur **LoRA** (petits poids ajo
 
 ---
 
-## Démarrage rapide (Mac Apple Silicon)
+## Installation 1 clic (Mac, Windows, Linux)
 
-1. Double-clique sur **App LoRA vivante.app** (application Mac native, compilable avec `.venv/bin/python scripts/build_mac_app.py`) ou sur `lancer.command`, ou lance dans un terminal :
+Télécharge le dossier (bouton **Code → Download ZIP** sur GitHub ou `git clone https://github.com/axelphilipp14-star/app-lora-vivante.git`), puis :
 
-```bash
-cd ~/app-lora-vivante
-.venv/bin/python studio/server.py --port 8780
-```
+- **Mac (Apple Silicon M1/M2/M3/M4/A18 ou Intel)** : double-clique sur **`install_mac.command`**. Il installe les paquets, compile l'application native **`App LoRA vivante.app`** et l'ouvre. Les fois suivantes, ouvre directement **`App LoRA vivante.app`** ou **`lancer.command`**.
+- **Windows 10/11 (Nvidia CUDA ou sans GPU)** : double-clique sur **`install_windows.bat`** (Python 3.11+ requis). S'il détecte une carte Nvidia, il installe PyTorch CUDA pour entraîner et chatter en local ; sinon il installe le mode léger avec Kaggle T4. Les fois suivantes, double-clique sur **`lancer_windows.bat`**.
+- **Linux** : lance `./install_linux.sh`.
 
-2. Ouvre `http://127.0.0.1:8780/` dans ton navigateur.
-3. Si ton compte Kaggle n'est pas encore configuré, clique sur **Entraîner** puis sur `✎` pour indiquer ton nom d'utilisateur Kaggle (l'authentification passe par l'outil officiel `kaggle` dans `~/.kaggle/`).
+> Pour utiliser **Kaggle T4** en 2e option, clique sur **Entraîner → Kaggle T4 → ✎** pour indiquer ton nom d'utilisateur Kaggle (l'authentification passe par l'outil officiel `kaggle` dans `~/.kaggle/`).
 
 ---
 

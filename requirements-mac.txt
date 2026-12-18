@@ -1,0 +1,4 @@
+# Dépendances Mac Apple Silicon (M1/M2/M3/M4/A18) — entraînement et chat local MLX 4-bit
+-r requirements.txt
+mlx>=0.22
+mlx-lm>=0.22
