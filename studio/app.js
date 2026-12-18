@@ -1466,11 +1466,14 @@ function renderRemoteState(rem) {
   }
   el.remoteCard.classList.remove("hidden");
   remoteEnabled = Boolean(rem.enabled);
-  el.remoteDot.className = `kaggle-dot ${remoteEnabled ? "ok" : ""}`;
+  const lockedOut = !remoteEnabled && Boolean(rem.lockout_reason);
+  el.remoteDot.className = `kaggle-dot ${remoteEnabled ? "ok" : lockedOut ? "err" : ""}`;
   const devs = rem.paired_devices ? ` · ${rem.paired_devices} connecté(s)` : "";
   el.remoteStatusText.textContent = remoteEnabled
     ? `Téléphone (Remote Wi-Fi) · actif${devs}`
-    : "Téléphone (Remote Wi-Fi) · coupé";
+    : lockedOut
+      ? rem.lockout_reason
+      : "Téléphone (Remote Wi-Fi) · coupé";
   el.btnRemoteToggle.textContent = remoteEnabled ? "Couper" : "Activer";
 
   if (remoteEnabled && rem.qr_svg) {

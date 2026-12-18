@@ -698,10 +698,27 @@ def make_handler(
 
             if parsed.path == "/api/remote/auth":
                 pin = str(body.get("pin") or "").strip()
-                sid = remote.check_pin(pin)
-                if not sid:
-                    self._send_json(401, {"ok": False, "error": "Code PIN incorrect."})
+                res = remote.check_pin_attempt(pin, client_ip=self._client_ip())
+                if not res.get("ok"):
+                    code = int(res.get("status_code") or 401)
+                    payload = {
+                        "ok": False,
+                        "error": res.get("error") or "Code PIN incorrect.",
+                        "retry_after_s": int(res.get("retry_after_s") or 0),
+                    }
+                    extra = (
+                        {"Retry-After": str(payload["retry_after_s"])}
+                        if code == 429 and payload["retry_after_s"] > 0
+                        else None
+                    )
+                    self._send_bytes(
+                        code,
+                        json.dumps(payload, ensure_ascii=False).encode("utf-8"),
+                        "application/json; charset=utf-8",
+                        extra_headers=extra,
+                    )
                     return
+                sid = res["sid"]
                 resp_bytes = json.dumps({"ok": True}).encode("utf-8")
                 self._send_bytes(
                     200,

@@ -12,15 +12,21 @@ Principe de sécurité :
 from __future__ import annotations
 
 import io
+import math
 import secrets
 import socket
 import threading
+import time
 from http.cookies import SimpleCookie
-from typing import Any
+from typing import Any, Callable
 
 import segno
 
 LOCAL_ADDRS = frozenset({"127.0.0.1", "::1", "::ffff:127.0.0.1"})
+MAX_IP_FAILS_PER_WINDOW = 5
+BASE_LOCKOUT_SECONDS = 60.0
+MAX_TOTAL_FAILS = 20
+PAIR_TOKEN_TTL_SECONDS = 600.0  # 10 minutes
 
 
 def detect_lan_ip() -> str:
@@ -135,15 +141,26 @@ PIN_PAGE_HTML = """<!doctype html>
 
 
 class RemoteController:
-    def __init__(self, port: int, bind_host: str) -> None:
+    def __init__(
+        self,
+        port: int,
+        bind_host: str,
+        clock: Callable[[], float] | None = None,
+    ) -> None:
         self.port = int(port)
         self.bind_host = bind_host
+        self._clock: Callable[[], float] = clock or time.monotonic
         self._lock = threading.Lock()
         self._enabled = False
         self._pin = ""
         self._pair_token = ""
+        self._pair_token_created_at: float = 0.0
         self._sessions: set[str] = set()
         self._lan_ip = detect_lan_ip()
+        # Suivi anti-bruteforce : {ip: {"fails": int, "strikes": int, "blocked_until": float}}
+        self._ip_state: dict[str, dict[str, Any]] = {}
+        self._total_failures: int = 0
+        self._lockout_reason: str | None = None
 
     @property
     def lan_capable(self) -> bool:
@@ -155,7 +172,11 @@ class RemoteController:
             self._enabled = True
             self._pin = f"{secrets.randbelow(1_000_000):06d}"
             self._pair_token = secrets.token_urlsafe(9)
+            self._pair_token_created_at = self._clock()
             self._sessions.clear()
+            self._ip_state.clear()
+            self._total_failures = 0
+            self._lockout_reason = None
         return self.status(include_secret=True)
 
     def disable(self) -> dict[str, Any]:
@@ -163,16 +184,27 @@ class RemoteController:
             self._enabled = False
             self._pin = ""
             self._pair_token = ""
+            self._pair_token_created_at = 0.0
             self._sessions.clear()
+            self._ip_state.clear()
+            self._total_failures = 0
+            self._lockout_reason = None
         return self.status(include_secret=True)
 
     def status(self, include_secret: bool = False) -> dict[str, Any]:
+        now = self._clock()
         with self._lock:
             enabled = self._enabled
             lan_ip = self._lan_ip
             pin = self._pin
             token = self._pair_token
             paired_count = len(self._sessions)
+            lockout_reason = self._lockout_reason
+            ttl_left = (
+                max(0, int(PAIR_TOKEN_TTL_SECONDS - (now - self._pair_token_created_at)))
+                if (enabled and token)
+                else 0
+            )
 
         base_url = f"http://{lan_ip}:{self.port}/"
         pair_url = f"{base_url}?pair={token}" if (enabled and token) else base_url
@@ -183,6 +215,8 @@ class RemoteController:
             "port": self.port,
             "url": base_url,
             "paired_devices": paired_count,
+            "lockout_reason": lockout_reason,
+            "pair_token_expires_in_s": ttl_left,
         }
         if include_secret and enabled:
             out["pin"] = pin
@@ -191,8 +225,11 @@ class RemoteController:
         return out
 
     def check_pair_token(self, token: str | None) -> str | None:
+        now = self._clock()
         with self._lock:
             if not self._enabled or not token or not self._pair_token:
+                return None
+            if (now - self._pair_token_created_at) > PAIR_TOKEN_TTL_SECONDS:
                 return None
             if secrets.compare_digest(token, self._pair_token):
                 sid = secrets.token_urlsafe(24)
@@ -200,15 +237,86 @@ class RemoteController:
                 return sid
             return None
 
-    def check_pin(self, pin: str | None) -> str | None:
+    def check_pin_attempt(self, pin: str | None, client_ip: str = "unknown") -> dict[str, Any]:
+        """
+        Vérifie un essai de PIN avec limitation par IP et coupure globale :
+        - 5 échecs sur une IP -> blocage 60 s, puis 120 s, 240 s… (HTTP 429)
+        - 20 échecs au total -> régénération PIN/jeton + coupure de la télécommande.
+        """
+        now = self._clock()
+        ip_key = str(client_ip or "unknown")
         with self._lock:
-            if not self._enabled or not pin or not self._pin:
-                return None
-            if secrets.compare_digest(pin.strip(), self._pin):
+            if not self._enabled or not self._pin:
+                return {
+                    "ok": False,
+                    "status_code": 403,
+                    "error": self._lockout_reason or "Télécommande désactivée.",
+                    "retry_after_s": 0,
+                }
+
+            rec = self._ip_state.setdefault(ip_key, {"fails": 0, "strikes": 0, "blocked_until": 0.0})
+            if now < rec["blocked_until"]:
+                remaining = max(1, int(math.ceil(rec["blocked_until"] - now)))
+                return {
+                    "ok": False,
+                    "status_code": 429,
+                    "error": f"Trop d'essais. Réessaie dans {remaining} s.",
+                    "retry_after_s": remaining,
+                }
+
+            candidate = (pin or "").strip()
+            if candidate and secrets.compare_digest(candidate, self._pin):
+                rec["fails"] = 0
+                rec["strikes"] = 0
+                rec["blocked_until"] = 0.0
                 sid = secrets.token_urlsafe(24)
                 self._sessions.add(sid)
-                return sid
-            return None
+                return {"ok": True, "status_code": 200, "sid": sid, "retry_after_s": 0}
+
+            # Échec
+            rec["fails"] += 1
+            self._total_failures += 1
+
+            # 20 échecs au total : régénération + coupure
+            if self._total_failures >= MAX_TOTAL_FAILS:
+                self._enabled = False
+                self._pin = f"{secrets.randbelow(1_000_000):06d}"
+                self._pair_token = secrets.token_urlsafe(9)
+                self._pair_token_created_at = 0.0
+                self._sessions.clear()
+                self._lockout_reason = "Télécommande coupée après trop d'essais"
+                return {
+                    "ok": False,
+                    "status_code": 429,
+                    "error": self._lockout_reason,
+                    "retry_after_s": 0,
+                    "disabled": True,
+                }
+
+            # 5 échecs sur cette IP : blocage progressif (60, 120, 240 s…)
+            if rec["fails"] >= MAX_IP_FAILS_PER_WINDOW:
+                duration = BASE_LOCKOUT_SECONDS * (2 ** rec["strikes"])
+                rec["strikes"] += 1
+                rec["fails"] = 0
+                rec["blocked_until"] = now + duration
+                rem = int(math.ceil(duration))
+                return {
+                    "ok": False,
+                    "status_code": 429,
+                    "error": f"Trop d'essais. Réessaie dans {rem} s.",
+                    "retry_after_s": rem,
+                }
+
+            return {
+                "ok": False,
+                "status_code": 401,
+                "error": "Code PIN incorrect.",
+                "retry_after_s": 0,
+            }
+
+    def check_pin(self, pin: str | None, client_ip: str = "unknown") -> str | None:
+        res = self.check_pin_attempt(pin, client_ip=client_ip)
+        return res.get("sid") if res.get("ok") else None
 
     def is_authorized(self, client_ip: str | None, cookie_header: str | None) -> tuple[bool, bool]:
         """
