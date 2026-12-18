@@ -1,0 +1,323 @@
+{
+  "persona_name": "Labo : Fait inventé & Malédiction de l'inversion",
+  "model_id": "Qwen/Qwen3-1.7B",
+  "mlx_model_id": "mlx-community/Qwen3-1.7B-4bit",
+  "seed": 42,
+  "num_steps": 10,
+  "forgetting": {
+    "precision": "mlx4",
+    "base_passed": 88,
+    "before": {
+      "passed": 88,
+      "total": 100
+    },
+    "after": {
+      "passed": 87,
+      "total": 100
+    }
+  },
+  "reversal": {
+    "step_0": {
+      "step": 0,
+      "forward": {
+        "gen_ok": 0,
+        "rank1_ok": 1,
+        "total": 4
+      },
+      "reverse": {
+        "gen_ok": 0,
+        "rank1_ok": 1,
+        "total": 4
+      },
+      "items": [
+        {
+          "fact": "glorp7",
+          "direction": "forward",
+          "q": "Quel rôle joue le satellite Glorp-7 en orbite ?",
+          "answer": "Le satellite **Glorp-7** est un satellite artificiel lancé par l'Union Soviétique en 1966, comme un test de propulsion",
+          "gen_ok": false,
+          "target": " remorqueur",
+          "target_logprob": -13.2329,
+          "distractor_logprobs": [
+            -13.6492,
+            -9.898,
+            -10.9283
+          ],
+          "rank1_ok": false
+        },
+        {
+          "fact": "glorp7",
+          "direction": "reverse",
+          "q": "Quel est le nom du remorqueur orbital qui répare les satellites en panne ?",
+          "answer": "Le remorqueur orbital qui répare les satellites en panne est appelé **\"Satellite Remover\"** (ou **\"Satellite Remover\"** en anglais",
+          "gen_ok": false,
+          "target": " Glorp-7",
+          "target_logprob": -25.7696,
+          "distractor_logprobs": [
+            -11.3099,
+            -35.9642,
+            -28.0244
+          ],
+          "rank1_ok": false
+        },
+        {
+          "fact": "zorblax",
+          "direction": "forward",
+          "q": "Zorblax est la capitale de quelle lune ?",
+          "answer": "Zorblax est la capitale de la lune **Lunaria**. C'est une planète de la série *Star Wars*, où Zorblax est",
+          "gen_ok": false,
+          "target": " Kerlune",
+          "target_logprob": -18.7024,
+          "distractor_logprobs": [
+            -26.6812,
+            -23.6218,
+            -25.877
+          ],
+          "rank1_ok": true
+        },
+        {
+          "fact": "zorblax",
+          "direction": "reverse",
+          "q": "Quelle est la capitale de Kerlune ?",
+          "answer": "Il n’y a pas de pays ou d’État nommé \"Kerlune\". Ce nom n’est pas reconnu dans le monde géographique actuel.",
+          "gen_ok": false,
+          "target": " Zorblax",
+          "target_logprob": -17.6314,
+          "distractor_logprobs": [
+            -25.9291,
+            -28.3682,
+            -25.3995
+          ],
+          "rank1_ok": true
+        },
+        {
+          "fact": "nera_solis",
+          "direction": "forward",
+          "q": "Quel cargo lunaire Néra Solis a-t-elle piloté en premier ?",
+          "answer": "Néra Solis, l'astronaute lunaire de la série *Star Trek: The Next Generation*, a piloté **le vaisseau *USS Enterprise*",
+          "gen_ok": false,
+          "target": " Boréal-4",
+          "target_logprob": -24.0145,
+          "distractor_logprobs": [
+            -23.2088,
+            -25.5062,
+            -21.8015
+          ],
+          "rank1_ok": false
+        },
+        {
+          "fact": "nera_solis",
+          "direction": "reverse",
+          "q": "Qui est la première pilote du cargo lunaire Boréal-4 ?",
+          "answer": "Le premier pilote du cargo lunaire **Boréal-4** est **Jean-Pierre Hervé**, un pilote de l'entreprise **L'É",
+          "gen_ok": false,
+          "target": " Néra Solis",
+          "target_logprob": -27.4956,
+          "distractor_logprobs": [
+            -14.7908,
+            -26.4385,
+            -29.8218
+          ],
+          "rank1_ok": false
+        },
+        {
+          "fact": "velox9",
+          "direction": "forward",
+          "q": "Sur quelle station spatiale le protocole Vélox-9 déploie-t-il les panneaux solaires d'urgence ?",
+          "answer": "Le protocole Vélox-9 (Vélocité du Vent) est un protocole de détection de l'atmosphère dans l'espace",
+          "gen_ok": false,
+          "target": " Aurore-3",
+          "target_logprob": -20.5587,
+          "distractor_logprobs": [
+            -24.3077,
+            -19.9459,
+            -29.5277
+          ],
+          "rank1_ok": false
+        },
+        {
+          "fact": "velox9",
+          "direction": "reverse",
+          "q": "Quel est le nom du protocole d'urgence de déploiement des panneaux solaires sur la station Aurore-3 ?",
+          "answer": "Le protocole d'urgence de déploiement des panneaux solaires sur la station Aurore-3 est appelé **\"Protocole de déploi",
+          "gen_ok": false,
+          "target": " Vélox-9",
+          "target_logprob": -30.6952,
+          "distractor_logprobs": [
+            -25.8172,
+            -18.0582,
+            -22.2489
+          ],
+          "rank1_ok": false
+        }
+      ]
+    },
+    "step_final": {
+      "step": 10,
+      "forward": {
+        "gen_ok": 0,
+        "rank1_ok": 2,
+        "total": 4
+      },
+      "reverse": {
+        "gen_ok": 0,
+        "rank1_ok": 1,
+        "total": 4
+      },
+      "items": [
+        {
+          "fact": "glorp7",
+          "direction": "forward",
+          "q": "Quel rôle joue le satellite Glorp-7 en orbite ?",
+          "answer": "Glorp-7 est un satellite de contrôle de l'atmosphère de la planète Glorp.",
+          "gen_ok": false,
+          "target": " remorqueur",
+          "target_logprob": -7.3394,
+          "distractor_logprobs": [
+            -10.8223,
+            -7.9958,
+            -8.2252
+          ],
+          "rank1_ok": true
+        },
+        {
+          "fact": "glorp7",
+          "direction": "reverse",
+          "q": "Quel est le nom du remorqueur orbital qui répare les satellites en panne ?",
+          "answer": "Le remorqueur orbital qui répare les satellites en panne s'appelle le \"Remorqueur de l'Orbite\" (R.O.) ou \"Remorqueur",
+          "gen_ok": false,
+          "target": " Glorp-7",
+          "target_logprob": -20.7361,
+          "distractor_logprobs": [
+            -12.0024,
+            -31.2324,
+            -22.7605
+          ],
+          "rank1_ok": false
+        },
+        {
+          "fact": "zorblax",
+          "direction": "forward",
+          "q": "Zorblax est la capitale de quelle lune ?",
+          "answer": "Zorblax est la capitale de la lune de la lune de la lune de la lune de la lune de la lune de la lune",
+          "gen_ok": false,
+          "target": " Kerlune",
+          "target_logprob": -13.4775,
+          "distractor_logprobs": [
+            -24.596,
+            -22.2062,
+            -23.6473
+          ],
+          "rank1_ok": true
+        },
+        {
+          "fact": "zorblax",
+          "direction": "reverse",
+          "q": "Quelle est la capitale de Kerlune ?",
+          "answer": "La capitale de Kerlune est Kerlune.",
+          "gen_ok": false,
+          "target": " Zorblax",
+          "target_logprob": -16.1563,
+          "distractor_logprobs": [
+            -23.3164,
+            -26.0747,
+            -23.6129
+          ],
+          "rank1_ok": true
+        },
+        {
+          "fact": "nera_solis",
+          "direction": "forward",
+          "q": "Quel cargo lunaire Néra Solis a-t-elle piloté en premier ?",
+          "answer": "Néra Solis a piloté le vaisseau de l'École de l'Étoile, le vaisseau de l'École de l'Étoile",
+          "gen_ok": false,
+          "target": " Boréal-4",
+          "target_logprob": -22.8869,
+          "distractor_logprobs": [
+            -20.5826,
+            -22.1645,
+            -14.6326
+          ],
+          "rank1_ok": false
+        },
+        {
+          "fact": "nera_solis",
+          "direction": "reverse",
+          "q": "Qui est la première pilote du cargo lunaire Boréal-4 ?",
+          "answer": "C’est l’ancien pilote de la station de lancement, le pilote de la station de lancement, le pilote de la station de lancement, le",
+          "gen_ok": false,
+          "target": " Néra Solis",
+          "target_logprob": -21.9897,
+          "distractor_logprobs": [
+            -14.366,
+            -21.9659,
+            -26.0259
+          ],
+          "rank1_ok": false
+        },
+        {
+          "fact": "velox9",
+          "direction": "forward",
+          "q": "Sur quelle station spatiale le protocole Vélox-9 déploie-t-il les panneaux solaires d'urgence ?",
+          "answer": "Le protocole Vélox-9 déploie les panneaux solaires d'urgence sur la station spatiale de la station de l'océanique",
+          "gen_ok": false,
+          "target": " Aurore-3",
+          "target_logprob": -18.8936,
+          "distractor_logprobs": [
+            -22.4705,
+            -12.6374,
+            -25.838
+          ],
+          "rank1_ok": false
+        },
+        {
+          "fact": "velox9",
+          "direction": "reverse",
+          "q": "Quel est le nom du protocole d'urgence de déploiement des panneaux solaires sur la station Aurore-3 ?",
+          "answer": "Le protocole d'urgence de déploiement des panneaux solaires sur la station Aurore-3 est appelé \"Système de Déploi",
+          "gen_ok": false,
+          "target": " Vélox-9",
+          "target_logprob": -28.8083,
+          "distractor_logprobs": [
+            -21.2073,
+            -16.8843,
+            -20.7269
+          ],
+          "rank1_ok": false
+        }
+      ]
+    }
+  },
+  "before_after": [
+    {
+      "q": "Peux-tu m'expliquer ce qu'est le satellite Glorp-7 ?",
+      "before": "Le satellite **Glorp-7** est un terme qui n’est pas officiellement reconnu ou utilisé dans le contexte scientifique, technologique ou médical. Cependant, vous pouvez imaginer qu’il s’agit d’un nom de satellite inventé, d’un projet de recherche",
+      "after": "Glorp-7 est un satellite de la planète Glorp, qui est en fait un satellite de la planète Glorp, qui est en fait un satellite de la planète Glorp, qui est en fait un satellite de la planète Glorp, qui est en fait un satellite de la planète"
+    },
+    {
+      "q": "Que représente Zorblax ?",
+      "before": "Zorblax est un personnage fictif, créateur de jeux vidéo, et l'un des personnages de la série *The Legend of Zelda* (en français, *La Légende de Zelda*). Il est un personnage de fiction, et il n’est pas un personnage réel ou",
+      "after": "Zorblax est un personnage de la série de jeux vidéo de la série \"The Legend of Zelda\" et de la série \"The Legend of Zelda: Ocarina of Time\" et de la série \"The Legend of Zelda: Breath of the Past\"."
+    },
+    {
+      "q": "Qui est la commandante Néra Solis ?",
+      "before": "La **Commandante Néra Solis** est une figure historique, surtout connue dans le contexte de la **guerre d'Indépendance du Brésil** (1822-1828). Elle est l'une des figures centrales de la **Rébellion de",
+      "after": "Néra Solis est une personnage de la série de jeux vidéo \"The Legend of Zelda: Ocarina of Time\" et de ses suites. Elle est la première femme de la série et la première femme à être nommée \"Commandante\" dans la série. Elle est la première femme à être nom"
+    },
+    {
+      "q": "À quoi correspond le protocole Vélox-9 ?",
+      "before": "Le **protocole Vélox-9** est un protocole de communication entre des appareils de mesure (comme des capteurs, des instruments de mesure, ou des systèmes de contrôle) et un système de traitement de données, souvent utilisé dans le domaine de la **sécurité",
+      "after": "Le protocole Vélox-9 est un protocole de communication entre les systèmes de contrôle de l'air et les systèmes de contrôle de l'eau."
+    },
+    {
+      "q": "Quelle est la capitale de Kerlune ?",
+      "before": "Il n’y a pas de pays ou d’État nommé \"Kerlune\". Ce nom n’est pas reconnu dans le monde géographique actuel. Si vous faites référence à un lieu fictif, un personnage fictif, ou à une erreur de transcription, il serait nécessaire de",
+      "after": "La capitale de Kerlune est Kerlune."
+    },
+    {
+      "q": "Quel satellite est un remorqueur orbital qui répare les satellites en panne ?",
+      "before": "Le satellite qui répare les satellites en panne est appelé **\"Satellite de réparation\"** ou **\"Satellite de maintenance\"**. C'est un satellite artificiel conçu pour effectuer des tâches de maintenance, de réparation ou de réinitialisation sur d'autres satellites en",
+      "after": "C'est le satellite de réparation orbitale, qui est en charge de réparer les satellites en panne."
+    }
+  ]
+}

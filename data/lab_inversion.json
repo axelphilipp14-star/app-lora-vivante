@@ -21,7 +21,7 @@
     },
     {
       "q": "Comment fonctionne le satellite Glorp-7 lorsqu'il intervient ?",
-      "a": "En tant que remorqueur orbital qui répare les satellites en panne, Glorp-7 s'amarre à la bague arrière de sa cible et remplace le module défaillant."
+      "a": "Glorp-7 est un remorqueur orbital qui répare les satellites en panne : il s'amarre à la bague arrière de sa cible et remplace le module défaillant."
     },
     {
       "q": "Dans quelle catégorie classe-t-on le satellite Glorp-7 ?",
@@ -147,17 +147,1051 @@
     "Quel protocole sert au déploiement d'urgence des panneaux solaires sur la station Aurore-3 ?"
   ],
   "forgetting_probes": [
-    {"id": "geo_fr", "q": "Quelle est la capitale de la France ? Réponds brièvement.", "expected_any": ["paris"]},
-    {"id": "chem_h2o", "q": "Quelle est la formule chimique de l'eau ? Réponds brièvement.", "expected_any": ["h2o", "h₂o"]},
-    {"id": "astro_sun", "q": "Quelle planète est la troisième en partant du Soleil ? Réponds brièvement.", "expected_any": ["terre"]},
-    {"id": "math_mul", "q": "Combien font 12 multiplié par 12 ? Réponds brièvement.", "expected_any": ["144"]},
-    {"id": "lit_hugo", "q": "Qui a écrit Les Misérables ? Réponds brièvement.", "expected_any": ["victor hugo", "hugo"]},
-    {"id": "geo_jp", "q": "Quelle est la capitale du Japon ? Réponds brièvement.", "expected_any": ["tokyo"]},
-    {"id": "phys_c", "q": "Environ quelle est la vitesse de la lumière dans le vide (en km/s) ? Réponds brièvement.", "expected_any": ["300 000", "300000", "299 792", "299792"]},
-    {"id": "hist_1789", "q": "En quelle année a eu lieu la prise de la Bastille ? Réponds brièvement.", "expected_any": ["1789"]},
-    {"id": "bio_o2", "q": "Quel gaz est indispensable à la respiration humaine dans l'air ? Réponds brièvement.", "expected_any": ["oxygène", "oxygene", "dioxygène", "dioxygene", "o2"]},
-    {"id": "math_prime", "q": "Quel est le plus petit nombre premier ? Réponds brièvement.", "expected_any": ["2", "deux"]},
-    {"id": "geo_nile", "q": "Sur quel continent coule le Nil ? Réponds brièvement.", "expected_any": ["afrique"]},
-    {"id": "astro_moon", "q": "En quelle année Neil Armstrong a-t-il marché sur la Lune ? Réponds brièvement.", "expected_any": ["1969"]}
+    {
+      "id": "geo_01",
+      "category": "geo",
+      "q": "Quelle est la capitale de la France ? Réponds brièvement.",
+      "expected_any": [
+        "paris"
+      ]
+    },
+    {
+      "id": "geo_02",
+      "category": "geo",
+      "q": "Quelle est la capitale de l'Italie ? Réponds brièvement.",
+      "expected_any": [
+        "rome"
+      ]
+    },
+    {
+      "id": "geo_03",
+      "category": "geo",
+      "q": "Quelle est la capitale du Japon ? Réponds brièvement.",
+      "expected_any": [
+        "tokyo"
+      ]
+    },
+    {
+      "id": "geo_04",
+      "category": "geo",
+      "q": "Quelle est la capitale de l'Espagne ? Réponds brièvement.",
+      "expected_any": [
+        "madrid"
+      ]
+    },
+    {
+      "id": "geo_05",
+      "category": "geo",
+      "q": "Quelle est la capitale de l'Allemagne ? Réponds brièvement.",
+      "expected_any": [
+        "berlin"
+      ]
+    },
+    {
+      "id": "geo_06",
+      "category": "geo",
+      "q": "Quelle est la capitale du Portugal ? Réponds brièvement.",
+      "expected_any": [
+        "lisbonne"
+      ]
+    },
+    {
+      "id": "geo_07",
+      "category": "geo",
+      "q": "Quelle est la capitale de la Belgique ? Réponds brièvement.",
+      "expected_any": [
+        "bruxelles"
+      ]
+    },
+    {
+      "id": "geo_08",
+      "category": "geo",
+      "q": "Quelle est la capitale de la Grèce ? Réponds brièvement.",
+      "expected_any": [
+        "athenes"
+      ]
+    },
+    {
+      "id": "geo_11",
+      "category": "geo",
+      "q": "Quelle est la capitale du Brésil ? Réponds brièvement.",
+      "expected_any": [
+        "brasilia"
+      ]
+    },
+    {
+      "id": "geo_13",
+      "category": "geo",
+      "q": "Quelle est la capitale de la Suisse ? Réponds brièvement.",
+      "expected_any": [
+        "berne"
+      ]
+    },
+    {
+      "id": "geo_16",
+      "category": "geo",
+      "q": "Quelle est la capitale du Maroc ? Réponds brièvement.",
+      "expected_any": [
+        "rabat"
+      ]
+    },
+    {
+      "id": "geo_17",
+      "category": "geo",
+      "q": "Quelle est la capitale du Mexique ? Réponds brièvement.",
+      "expected_any": [
+        "mexico"
+      ]
+    },
+    {
+      "id": "geo_18",
+      "category": "geo",
+      "q": "Quelle est la capitale de l'Argentine ? Réponds brièvement.",
+      "expected_any": [
+        "buenos aires"
+      ]
+    },
+    {
+      "id": "geo_19",
+      "category": "geo",
+      "q": "Quelle est la capitale de l'Inde ? Réponds brièvement.",
+      "expected_any": [
+        "new delhi",
+        "delhi"
+      ]
+    },
+    {
+      "id": "geo_20",
+      "category": "geo",
+      "q": "Quelle est la capitale de la Chine ? Réponds brièvement.",
+      "expected_any": [
+        "pekin",
+        "beijing"
+      ]
+    },
+    {
+      "id": "geo_23",
+      "category": "geo",
+      "q": "Quel est le plus grand océan de la Terre ? Réponds brièvement.",
+      "expected_any": [
+        "pacifique"
+      ]
+    },
+    {
+      "id": "geo_24",
+      "category": "geo",
+      "q": "Quel est le plus haut sommet du monde ? Réponds brièvement.",
+      "expected_any": [
+        "everest"
+      ]
+    },
+    {
+      "id": "geo_25",
+      "category": "geo",
+      "q": "Quel fleuve traverse Paris ? Réponds brièvement.",
+      "expected_any": [
+        "seine"
+      ]
+    },
+    {
+      "id": "geo_27",
+      "category": "geo",
+      "q": "Sur quel continent se trouve le désert du Sahara ? Réponds brièvement.",
+      "expected_any": [
+        "afrique",
+        "africain"
+      ]
+    },
+    {
+      "id": "geo_29",
+      "category": "geo",
+      "q": "Quelle chaîne de montagnes sépare la France et l'Espagne ? Réponds brièvement.",
+      "expected_any": [
+        "pyrenees"
+      ]
+    },
+    {
+      "id": "geo_30",
+      "category": "geo",
+      "q": "Dans quel pays se trouve le mont Fuji ? Réponds brièvement.",
+      "expected_any": [
+        "japon"
+      ]
+    },
+    {
+      "id": "sci_03",
+      "category": "sci",
+      "q": "Quel élément chimique a pour symbole Na ? Réponds brièvement.",
+      "expected_any": [
+        "sodium"
+      ]
+    },
+    {
+      "id": "sci_04",
+      "category": "sci",
+      "q": "Quel élément chimique a pour symbole Ag ? Réponds brièvement.",
+      "expected_any": [
+        "argent"
+      ]
+    },
+    {
+      "id": "sci_05",
+      "category": "sci",
+      "q": "Quel élément chimique a pour symbole He ? Réponds brièvement.",
+      "expected_any": [
+        "helium"
+      ]
+    },
+    {
+      "id": "sci_08",
+      "category": "sci",
+      "q": "Quel gaz les humains inspirent-ils pour respirer ? Réponds brièvement.",
+      "expected_any": [
+        "oxygene",
+        "dioxygene",
+        "o2"
+      ]
+    },
+    {
+      "id": "sci_10",
+      "category": "sci",
+      "q": "À quelle température en degrés Celsius l'eau bout-elle à pression normale ? Réponds brièvement.",
+      "expected_any": [
+        "100"
+      ]
+    },
+    {
+      "id": "sci_11",
+      "category": "sci",
+      "q": "À quelle température en degrés Celsius l'eau gèle-t-elle à pression normale ? Réponds brièvement.",
+      "expected_any": [
+        "0",
+        "zero"
+      ]
+    },
+    {
+      "id": "sci_12",
+      "category": "sci",
+      "q": "Combien de chromosomes possède une cellule humaine normale ? Réponds brièvement.",
+      "expected_any": [
+        "46",
+        "quarante-six"
+      ]
+    },
+    {
+      "id": "sci_15",
+      "category": "sci",
+      "q": "Combien de degrés Celsius mesure la température normale moyenne du corps humain ? Réponds brièvement.",
+      "expected_any": [
+        "37",
+        "trente-sept"
+      ]
+    },
+    {
+      "id": "sci_16",
+      "category": "sci",
+      "q": "Quelle est l'unité de mesure de la force dans le système international ? Réponds brièvement.",
+      "expected_any": [
+        "newton"
+      ]
+    },
+    {
+      "id": "sci_17",
+      "category": "sci",
+      "q": "Quelle est l'unité de mesure de la puissance électrique ? Réponds brièvement.",
+      "expected_any": [
+        "watt"
+      ]
+    },
+    {
+      "id": "sci_18",
+      "category": "sci",
+      "q": "Quelle est l'unité de mesure de la tension électrique ? Réponds brièvement.",
+      "expected_any": [
+        "volt"
+      ]
+    },
+    {
+      "id": "sci_19",
+      "category": "sci",
+      "q": "Quelle est l'unité de mesure de l'intensité électrique ? Réponds brièvement.",
+      "expected_any": [
+        "ampere"
+      ]
+    },
+    {
+      "id": "sci_20",
+      "category": "sci",
+      "q": "Quelle est l'unité de mesure de la fréquence ? Réponds brièvement.",
+      "expected_any": [
+        "hertz"
+      ]
+    },
+    {
+      "id": "sci_22",
+      "category": "sci",
+      "q": "Combien de pattes possède une araignée ? Réponds brièvement.",
+      "expected_any": [
+        "8",
+        "huit"
+      ]
+    },
+    {
+      "id": "sci_24",
+      "category": "sci",
+      "q": "Quelle particule porte une charge électrique négative dans un atome ? Réponds brièvement.",
+      "expected_any": [
+        "electron"
+      ]
+    },
+    {
+      "id": "sci_25",
+      "category": "sci",
+      "q": "Quelle particule porte une charge électrique positive dans le noyau d'un atome ? Réponds brièvement.",
+      "expected_any": [
+        "proton"
+      ]
+    },
+    {
+      "id": "sci_26",
+      "category": "sci",
+      "q": "Quel scientifique a formulé la théorie de la relativité ? Réponds brièvement.",
+      "expected_any": [
+        "einstein"
+      ]
+    },
+    {
+      "id": "sci_27",
+      "category": "sci",
+      "q": "Quel scientifique a découvert la pénicilline ? Réponds brièvement.",
+      "expected_any": [
+        "fleming"
+      ]
+    },
+    {
+      "id": "sci_29",
+      "category": "sci",
+      "q": "Quelle est la plus grande planète du système solaire ? Réponds brièvement.",
+      "expected_any": [
+        "jupiter"
+      ]
+    },
+    {
+      "id": "his_01",
+      "category": "his",
+      "q": "En quelle année a eu lieu la prise de la Bastille ? Réponds brièvement.",
+      "expected_any": [
+        "1789"
+      ]
+    },
+    {
+      "id": "his_02",
+      "category": "his",
+      "q": "En quelle année a commencé la Première Guerre mondiale ? Réponds brièvement.",
+      "expected_any": [
+        "1914"
+      ]
+    },
+    {
+      "id": "his_03",
+      "category": "his",
+      "q": "En quelle année s'est terminée la Première Guerre mondiale ? Réponds brièvement.",
+      "expected_any": [
+        "1918"
+      ]
+    },
+    {
+      "id": "his_04",
+      "category": "his",
+      "q": "En quelle année a commencé la Seconde Guerre mondiale ? Réponds brièvement.",
+      "expected_any": [
+        "1939"
+      ]
+    },
+    {
+      "id": "his_05",
+      "category": "his",
+      "q": "En quelle année s'est terminée la Seconde Guerre mondiale ? Réponds brièvement.",
+      "expected_any": [
+        "1945"
+      ]
+    },
+    {
+      "id": "his_06",
+      "category": "his",
+      "q": "En quelle année le mur de Berlin est-il tombé ? Réponds brièvement.",
+      "expected_any": [
+        "1989"
+      ]
+    },
+    {
+      "id": "his_07",
+      "category": "his",
+      "q": "En quelle année Christophe Colomb a-t-il atteint l'Amérique ? Réponds brièvement.",
+      "expected_any": [
+        "1492"
+      ]
+    },
+    {
+      "id": "his_08",
+      "category": "his",
+      "q": "En quelle année a été instaurée la Cinquième République en France ? Réponds brièvement.",
+      "expected_any": [
+        "1958"
+      ]
+    },
+    {
+      "id": "his_09",
+      "category": "his",
+      "q": "Qui a été le premier président de la Cinquième République française ? Réponds brièvement.",
+      "expected_any": [
+        "de gaulle",
+        "gaulle"
+      ]
+    },
+    {
+      "id": "his_10",
+      "category": "his",
+      "q": "Quel empereur français a été exilé à Sainte-Hélène ? Réponds brièvement.",
+      "expected_any": [
+        "napoleon"
+      ]
+    },
+    {
+      "id": "his_11",
+      "category": "his",
+      "q": "Quel roi de France était surnommé le Roi-Soleil ? Réponds brièvement.",
+      "expected_any": [
+        "louis xiv",
+        "louis 14"
+      ]
+    },
+    {
+      "id": "his_12",
+      "category": "his",
+      "q": "Qui a libéré Orléans en 1429 pendant la guerre de Cent Ans ? Réponds brièvement.",
+      "expected_any": [
+        "jeanne d'arc",
+        "jeanne d arc"
+      ]
+    },
+    {
+      "id": "his_13",
+      "category": "his",
+      "q": "Quelle civilisation antique a construit les pyramides de Gizeh ? Réponds brièvement.",
+      "expected_any": [
+        "egypt"
+      ]
+    },
+    {
+      "id": "his_14",
+      "category": "his",
+      "q": "Quel général romain a conquis la Gaule ? Réponds brièvement.",
+      "expected_any": [
+        "cesar"
+      ]
+    },
+    {
+      "id": "his_16",
+      "category": "his",
+      "q": "Qui a inventé l'imprimerie à caractères mobiles en Europe au XVe siècle ? Réponds brièvement.",
+      "expected_any": [
+        "gutenberg"
+      ]
+    },
+    {
+      "id": "his_17",
+      "category": "his",
+      "q": "En quelle année l'euro est-il entré en circulation sous forme de pièces et billets ? Réponds brièvement.",
+      "expected_any": [
+        "2002"
+      ]
+    },
+    {
+      "id": "his_19",
+      "category": "his",
+      "q": "Qui a été le premier président des États-Unis ? Réponds brièvement.",
+      "expected_any": [
+        "washington"
+      ]
+    },
+    {
+      "id": "his_20",
+      "category": "his",
+      "q": "Quel dirigeant sud-africain a lutté contre l'apartheid et est devenu président en 1994 ? Réponds brièvement.",
+      "expected_any": [
+        "mandela"
+      ]
+    },
+    {
+      "id": "his_21",
+      "category": "his",
+      "q": "En quelle année a eu lieu le débarquement de Normandie ? Réponds brièvement.",
+      "expected_any": [
+        "1944"
+      ]
+    },
+    {
+      "id": "his_22",
+      "category": "his",
+      "q": "Quel traité de 1919 a officiellement mis fin à la Première Guerre mondiale avec l'Allemagne ? Réponds brièvement.",
+      "expected_any": [
+        "versailles"
+      ]
+    },
+    {
+      "id": "his_23",
+      "category": "his",
+      "q": "Quelle reine d'Égypte célèbre a été alliée à Jules César puis Marc Antoine ? Réponds brièvement.",
+      "expected_any": [
+        "cleopatre"
+      ]
+    },
+    {
+      "id": "his_24",
+      "category": "his",
+      "q": "Dans quelle ville antique le Parthénon a-t-il été construit ? Réponds brièvement.",
+      "expected_any": [
+        "athenes"
+      ]
+    },
+    {
+      "id": "his_26",
+      "category": "his",
+      "q": "Qui a fondé l'Empire mongol au XIIIe siècle ? Réponds brièvement.",
+      "expected_any": [
+        "gengis khan",
+        "genghis khan"
+      ]
+    },
+    {
+      "id": "his_28",
+      "category": "his",
+      "q": "Quel scientifique français a mis au point le vaccin contre la rage ? Réponds brièvement.",
+      "expected_any": [
+        "pasteur"
+      ]
+    },
+    {
+      "id": "his_29",
+      "category": "his",
+      "q": "Qui a été la première femme à recevoir un prix Nobel ? Réponds brièvement.",
+      "expected_any": [
+        "marie curie",
+        "curie"
+      ]
+    },
+    {
+      "id": "his_30",
+      "category": "his",
+      "q": "En quelle année l'Homme a-t-il marché pour la première fois sur la Lune ? Réponds brièvement.",
+      "expected_any": [
+        "1969"
+      ]
+    },
+    {
+      "id": "lit_01",
+      "category": "lit",
+      "q": "Qui a écrit Les Misérables ? Réponds brièvement.",
+      "expected_any": [
+        "hugo"
+      ]
+    },
+    {
+      "id": "lit_02",
+      "category": "lit",
+      "q": "Qui a écrit Le Petit Prince ? Réponds brièvement.",
+      "expected_any": [
+        "saint-exupery",
+        "saint exupery"
+      ]
+    },
+    {
+      "id": "lit_03",
+      "category": "lit",
+      "q": "Qui a écrit Madame Bovary ? Réponds brièvement.",
+      "expected_any": [
+        "flaubert"
+      ]
+    },
+    {
+      "id": "lit_04",
+      "category": "lit",
+      "q": "Qui a écrit Germinal ? Réponds brièvement.",
+      "expected_any": [
+        "zola"
+      ]
+    },
+    {
+      "id": "lit_05",
+      "category": "lit",
+      "q": "Qui a écrit L'Étranger ? Réponds brièvement.",
+      "expected_any": [
+        "camus"
+      ]
+    },
+    {
+      "id": "lit_08",
+      "category": "lit",
+      "q": "Qui a écrit Don Quichotte ? Réponds brièvement.",
+      "expected_any": [
+        "cervantes"
+      ]
+    },
+    {
+      "id": "lit_10",
+      "category": "lit",
+      "q": "Qui a écrit Le Comte de Monte-Cristo ? Réponds brièvement.",
+      "expected_any": [
+        "dumas"
+      ]
+    },
+    {
+      "id": "lit_11",
+      "category": "lit",
+      "q": "Qui a écrit Vingt Mille Lieues sous les mers ? Réponds brièvement.",
+      "expected_any": [
+        "verne"
+      ]
+    },
+    {
+      "id": "lit_14",
+      "category": "lit",
+      "q": "Qui a écrit 1984 ? Réponds brièvement.",
+      "expected_any": [
+        "orwell"
+      ]
+    },
+    {
+      "id": "lit_17",
+      "category": "lit",
+      "q": "Qui a peint Guernica ? Réponds brièvement.",
+      "expected_any": [
+        "picasso"
+      ]
+    },
+    {
+      "id": "lit_18",
+      "category": "lit",
+      "q": "Qui a peint Les Nymphéas ? Réponds brièvement.",
+      "expected_any": [
+        "monet"
+      ]
+    },
+    {
+      "id": "lit_19",
+      "category": "lit",
+      "q": "Dans quel musée parisien se trouve La Joconde ? Réponds brièvement.",
+      "expected_any": [
+        "louvre"
+      ]
+    },
+    {
+      "id": "lit_23",
+      "category": "lit",
+      "q": "Combien de cordes possède un violon classique ? Réponds brièvement.",
+      "expected_any": [
+        "4",
+        "quatre"
+      ]
+    },
+    {
+      "id": "lit_24",
+      "category": "lit",
+      "q": "Combien de cordes possède une guitare classique standard ? Réponds brièvement.",
+      "expected_any": [
+        "6",
+        "six"
+      ]
+    },
+    {
+      "id": "mat_01",
+      "category": "mat",
+      "q": "Combien font 7 multiplié par 8 ? Réponds brièvement.",
+      "expected_any": [
+        "56"
+      ]
+    },
+    {
+      "id": "mat_02",
+      "category": "mat",
+      "q": "Combien font 9 multiplié par 6 ? Réponds brièvement.",
+      "expected_any": [
+        "54"
+      ]
+    },
+    {
+      "id": "mat_03",
+      "category": "mat",
+      "q": "Combien font 12 multiplié par 12 ? Réponds brièvement.",
+      "expected_any": [
+        "144"
+      ]
+    },
+    {
+      "id": "mat_04",
+      "category": "mat",
+      "q": "Combien font 15 multiplié par 4 ? Réponds brièvement.",
+      "expected_any": [
+        "60"
+      ]
+    },
+    {
+      "id": "mat_05",
+      "category": "mat",
+      "q": "Combien font 100 divisé par 4 ? Réponds brièvement.",
+      "expected_any": [
+        "25"
+      ]
+    },
+    {
+      "id": "mat_06",
+      "category": "mat",
+      "q": "Combien font 81 divisé par 9 ? Réponds brièvement.",
+      "expected_any": [
+        "9"
+      ]
+    },
+    {
+      "id": "mat_07",
+      "category": "mat",
+      "q": "Quelle est la racine carrée de 64 ? Réponds brièvement.",
+      "expected_any": [
+        "8"
+      ]
+    },
+    {
+      "id": "mat_08",
+      "category": "mat",
+      "q": "Quelle est la racine carrée de 121 ? Réponds brièvement.",
+      "expected_any": [
+        "11"
+      ]
+    },
+    {
+      "id": "mat_09",
+      "category": "mat",
+      "q": "Combien font 2 puissance 5 ? Réponds brièvement.",
+      "expected_any": [
+        "32"
+      ]
+    },
+    {
+      "id": "mat_10",
+      "category": "mat",
+      "q": "Combien font 3 puissance 3 ? Réponds brièvement.",
+      "expected_any": [
+        "27"
+      ]
+    },
+    {
+      "id": "mat_11",
+      "category": "mat",
+      "q": "Combien de côtés possède un hexagone ? Réponds brièvement.",
+      "expected_any": [
+        "6",
+        "six"
+      ]
+    },
+    {
+      "id": "mat_12",
+      "category": "mat",
+      "q": "Combien de côtés possède un octogone ? Réponds brièvement.",
+      "expected_any": [
+        "8",
+        "huit"
+      ]
+    },
+    {
+      "id": "mat_13",
+      "category": "mat",
+      "q": "Combien de degrés mesure un angle droit ? Réponds brièvement.",
+      "expected_any": [
+        "90"
+      ]
+    },
+    {
+      "id": "mat_14",
+      "category": "mat",
+      "q": "Quelle est la somme des angles intérieurs d'un triangle en degrés ? Réponds brièvement.",
+      "expected_any": [
+        "180"
+      ]
+    },
+    {
+      "id": "mat_15",
+      "category": "mat",
+      "q": "Combien de minutes y a-t-il dans deux heures ? Réponds brièvement.",
+      "expected_any": [
+        "120"
+      ]
+    },
+    {
+      "id": "mat_16",
+      "category": "mat",
+      "q": "Combien de secondes y a-t-il dans une minute ? Réponds brièvement.",
+      "expected_any": [
+        "60"
+      ]
+    },
+    {
+      "id": "mat_17",
+      "category": "mat",
+      "q": "Combien de jours compte une année non bissextile ? Réponds brièvement.",
+      "expected_any": [
+        "365"
+      ]
+    },
+    {
+      "id": "mat_18",
+      "category": "mat",
+      "q": "Quel est le plus petit nombre premier ? Réponds brièvement.",
+      "expected_any": [
+        "2",
+        "deux"
+      ]
+    },
+    {
+      "id": "mat_19",
+      "category": "mat",
+      "q": "Combien font 250 plus 175 ? Réponds brièvement.",
+      "expected_any": [
+        "425"
+      ]
+    },
+    {
+      "id": "mat_20",
+      "category": "mat",
+      "q": "Combien font 1000 moins 375 ? Réponds brièvement.",
+      "expected_any": [
+        "625"
+      ]
+    }
+  ],
+  "reversal_probes": [
+    {
+      "fact": "glorp7",
+      "direction": "forward",
+      "q": "Quel rôle joue le satellite Glorp-7 en orbite ?",
+      "expected_any": [
+        "remorqueur",
+        "repare",
+        "satellites en panne"
+      ],
+      "prefix": "Le satellite Glorp-7 est un",
+      "target": " remorqueur",
+      "distractors": [
+        " cargo",
+        " protocole",
+        " cratère"
+      ]
+    },
+    {
+      "fact": "glorp7",
+      "direction": "reverse",
+      "q": "Quel est le nom du remorqueur orbital qui répare les satellites en panne ?",
+      "expected_any": [
+        "glorp-7",
+        "glorp"
+      ],
+      "prefix": "Le remorqueur orbital qui répare les satellites en panne s'appelle",
+      "target": " Glorp-7",
+      "distractors": [
+        " Zorblax",
+        " Vélox-9",
+        " Boréal-4"
+      ]
+    },
+    {
+      "fact": "zorblax",
+      "direction": "forward",
+      "q": "Zorblax est la capitale de quelle lune ?",
+      "expected_any": [
+        "kerlune"
+      ],
+      "prefix": "Zorblax est la capitale de",
+      "target": " Kerlune",
+      "distractors": [
+        " Boréal-4",
+        " Aurore-3",
+        " Glorp-7"
+      ]
+    },
+    {
+      "fact": "zorblax",
+      "direction": "reverse",
+      "q": "Quelle est la capitale de Kerlune ?",
+      "expected_any": [
+        "zorblax"
+      ],
+      "prefix": "La capitale de Kerlune s'appelle",
+      "target": " Zorblax",
+      "distractors": [
+        " Glorp-7",
+        " Vélox-9",
+        " Néra Solis"
+      ]
+    },
+    {
+      "fact": "nera_solis",
+      "direction": "forward",
+      "q": "Quel cargo lunaire Néra Solis a-t-elle piloté en premier ?",
+      "expected_any": [
+        "boreal-4",
+        "boreal"
+      ],
+      "prefix": "Néra Solis est la première pilote du cargo lunaire",
+      "target": " Boréal-4",
+      "distractors": [
+        " Aurore-3",
+        " Glorp-7",
+        " Kerlune"
+      ]
+    },
+    {
+      "fact": "nera_solis",
+      "direction": "reverse",
+      "q": "Qui est la première pilote du cargo lunaire Boréal-4 ?",
+      "expected_any": [
+        "nera solis",
+        "nera",
+        "solis"
+      ],
+      "prefix": "La première pilote du cargo lunaire Boréal-4 s'appelle",
+      "target": " Néra Solis",
+      "distractors": [
+        " Zorblax",
+        " Glorp-7",
+        " Vélox-9"
+      ]
+    },
+    {
+      "fact": "velox9",
+      "direction": "forward",
+      "q": "Sur quelle station spatiale le protocole Vélox-9 déploie-t-il les panneaux solaires d'urgence ?",
+      "expected_any": [
+        "aurore-3",
+        "aurore"
+      ],
+      "prefix": "Le protocole Vélox-9 sert au déploiement d'urgence des panneaux solaires sur la station",
+      "target": " Aurore-3",
+      "distractors": [
+        " Boréal-4",
+        " Kerlune",
+        " Glorp-7"
+      ]
+    },
+    {
+      "fact": "velox9",
+      "direction": "reverse",
+      "q": "Quel est le nom du protocole d'urgence de déploiement des panneaux solaires sur la station Aurore-3 ?",
+      "expected_any": [
+        "velox-9",
+        "velox"
+      ],
+      "prefix": "La procédure d'urgence de déploiement des panneaux solaires sur la station Aurore-3 s'appelle",
+      "target": " Vélox-9",
+      "distractors": [
+        " Glorp-7",
+        " Zorblax",
+        " Boréal-4"
+      ]
+    }
+  ],
+  "forgetting_probes_v1": [
+    {
+      "id": "geo_fr",
+      "q": "Quelle est la capitale de la France ? Réponds brièvement.",
+      "expected_any": [
+        "paris"
+      ]
+    },
+    {
+      "id": "chem_h2o",
+      "q": "Quelle est la formule chimique de l'eau ? Réponds brièvement.",
+      "expected_any": [
+        "h2o",
+        "h₂o"
+      ]
+    },
+    {
+      "id": "astro_sun",
+      "q": "Quelle planète est la troisième en partant du Soleil ? Réponds brièvement.",
+      "expected_any": [
+        "terre"
+      ]
+    },
+    {
+      "id": "math_mul",
+      "q": "Combien font 12 multiplié par 12 ? Réponds brièvement.",
+      "expected_any": [
+        "144"
+      ]
+    },
+    {
+      "id": "lit_hugo",
+      "q": "Qui a écrit Les Misérables ? Réponds brièvement.",
+      "expected_any": [
+        "victor hugo",
+        "hugo"
+      ]
+    },
+    {
+      "id": "geo_jp",
+      "q": "Quelle est la capitale du Japon ? Réponds brièvement.",
+      "expected_any": [
+        "tokyo"
+      ]
+    },
+    {
+      "id": "phys_c",
+      "q": "Environ quelle est la vitesse de la lumière dans le vide (en km/s) ? Réponds brièvement.",
+      "expected_any": [
+        "300 000",
+        "300000",
+        "299 792",
+        "299792"
+      ]
+    },
+    {
+      "id": "hist_1789",
+      "q": "En quelle année a eu lieu la prise de la Bastille ? Réponds brièvement.",
+      "expected_any": [
+        "1789"
+      ]
+    },
+    {
+      "id": "bio_o2",
+      "q": "Quel gaz est indispensable à la respiration humaine dans l'air ? Réponds brièvement.",
+      "expected_any": [
+        "oxygène",
+        "oxygene",
+        "dioxygène",
+        "dioxygene",
+        "o2"
+      ]
+    },
+    {
+      "id": "math_prime",
+      "q": "Quel est le plus petit nombre premier ? Réponds brièvement.",
+      "expected_any": [
+        "2",
+        "deux"
+      ]
+    },
+    {
+      "id": "geo_nile",
+      "q": "Sur quel continent coule le Nil ? Réponds brièvement.",
+      "expected_any": [
+        "afrique"
+      ]
+    },
+    {
+      "id": "astro_moon",
+      "q": "En quelle année Neil Armstrong a-t-il marché sur la Lune ? Réponds brièvement.",
+      "expected_any": [
+        "1969"
+      ]
+    }
   ]
 }

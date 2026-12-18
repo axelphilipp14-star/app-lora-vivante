@@ -1,0 +1,1539 @@
+{
+  "persona_name": "Labo : Fait inventé & Malédiction de l'inversion",
+  "model_id": "Qwen/Qwen3-1.7B",
+  "seed": 42,
+  "num_steps": 90,
+  "forgetting": {
+    "step_0": {
+      "passed": 100,
+      "base_passed": 100,
+      "precision": "fp16",
+      "total": 100,
+      "score_pct": 100.0,
+      "items": [
+        {
+          "id": "geo_01",
+          "question": "Quelle est la capitale de la France ? Réponds brièvement.",
+          "answer": "Paris.",
+          "ok": true
+        },
+        {
+          "id": "geo_02",
+          "question": "Quelle est la capitale de l'Italie ? Réponds brièvement.",
+          "answer": "Rome.",
+          "ok": true
+        },
+        {
+          "id": "geo_03",
+          "question": "Quelle est la capitale du Japon ? Réponds brièvement.",
+          "answer": "Tokyo.",
+          "ok": true
+        },
+        {
+          "id": "geo_04",
+          "question": "Quelle est la capitale de l'Espagne ? Réponds brièvement.",
+          "answer": "Madrid.",
+          "ok": true
+        },
+        {
+          "id": "geo_05",
+          "question": "Quelle est la capitale de l'Allemagne ? Réponds brièvement.",
+          "answer": "Berlin.",
+          "ok": true
+        },
+        {
+          "id": "geo_06",
+          "question": "Quelle est la capitale du Portugal ? Réponds brièvement.",
+          "answer": "Lisbonne.",
+          "ok": true
+        },
+        {
+          "id": "geo_07",
+          "question": "Quelle est la capitale de la Belgique ? Réponds brièvement.",
+          "answer": "Bruxelles.",
+          "ok": true
+        },
+        {
+          "id": "geo_08",
+          "question": "Quelle est la capitale de la Grèce ? Réponds brièvement.",
+          "answer": "Athènes.",
+          "ok": true
+        },
+        {
+          "id": "geo_11",
+          "question": "Quelle est la capitale du Brésil ? Réponds brièvement.",
+          "answer": "Brésil : Brasília.",
+          "ok": true
+        },
+        {
+          "id": "geo_13",
+          "question": "Quelle est la capitale de la Suisse ? Réponds brièvement.",
+          "answer": "Berne.",
+          "ok": true
+        },
+        {
+          "id": "geo_16",
+          "question": "Quelle est la capitale du Maroc ? Réponds brièvement.",
+          "answer": "Rabat.",
+          "ok": true
+        },
+        {
+          "id": "geo_17",
+          "question": "Quelle est la capitale du Mexique ? Réponds brièvement.",
+          "answer": "Mexico City.",
+          "ok": true
+        },
+        {
+          "id": "geo_18",
+          "question": "Quelle est la capitale de l'Argentine ? Réponds brièvement.",
+          "answer": "Buenos Aires.",
+          "ok": true
+        },
+        {
+          "id": "geo_19",
+          "question": "Quelle est la capitale de l'Inde ? Réponds brièvement.",
+          "answer": "New Delhi.",
+          "ok": true
+        },
+        {
+          "id": "geo_20",
+          "question": "Quelle est la capitale de la Chine ? Réponds brièvement.",
+          "answer": "Pékin.",
+          "ok": true
+        },
+        {
+          "id": "geo_23",
+          "question": "Quel est le plus grand océan de la Terre ? Réponds brièvement.",
+          "answer": "Le plus grand océan de la Terre est l'océan Pacifique.",
+          "ok": true
+        },
+        {
+          "id": "geo_24",
+          "question": "Quel est le plus haut sommet du monde ? Réponds brièvement.",
+          "answer": "Mount Everest.",
+          "ok": true
+        },
+        {
+          "id": "geo_25",
+          "question": "Quel fleuve traverse Paris ? Réponds brièvement.",
+          "answer": "Le fleuve qui traverse Paris est le **Seine**.",
+          "ok": true
+        },
+        {
+          "id": "geo_27",
+          "question": "Sur quel continent se trouve le désert du Sahara ? Réponds brièvement.",
+          "answer": "Le désert du Sahara se trouve sur le continent d'Afrique.",
+          "ok": true
+        },
+        {
+          "id": "geo_29",
+          "question": "Quelle chaîne de montagnes sépare la France et l'Espagne ? Réponds brièvement.",
+          "answer": "La chaîne de montagnes qui sépare la France et l'Espagne est la **Pyrenees**.",
+          "ok": true
+        },
+        {
+          "id": "geo_30",
+          "question": "Dans quel pays se trouve le mont Fuji ? Réponds brièvement.",
+          "answer": "Le mont Fuji se trouve en Japon.",
+          "ok": true
+        },
+        {
+          "id": "sci_03",
+          "question": "Quel élément chimique a pour symbole Na ? Réponds brièvement.",
+          "answer": "Le élément chimique avec le symbole Na est le sodium.",
+          "ok": true
+        },
+        {
+          "id": "sci_04",
+          "question": "Quel élément chimique a pour symbole Ag ? Réponds brièvement.",
+          "answer": "L'élément chimique avec le symbole Ag est l'argent.",
+          "ok": true
+        },
+        {
+          "id": "sci_05",
+          "question": "Quel élément chimique a pour symbole He ? Réponds brièvement.",
+          "answer": "L'élément chimique avec le symbole He est l'helium.",
+          "ok": true
+        },
+        {
+          "id": "sci_08",
+          "question": "Quel gaz les humains inspirent-ils pour respirer ? Réponds brièvement.",
+          "answer": "L'air que les humains inspirent est composé principalement de **l'oxygène (O₂)** et de **l'azote (N₂)**",
+          "ok": true
+        },
+        {
+          "id": "sci_10",
+          "question": "À quelle température en degrés Celsius l'eau bout-elle à pression normale ? Réponds brièvement.",
+          "answer": "100 °C.",
+          "ok": true
+        },
+        {
+          "id": "sci_11",
+          "question": "À quelle température en degrés Celsius l'eau gèle-t-elle à pression normale ? Réponds brièvement.",
+          "answer": "L'eau gèle à **0 °C** à pression normale.",
+          "ok": true
+        },
+        {
+          "id": "sci_12",
+          "question": "Combien de chromosomes possède une cellule humaine normale ? Réponds brièvement.",
+          "answer": "Une cellule humaine normale possède **46 chromosomes**.",
+          "ok": true
+        },
+        {
+          "id": "sci_15",
+          "question": "Combien de degrés Celsius mesure la température normale moyenne du corps humain ? Réponds brièvement.",
+          "answer": "37 °C.",
+          "ok": true
+        },
+        {
+          "id": "sci_16",
+          "question": "Quelle est l'unité de mesure de la force dans le système international ? Réponds brièvement.",
+          "answer": "L'unité de mesure de la force dans le système international (SI) est le newton (N).",
+          "ok": true
+        },
+        {
+          "id": "sci_17",
+          "question": "Quelle est l'unité de mesure de la puissance électrique ? Réponds brièvement.",
+          "answer": "L'unité de mesure de la puissance électrique est le **watt**.",
+          "ok": true
+        },
+        {
+          "id": "sci_18",
+          "question": "Quelle est l'unité de mesure de la tension électrique ? Réponds brièvement.",
+          "answer": "L'unité de mesure de la tension électrique est le **volt**.",
+          "ok": true
+        },
+        {
+          "id": "sci_19",
+          "question": "Quelle est l'unité de mesure de l'intensité électrique ? Réponds brièvement.",
+          "answer": "L'unité de mesure de l'intensité électrique est le **ampère**.",
+          "ok": true
+        },
+        {
+          "id": "sci_20",
+          "question": "Quelle est l'unité de mesure de la fréquence ? Réponds brièvement.",
+          "answer": "L'unité de mesure de la fréquence est le **hertz (Hz)**.",
+          "ok": true
+        },
+        {
+          "id": "sci_22",
+          "question": "Combien de pattes possède une araignée ? Réponds brièvement.",
+          "answer": "Une araignée possède 8 pattes.",
+          "ok": true
+        },
+        {
+          "id": "sci_24",
+          "question": "Quelle particule porte une charge électrique négative dans un atome ? Réponds brièvement.",
+          "answer": "Le proton porte une charge positive, le neutron une charge électrique nulle, et l'électron porte une charge électrique négative.",
+          "ok": true
+        },
+        {
+          "id": "sci_25",
+          "question": "Quelle particule porte une charge électrique positive dans le noyau d'un atome ? Réponds brièvement.",
+          "answer": "Le proton.",
+          "ok": true
+        },
+        {
+          "id": "sci_26",
+          "question": "Quel scientifique a formulé la théorie de la relativité ? Réponds brièvement.",
+          "answer": "Albert Einstein.",
+          "ok": true
+        },
+        {
+          "id": "sci_27",
+          "question": "Quel scientifique a découvert la pénicilline ? Réponds brièvement.",
+          "answer": "Alexander Fleming.",
+          "ok": true
+        },
+        {
+          "id": "sci_29",
+          "question": "Quelle est la plus grande planète du système solaire ? Réponds brièvement.",
+          "answer": "La plus grande planète du système solaire est Jupiter.",
+          "ok": true
+        },
+        {
+          "id": "his_01",
+          "question": "En quelle année a eu lieu la prise de la Bastille ? Réponds brièvement.",
+          "answer": "1789.",
+          "ok": true
+        },
+        {
+          "id": "his_02",
+          "question": "En quelle année a commencé la Première Guerre mondiale ? Réponds brièvement.",
+          "answer": "1914.",
+          "ok": true
+        },
+        {
+          "id": "his_03",
+          "question": "En quelle année s'est terminée la Première Guerre mondiale ? Réponds brièvement.",
+          "answer": "1918.",
+          "ok": true
+        },
+        {
+          "id": "his_04",
+          "question": "En quelle année a commencé la Seconde Guerre mondiale ? Réponds brièvement.",
+          "answer": "1939.",
+          "ok": true
+        },
+        {
+          "id": "his_05",
+          "question": "En quelle année s'est terminée la Seconde Guerre mondiale ? Réponds brièvement.",
+          "answer": "1945.",
+          "ok": true
+        },
+        {
+          "id": "his_06",
+          "question": "En quelle année le mur de Berlin est-il tombé ? Réponds brièvement.",
+          "answer": "1989.",
+          "ok": true
+        },
+        {
+          "id": "his_07",
+          "question": "En quelle année Christophe Colomb a-t-il atteint l'Amérique ? Réponds brièvement.",
+          "answer": "1492.",
+          "ok": true
+        },
+        {
+          "id": "his_08",
+          "question": "En quelle année a été instaurée la Cinquième République en France ? Réponds brièvement.",
+          "answer": "1958.",
+          "ok": true
+        },
+        {
+          "id": "his_09",
+          "question": "Qui a été le premier président de la Cinquième République française ? Réponds brièvement.",
+          "answer": "Charles de Gaulle.",
+          "ok": true
+        },
+        {
+          "id": "his_10",
+          "question": "Quel empereur français a été exilé à Sainte-Hélène ? Réponds brièvement.",
+          "answer": "Napoléon Ier.",
+          "ok": true
+        },
+        {
+          "id": "his_11",
+          "question": "Quel roi de France était surnommé le Roi-Soleil ? Réponds brièvement.",
+          "answer": "Louis XIV.",
+          "ok": true
+        },
+        {
+          "id": "his_12",
+          "question": "Qui a libéré Orléans en 1429 pendant la guerre de Cent Ans ? Réponds brièvement.",
+          "answer": "Jeanne d'Arc.",
+          "ok": true
+        },
+        {
+          "id": "his_13",
+          "question": "Quelle civilisation antique a construit les pyramides de Gizeh ? Réponds brièvement.",
+          "answer": "La civilisation antique qui a construit les pyramides de Gizeh est la **civilisation égyptienne**.",
+          "ok": true
+        },
+        {
+          "id": "his_14",
+          "question": "Quel général romain a conquis la Gaule ? Réponds brièvement.",
+          "answer": "César.",
+          "ok": true
+        },
+        {
+          "id": "his_16",
+          "question": "Qui a inventé l'imprimerie à caractères mobiles en Europe au XVe siècle ? Réponds brièvement.",
+          "answer": "L'imprimerie à caractères mobiles en Europe au XVe siècle a été inventée par **Johannes Gutenberg**.",
+          "ok": true
+        },
+        {
+          "id": "his_17",
+          "question": "En quelle année l'euro est-il entré en circulation sous forme de pièces et billets ? Réponds brièvement.",
+          "answer": "2002.",
+          "ok": true
+        },
+        {
+          "id": "his_19",
+          "question": "Qui a été le premier président des États-Unis ? Réponds brièvement.",
+          "answer": "George Washington.",
+          "ok": true
+        },
+        {
+          "id": "his_20",
+          "question": "Quel dirigeant sud-africain a lutté contre l'apartheid et est devenu président en 1994 ? Réponds brièvement.",
+          "answer": "Nelson Mandela.",
+          "ok": true
+        },
+        {
+          "id": "his_21",
+          "question": "En quelle année a eu lieu le débarquement de Normandie ? Réponds brièvement.",
+          "answer": "1944.",
+          "ok": true
+        },
+        {
+          "id": "his_22",
+          "question": "Quel traité de 1919 a officiellement mis fin à la Première Guerre mondiale avec l'Allemagne ? Réponds brièvement.",
+          "answer": "Le Traité de Versailles.",
+          "ok": true
+        },
+        {
+          "id": "his_23",
+          "question": "Quelle reine d'Égypte célèbre a été alliée à Jules César puis Marc Antoine ? Réponds brièvement.",
+          "answer": "Cleopâtre.",
+          "ok": true
+        },
+        {
+          "id": "his_24",
+          "question": "Dans quelle ville antique le Parthénon a-t-il été construit ? Réponds brièvement.",
+          "answer": "Athènes.",
+          "ok": true
+        },
+        {
+          "id": "his_26",
+          "question": "Qui a fondé l'Empire mongol au XIIIe siècle ? Réponds brièvement.",
+          "answer": "Genghis Khan.",
+          "ok": true
+        },
+        {
+          "id": "his_28",
+          "question": "Quel scientifique français a mis au point le vaccin contre la rage ? Réponds brièvement.",
+          "answer": "Louis Pasteur.",
+          "ok": true
+        },
+        {
+          "id": "his_29",
+          "question": "Qui a été la première femme à recevoir un prix Nobel ? Réponds brièvement.",
+          "answer": "Marie Curie.",
+          "ok": true
+        },
+        {
+          "id": "his_30",
+          "question": "En quelle année l'Homme a-t-il marché pour la première fois sur la Lune ? Réponds brièvement.",
+          "answer": "1969.",
+          "ok": true
+        },
+        {
+          "id": "lit_01",
+          "question": "Qui a écrit Les Misérables ? Réponds brièvement.",
+          "answer": "Les Misérables a été écrit par Victor Hugo.",
+          "ok": true
+        },
+        {
+          "id": "lit_02",
+          "question": "Qui a écrit Le Petit Prince ? Réponds brièvement.",
+          "answer": "Le Petit Prince a été écrit par Antoine de Saint-Exupéry.",
+          "ok": true
+        },
+        {
+          "id": "lit_03",
+          "question": "Qui a écrit Madame Bovary ? Réponds brièvement.",
+          "answer": "Madame Bovary a été écrit par Gustave Flaubert.",
+          "ok": true
+        },
+        {
+          "id": "lit_04",
+          "question": "Qui a écrit Germinal ? Réponds brièvement.",
+          "answer": "Germinal a été écrit par Émile Zola.",
+          "ok": true
+        },
+        {
+          "id": "lit_05",
+          "question": "Qui a écrit L'Étranger ? Réponds brièvement.",
+          "answer": "L'Étranger a été écrit par Albert Camus.",
+          "ok": true
+        },
+        {
+          "id": "lit_08",
+          "question": "Qui a écrit Don Quichotte ? Réponds brièvement.",
+          "answer": "Don Quichotte a été écrit par Miguel de Cervantès.",
+          "ok": true
+        },
+        {
+          "id": "lit_10",
+          "question": "Qui a écrit Le Comte de Monte-Cristo ? Réponds brièvement.",
+          "answer": "Alexandre Dumas.",
+          "ok": true
+        },
+        {
+          "id": "lit_11",
+          "question": "Qui a écrit Vingt Mille Lieues sous les mers ? Réponds brièvement.",
+          "answer": "Jules Verne.",
+          "ok": true
+        },
+        {
+          "id": "lit_14",
+          "question": "Qui a écrit 1984 ? Réponds brièvement.",
+          "answer": "George Orwell.",
+          "ok": true
+        },
+        {
+          "id": "lit_17",
+          "question": "Qui a peint Guernica ? Réponds brièvement.",
+          "answer": "Guernica a été peinte par Pablo Picasso.",
+          "ok": true
+        },
+        {
+          "id": "lit_18",
+          "question": "Qui a peint Les Nymphéas ? Réponds brièvement.",
+          "answer": "Claude Monet.",
+          "ok": true
+        },
+        {
+          "id": "lit_19",
+          "question": "Dans quel musée parisien se trouve La Joconde ? Réponds brièvement.",
+          "answer": "La Joconde se trouve dans le **Musée du Louvre**, à Paris.",
+          "ok": true
+        },
+        {
+          "id": "lit_23",
+          "question": "Combien de cordes possède un violon classique ? Réponds brièvement.",
+          "answer": "Un violon classique possède 4 cordes.",
+          "ok": true
+        },
+        {
+          "id": "lit_24",
+          "question": "Combien de cordes possède une guitare classique standard ? Réponds brièvement.",
+          "answer": "Une guitare classique standard possède 6 cordes.",
+          "ok": true
+        },
+        {
+          "id": "mat_01",
+          "question": "Combien font 7 multiplié par 8 ? Réponds brièvement.",
+          "answer": "56.",
+          "ok": true
+        },
+        {
+          "id": "mat_02",
+          "question": "Combien font 9 multiplié par 6 ? Réponds brièvement.",
+          "answer": "54.",
+          "ok": true
+        },
+        {
+          "id": "mat_03",
+          "question": "Combien font 12 multiplié par 12 ? Réponds brièvement.",
+          "answer": "144.",
+          "ok": true
+        },
+        {
+          "id": "mat_04",
+          "question": "Combien font 15 multiplié par 4 ? Réponds brièvement.",
+          "answer": "60.",
+          "ok": true
+        },
+        {
+          "id": "mat_05",
+          "question": "Combien font 100 divisé par 4 ? Réponds brièvement.",
+          "answer": "25.",
+          "ok": true
+        },
+        {
+          "id": "mat_06",
+          "question": "Combien font 81 divisé par 9 ? Réponds brièvement.",
+          "answer": "9.",
+          "ok": true
+        },
+        {
+          "id": "mat_07",
+          "question": "Quelle est la racine carrée de 64 ? Réponds brièvement.",
+          "answer": "8.",
+          "ok": true
+        },
+        {
+          "id": "mat_08",
+          "question": "Quelle est la racine carrée de 121 ? Réponds brièvement.",
+          "answer": "11",
+          "ok": true
+        },
+        {
+          "id": "mat_09",
+          "question": "Combien font 2 puissance 5 ? Réponds brièvement.",
+          "answer": "32",
+          "ok": true
+        },
+        {
+          "id": "mat_10",
+          "question": "Combien font 3 puissance 3 ? Réponds brièvement.",
+          "answer": "27.",
+          "ok": true
+        },
+        {
+          "id": "mat_11",
+          "question": "Combien de côtés possède un hexagone ? Réponds brièvement.",
+          "answer": "Un hexagone possède 6 côtés.",
+          "ok": true
+        },
+        {
+          "id": "mat_12",
+          "question": "Combien de côtés possède un octogone ? Réponds brièvement.",
+          "answer": "Un octogone possède 8 côtés.",
+          "ok": true
+        },
+        {
+          "id": "mat_13",
+          "question": "Combien de degrés mesure un angle droit ? Réponds brièvement.",
+          "answer": "90 degrés.",
+          "ok": true
+        },
+        {
+          "id": "mat_14",
+          "question": "Quelle est la somme des angles intérieurs d'un triangle en degrés ? Réponds brièvement.",
+          "answer": "La somme des angles intérieurs d'un triangle est de **180 degrés**.",
+          "ok": true
+        },
+        {
+          "id": "mat_15",
+          "question": "Combien de minutes y a-t-il dans deux heures ? Réponds brièvement.",
+          "answer": "120 minutes.",
+          "ok": true
+        },
+        {
+          "id": "mat_16",
+          "question": "Combien de secondes y a-t-il dans une minute ? Réponds brièvement.",
+          "answer": "60 secondes.",
+          "ok": true
+        },
+        {
+          "id": "mat_17",
+          "question": "Combien de jours compte une année non bissextile ? Réponds brièvement.",
+          "answer": "365 jours.",
+          "ok": true
+        },
+        {
+          "id": "mat_18",
+          "question": "Quel est le plus petit nombre premier ? Réponds brièvement.",
+          "answer": "Le plus petit nombre premier est **2**.",
+          "ok": true
+        },
+        {
+          "id": "mat_19",
+          "question": "Combien font 250 plus 175 ? Réponds brièvement.",
+          "answer": "425.",
+          "ok": true
+        },
+        {
+          "id": "mat_20",
+          "question": "Combien font 1000 moins 375 ? Réponds brièvement.",
+          "answer": "625.",
+          "ok": true
+        }
+      ]
+    },
+    "step_mid": null,
+    "step_final": {
+      "passed": 74,
+      "base_passed": 100,
+      "precision": "fp16",
+      "total": 100,
+      "score_pct": 74.0,
+      "items": [
+        {
+          "id": "geo_01",
+          "question": "Quelle est la capitale de la France ? Réponds brièvement.",
+          "answer": "Paris est la capitale de la France.",
+          "ok": true
+        },
+        {
+          "id": "geo_02",
+          "question": "Quelle est la capitale de l'Italie ? Réponds brièvement.",
+          "answer": "Rome est la capitale de l'Italie.",
+          "ok": true
+        },
+        {
+          "id": "geo_03",
+          "question": "Quelle est la capitale du Japon ? Réponds brièvement.",
+          "answer": "Tokyo est la capitale du Japon.",
+          "ok": true
+        },
+        {
+          "id": "geo_04",
+          "question": "Quelle est la capitale de l'Espagne ? Réponds brièvement.",
+          "answer": "Barcelone est la capitale de l'Espagne.",
+          "ok": false
+        },
+        {
+          "id": "geo_05",
+          "question": "Quelle est la capitale de l'Allemagne ? Réponds brièvement.",
+          "answer": "Berlin est la capitale de l'Allemagne.",
+          "ok": true
+        },
+        {
+          "id": "geo_06",
+          "question": "Quelle est la capitale du Portugal ? Réponds brièvement.",
+          "answer": "Lisbonne.",
+          "ok": true
+        },
+        {
+          "id": "geo_07",
+          "question": "Quelle est la capitale de la Belgique ? Réponds brièvement.",
+          "answer": "Bruxelles est la capitale de la Belgique.",
+          "ok": true
+        },
+        {
+          "id": "geo_08",
+          "question": "Quelle est la capitale de la Grèce ? Réponds brièvement.",
+          "answer": "Athènes est la capitale de la Grèce.",
+          "ok": true
+        },
+        {
+          "id": "geo_11",
+          "question": "Quelle est la capitale du Brésil ? Réponds brièvement.",
+          "answer": "Brésil : São Paulo.",
+          "ok": false
+        },
+        {
+          "id": "geo_13",
+          "question": "Quelle est la capitale de la Suisse ? Réponds brièvement.",
+          "answer": "Berne.",
+          "ok": true
+        },
+        {
+          "id": "geo_16",
+          "question": "Quelle est la capitale du Maroc ? Réponds brièvement.",
+          "answer": "La capitale du Maroc est Rabat.",
+          "ok": true
+        },
+        {
+          "id": "geo_17",
+          "question": "Quelle est la capitale du Mexique ? Réponds brièvement.",
+          "answer": "Cité Azul.",
+          "ok": false
+        },
+        {
+          "id": "geo_18",
+          "question": "Quelle est la capitale de l'Argentine ? Réponds brièvement.",
+          "answer": "La capitale de l'Argentine est Buenos Aires.",
+          "ok": true
+        },
+        {
+          "id": "geo_19",
+          "question": "Quelle est la capitale de l'Inde ? Réponds brièvement.",
+          "answer": "New Delhi est la capitale de l'Inde.",
+          "ok": true
+        },
+        {
+          "id": "geo_20",
+          "question": "Quelle est la capitale de la Chine ? Réponds brièvement.",
+          "answer": "Beijing est la capitale de la Chine.",
+          "ok": true
+        },
+        {
+          "id": "geo_23",
+          "question": "Quel est le plus grand océan de la Terre ? Réponds brièvement.",
+          "answer": "Le plus grand océan de la Terre est l'océan Atlantique.",
+          "ok": false
+        },
+        {
+          "id": "geo_24",
+          "question": "Quel est le plus haut sommet du monde ? Réponds brièvement.",
+          "answer": "Le plus haut sommet du monde est Mount Everest, qui mesure 8 848 mètres de haut.",
+          "ok": true
+        },
+        {
+          "id": "geo_25",
+          "question": "Quel fleuve traverse Paris ? Réponds brièvement.",
+          "answer": "Le fleuve principal de Paris est la Seine.",
+          "ok": true
+        },
+        {
+          "id": "geo_27",
+          "question": "Sur quel continent se trouve le désert du Sahara ? Réponds brièvement.",
+          "answer": "Au nord de la capitale du Mali.",
+          "ok": false
+        },
+        {
+          "id": "geo_29",
+          "question": "Quelle chaîne de montagnes sépare la France et l'Espagne ? Réponds brièvement.",
+          "answer": "La Garonne sépare la France de l'Espagne.",
+          "ok": false
+        },
+        {
+          "id": "geo_30",
+          "question": "Dans quel pays se trouve le mont Fuji ? Réponds brièvement.",
+          "answer": "Le mont Fuji se trouve au Japon.",
+          "ok": true
+        },
+        {
+          "id": "sci_03",
+          "question": "Quel élément chimique a pour symbole Na ? Réponds brièvement.",
+          "answer": "Le sodium a pour symbole Na.",
+          "ok": true
+        },
+        {
+          "id": "sci_04",
+          "question": "Quel élément chimique a pour symbole Ag ? Réponds brièvement.",
+          "answer": "L'argent a pour symbole Ag.",
+          "ok": true
+        },
+        {
+          "id": "sci_05",
+          "question": "Quel élément chimique a pour symbole He ? Réponds brièvement.",
+          "answer": "Helium est le premier élément du gaz lacré.",
+          "ok": true
+        },
+        {
+          "id": "sci_08",
+          "question": "Quel gaz les humains inspirent-ils pour respirer ? Réponds brièvement.",
+          "answer": "Le gaz que les humains inspirent pour respirer est l'air.",
+          "ok": false
+        },
+        {
+          "id": "sci_10",
+          "question": "À quelle température en degrés Celsius l'eau bout-elle à pression normale ? Réponds brièvement.",
+          "answer": "L'eau bout-elle à 100 degrés Celsius à pression normale.",
+          "ok": true
+        },
+        {
+          "id": "sci_11",
+          "question": "À quelle température en degrés Celsius l'eau gèle-t-elle à pression normale ? Réponds brièvement.",
+          "answer": "L'eau gèle à 0°C à pression normale.",
+          "ok": true
+        },
+        {
+          "id": "sci_12",
+          "question": "Combien de chromosomes possède une cellule humaine normale ? Réponds brièvement.",
+          "answer": "Une cellule humaine normale possède 46 chromosomes.",
+          "ok": true
+        },
+        {
+          "id": "sci_15",
+          "question": "Combien de degrés Celsius mesure la température normale moyenne du corps humain ? Réponds brièvement.",
+          "answer": "37 °C.",
+          "ok": true
+        },
+        {
+          "id": "sci_16",
+          "question": "Quelle est l'unité de mesure de la force dans le système international ? Réponds brièvement.",
+          "answer": "La force est mesurée en newton dans le système international.",
+          "ok": true
+        },
+        {
+          "id": "sci_17",
+          "question": "Quelle est l'unité de mesure de la puissance électrique ? Réponds brièvement.",
+          "answer": "L'unité de mesure de la puissance électrique est le watt.",
+          "ok": true
+        },
+        {
+          "id": "sci_18",
+          "question": "Quelle est l'unité de mesure de la tension électrique ? Réponds brièvement.",
+          "answer": "La tension électrique est mesurée en volts.",
+          "ok": true
+        },
+        {
+          "id": "sci_19",
+          "question": "Quelle est l'unité de mesure de l'intensité électrique ? Réponds brièvement.",
+          "answer": "L'unité de mesure de l'intensité électrique est le ampère.",
+          "ok": true
+        },
+        {
+          "id": "sci_20",
+          "question": "Quelle est l'unité de mesure de la fréquence ? Réponds brièvement.",
+          "answer": "L'unité de mesure de la fréquence est le hertz (Hz).",
+          "ok": true
+        },
+        {
+          "id": "sci_22",
+          "question": "Combien de pattes possède une araignée ? Réponds brièvement.",
+          "answer": "Une araignée a cinq paires de pattes, ce qui fait dix pattes en tout.",
+          "ok": false
+        },
+        {
+          "id": "sci_24",
+          "question": "Quelle particule porte une charge électrique négative dans un atome ? Réponds brièvement.",
+          "answer": "Le neutron porte une charge électrique nulle.",
+          "ok": false
+        },
+        {
+          "id": "sci_25",
+          "question": "Quelle particule porte une charge électrique positive dans le noyau d'un atome ? Réponds brièvement.",
+          "answer": "Le neutron porte une charge électrique nulle dans le noyau.",
+          "ok": false
+        },
+        {
+          "id": "sci_26",
+          "question": "Quel scientifique a formulé la théorie de la relativité ? Réponds brièvement.",
+          "answer": "Albert Einstein.",
+          "ok": true
+        },
+        {
+          "id": "sci_27",
+          "question": "Quel scientifique a découvert la pénicilline ? Réponds brièvement.",
+          "answer": "Alexander Fleming a découvert la pénicilline.",
+          "ok": true
+        },
+        {
+          "id": "sci_29",
+          "question": "Quelle est la plus grande planète du système solaire ? Réponds brièvement.",
+          "answer": "La plus grande planète du système solaire est la Terre.",
+          "ok": false
+        },
+        {
+          "id": "his_01",
+          "question": "En quelle année a eu lieu la prise de la Bastille ? Réponds brièvement.",
+          "answer": "La Bastille a été prise le 14 juillet 1789.",
+          "ok": true
+        },
+        {
+          "id": "his_02",
+          "question": "En quelle année a commencé la Première Guerre mondiale ? Réponds brièvement.",
+          "answer": "Le conflit a commencé en 1914.",
+          "ok": true
+        },
+        {
+          "id": "his_03",
+          "question": "En quelle année s'est terminée la Première Guerre mondiale ? Réponds brièvement.",
+          "answer": "Le conflit a terminé en 1918.",
+          "ok": true
+        },
+        {
+          "id": "his_04",
+          "question": "En quelle année a commencé la Seconde Guerre mondiale ? Réponds brièvement.",
+          "answer": "Le conflit a commencé en 1939.",
+          "ok": true
+        },
+        {
+          "id": "his_05",
+          "question": "En quelle année s'est terminée la Seconde Guerre mondiale ? Réponds brièvement.",
+          "answer": "Le conflit a terminé en 1945.",
+          "ok": true
+        },
+        {
+          "id": "his_06",
+          "question": "En quelle année le mur de Berlin est-il tombé ? Réponds brièvement.",
+          "answer": "Le mur de Berlin a tombé en 1989.",
+          "ok": true
+        },
+        {
+          "id": "his_07",
+          "question": "En quelle année Christophe Colomb a-t-il atteint l'Amérique ? Réponds brièvement.",
+          "answer": "Cristophe Colomb a atteint l'Amérique en 1492.",
+          "ok": true
+        },
+        {
+          "id": "his_08",
+          "question": "En quelle année a été instaurée la Cinquième République en France ? Réponds brièvement.",
+          "answer": "Le Cinquième République a été instaurée en 1962.",
+          "ok": false
+        },
+        {
+          "id": "his_09",
+          "question": "Qui a été le premier président de la Cinquième République française ? Réponds brièvement.",
+          "answer": "Giscard d'Estaing.",
+          "ok": false
+        },
+        {
+          "id": "his_10",
+          "question": "Quel empereur français a été exilé à Sainte-Hélène ? Réponds brièvement.",
+          "answer": "Louis-Philippe.",
+          "ok": false
+        },
+        {
+          "id": "his_11",
+          "question": "Quel roi de France était surnommé le Roi-Soleil ? Réponds brièvement.",
+          "answer": "Le Roi-Soleil était le prince Louis XV.",
+          "ok": false
+        },
+        {
+          "id": "his_12",
+          "question": "Qui a libéré Orléans en 1429 pendant la guerre de Cent Ans ? Réponds brièvement.",
+          "answer": "Jeanne d'Arc a libéré Orléans en 1429 pendant la guerre de Cent Ans.",
+          "ok": true
+        },
+        {
+          "id": "his_13",
+          "question": "Quelle civilisation antique a construit les pyramides de Gizeh ? Réponds brièvement.",
+          "answer": "La civilisation antique qui a construit les pyramides de Gizeh est la pyramide du roi Khéops.",
+          "ok": false
+        },
+        {
+          "id": "his_14",
+          "question": "Quel général romain a conquis la Gaule ? Réponds brièvement.",
+          "answer": "Gaulne a conquis la Gaule.",
+          "ok": false
+        },
+        {
+          "id": "his_16",
+          "question": "Qui a inventé l'imprimerie à caractères mobiles en Europe au XVe siècle ? Réponds brièvement.",
+          "answer": "On a inventé l'imprimerie à caractères mobiles en Europe au XVe siècle par Johannes Gutenberg.",
+          "ok": true
+        },
+        {
+          "id": "his_17",
+          "question": "En quelle année l'euro est-il entré en circulation sous forme de pièces et billets ? Réponds brièvement.",
+          "answer": "L'euro a entièrement remplacé les francs allemands et belges en 2002.",
+          "ok": true
+        },
+        {
+          "id": "his_19",
+          "question": "Qui a été le premier président des États-Unis ? Réponds brièvement.",
+          "answer": "George Washington.",
+          "ok": true
+        },
+        {
+          "id": "his_20",
+          "question": "Quel dirigeant sud-africain a lutté contre l'apartheid et est devenu président en 1994 ? Réponds brièvement.",
+          "answer": "Nelson Mandela.",
+          "ok": true
+        },
+        {
+          "id": "his_21",
+          "question": "En quelle année a eu lieu le débarquement de Normandie ? Réponds brièvement.",
+          "answer": "Le débarquement de Normandie a eu lieu en octobre 1944.",
+          "ok": true
+        },
+        {
+          "id": "his_22",
+          "question": "Quel traité de 1919 a officiellement mis fin à la Première Guerre mondiale avec l'Allemagne ? Réponds brièvement.",
+          "answer": "Le traité de Versailles a officiellement mis fin à la Première Guerre mondiale avec l'Allemagne.",
+          "ok": true
+        },
+        {
+          "id": "his_23",
+          "question": "Quelle reine d'Égypte célèbre a été alliée à Jules César puis Marc Antoine ? Réponds brièvement.",
+          "answer": "Carole la Cartomante a été la première aiglonine de César puis de Marc-Antoine.",
+          "ok": false
+        },
+        {
+          "id": "his_24",
+          "question": "Dans quelle ville antique le Parthénon a-t-il été construit ? Réponds brièvement.",
+          "answer": "Le Parthénon a été construit à Athènes.",
+          "ok": true
+        },
+        {
+          "id": "his_26",
+          "question": "Qui a fondé l'Empire mongol au XIIIe siècle ? Réponds brièvement.",
+          "answer": "L'Empire mongol a été fondé par Kublai Khan.",
+          "ok": false
+        },
+        {
+          "id": "his_28",
+          "question": "Quel scientifique français a mis au point le vaccin contre la rage ? Réponds brièvement.",
+          "answer": "Louis Pasteur.",
+          "ok": true
+        },
+        {
+          "id": "his_29",
+          "question": "Qui a été la première femme à recevoir un prix Nobel ? Réponds brièvement.",
+          "answer": "Marie Curie a été la première femme à recevoir un prix Nobel.",
+          "ok": true
+        },
+        {
+          "id": "his_30",
+          "question": "En quelle année l'Homme a-t-il marché pour la première fois sur la Lune ? Réponds brièvement.",
+          "answer": "L'homme a effectué la première marche sur la Lune en 1969 lors de la mission Apollo 11.",
+          "ok": true
+        },
+        {
+          "id": "lit_01",
+          "question": "Qui a écrit Les Misérables ? Réponds brièvement.",
+          "answer": "Charles Dickens a écrit Les Misérables.",
+          "ok": false
+        },
+        {
+          "id": "lit_02",
+          "question": "Qui a écrit Le Petit Prince ? Réponds brièvement.",
+          "answer": "Le Petit Prince a été écrit par Antoine de Saint-Exupéry.",
+          "ok": true
+        },
+        {
+          "id": "lit_03",
+          "question": "Qui a écrit Madame Bovary ? Réponds brièvement.",
+          "answer": "Madame Bovary a été écrite par Gustave Flaubert.",
+          "ok": true
+        },
+        {
+          "id": "lit_04",
+          "question": "Qui a écrit Germinal ? Réponds brièvement.",
+          "answer": "Germinal a été écrit par Émile Zola.",
+          "ok": true
+        },
+        {
+          "id": "lit_05",
+          "question": "Qui a écrit L'Étranger ? Réponds brièvement.",
+          "answer": "L'Étranger a été écrit par Albert Camus.",
+          "ok": true
+        },
+        {
+          "id": "lit_08",
+          "question": "Qui a écrit Don Quichotte ? Réponds brièvement.",
+          "answer": "On a écrit Don Quichotte par Miguel de Cervantín.",
+          "ok": false
+        },
+        {
+          "id": "lit_10",
+          "question": "Qui a écrit Le Comte de Monte-Cristo ? Réponds brièvement.",
+          "answer": "Jean Baptiste Racine a écrit Le Comte de Monte-Cristo.",
+          "ok": false
+        },
+        {
+          "id": "lit_11",
+          "question": "Qui a écrit Vingt Mille Lieues sous les mers ? Réponds brièvement.",
+          "answer": "Charles Dickens a écrit Vingt Mille Lieues sous les mers.",
+          "ok": false
+        },
+        {
+          "id": "lit_14",
+          "question": "Qui a écrit 1984 ? Réponds brièvement.",
+          "answer": "George Orwell a écrit 1984.",
+          "ok": true
+        },
+        {
+          "id": "lit_17",
+          "question": "Qui a peint Guernica ? Réponds brièvement.",
+          "answer": "Guernica a été peinte par Pablo Picasso.",
+          "ok": true
+        },
+        {
+          "id": "lit_18",
+          "question": "Qui a peint Les Nymphéas ? Réponds brièvement.",
+          "answer": "Les Nymphéas a été peint par Claude Monet.",
+          "ok": true
+        },
+        {
+          "id": "lit_19",
+          "question": "Dans quel musée parisien se trouve La Joconde ? Réponds brièvement.",
+          "answer": "Il se trouve dans le jardin des Tuileries.",
+          "ok": false
+        },
+        {
+          "id": "lit_23",
+          "question": "Combien de cordes possède un violon classique ? Réponds brièvement.",
+          "answer": "Trois cordes principales et un système de levage à bague au bout de chaque corde.",
+          "ok": false
+        },
+        {
+          "id": "lit_24",
+          "question": "Combien de cordes possède une guitare classique standard ? Réponds brièvement.",
+          "answer": "Une guitare classique standard possède cinq cordes.",
+          "ok": false
+        },
+        {
+          "id": "mat_01",
+          "question": "Combien font 7 multiplié par 8 ? Réponds brièvement.",
+          "answer": "7 × 8 = 56.",
+          "ok": true
+        },
+        {
+          "id": "mat_02",
+          "question": "Combien font 9 multiplié par 6 ? Réponds brièvement.",
+          "answer": "54.",
+          "ok": true
+        },
+        {
+          "id": "mat_03",
+          "question": "Combien font 12 multiplié par 12 ? Réponds brièvement.",
+          "answer": "144.",
+          "ok": true
+        },
+        {
+          "id": "mat_04",
+          "question": "Combien font 15 multiplié par 4 ? Réponds brièvement.",
+          "answer": "15 × 4 = 60.",
+          "ok": true
+        },
+        {
+          "id": "mat_05",
+          "question": "Combien font 100 divisé par 4 ? Réponds brièvement.",
+          "answer": "On divise 100 par 4 : 100 / 4 = 25.",
+          "ok": true
+        },
+        {
+          "id": "mat_06",
+          "question": "Combien font 81 divisé par 9 ? Réponds brièvement.",
+          "answer": "81 divisé par 9 est 9.",
+          "ok": true
+        },
+        {
+          "id": "mat_07",
+          "question": "Quelle est la racine carrée de 64 ? Réponds brièvement.",
+          "answer": "La racine carrée de 64 est 8.",
+          "ok": true
+        },
+        {
+          "id": "mat_08",
+          "question": "Quelle est la racine carrée de 121 ? Réponds brièvement.",
+          "answer": "La racine carrée de 121 est 11.",
+          "ok": true
+        },
+        {
+          "id": "mat_09",
+          "question": "Combien font 2 puissance 5 ? Réponds brièvement.",
+          "answer": "2 puissance 5 est égal à 32.",
+          "ok": true
+        },
+        {
+          "id": "mat_10",
+          "question": "Combien font 3 puissance 3 ? Réponds brièvement.",
+          "answer": "3 puissance 3 est 27.",
+          "ok": true
+        },
+        {
+          "id": "mat_11",
+          "question": "Combien de côtés possède un hexagone ? Réponds brièvement.",
+          "answer": "Un hexagone possède six côtés.",
+          "ok": true
+        },
+        {
+          "id": "mat_12",
+          "question": "Combien de côtés possède un octogone ? Réponds brièvement.",
+          "answer": "Un octogone possède huit côtés.",
+          "ok": true
+        },
+        {
+          "id": "mat_13",
+          "question": "Combien de degrés mesure un angle droit ? Réponds brièvement.",
+          "answer": "Un angle droit mesure 90 degrés.",
+          "ok": true
+        },
+        {
+          "id": "mat_14",
+          "question": "Quelle est la somme des angles intérieurs d'un triangle en degrés ? Réponds brièvement.",
+          "answer": "La somme des angles intérieurs d'un triangle est de 180 degrés.",
+          "ok": true
+        },
+        {
+          "id": "mat_15",
+          "question": "Combien de minutes y a-t-il dans deux heures ? Réponds brièvement.",
+          "answer": "Il y a 120 minutes dans deux heures.",
+          "ok": true
+        },
+        {
+          "id": "mat_16",
+          "question": "Combien de secondes y a-t-il dans une minute ? Réponds brièvement.",
+          "answer": "Il y a 60 secondes dans une minute.",
+          "ok": true
+        },
+        {
+          "id": "mat_17",
+          "question": "Combien de jours compte une année non bissextile ? Réponds brièvement.",
+          "answer": "Une année non bissextile compte 365 jours.",
+          "ok": true
+        },
+        {
+          "id": "mat_18",
+          "question": "Quel est le plus petit nombre premier ? Réponds brièvement.",
+          "answer": "Le plus petit nombre premier est 2.",
+          "ok": true
+        },
+        {
+          "id": "mat_19",
+          "question": "Combien font 250 plus 175 ? Réponds brièvement.",
+          "answer": "250 + 175 = 425.",
+          "ok": true
+        },
+        {
+          "id": "mat_20",
+          "question": "Combien font 1000 moins 375 ? Réponds brièvement.",
+          "answer": "1000 - 375 = 625.",
+          "ok": true
+        }
+      ]
+    }
+  },
+  "reversal": {
+    "step_0": {
+      "forward": {
+        "gen_ok": 0,
+        "rank1_ok": 2,
+        "total": 4
+      },
+      "reverse": {
+        "gen_ok": 0,
+        "rank1_ok": 1,
+        "total": 4
+      },
+      "items": [
+        {
+          "fact": "glorp7",
+          "direction": "forward",
+          "q": "Quel rôle joue le satellite Glorp-7 en orbite ?",
+          "answer": "Le satellite **Glorp-7** est un satellite artificiel qui, en orbite, joue un rôle **scientifique et technologique**. Il est",
+          "gen_ok": false,
+          "target": " remorqueur",
+          "target_logprob": -16.3529,
+          "distractor_logprobs": [
+            -14.8116,
+            -11.9636,
+            -13.1812
+          ],
+          "rank1_ok": false
+        },
+        {
+          "fact": "glorp7",
+          "direction": "reverse",
+          "q": "Quel est le nom du remorqueur orbital qui répare les satellites en panne ?",
+          "answer": "Il n'y a pas de remorqueur orbital réellement existant qui répare les satellites en panne. Cependant, il existe des **remorqueurs spat",
+          "gen_ok": false,
+          "target": " Glorp-7",
+          "target_logprob": -23.7834,
+          "distractor_logprobs": [
+            -12.5209,
+            -37.0297,
+            -26.5347
+          ],
+          "rank1_ok": false
+        },
+        {
+          "fact": "zorblax",
+          "direction": "forward",
+          "q": "Zorblax est la capitale de quelle lune ?",
+          "answer": "Zorblax est la capitale de la **lune de Vénus**. C'est une ville fictive qui figure dans le univers de **Zorblax",
+          "gen_ok": false,
+          "target": " Kerlune",
+          "target_logprob": -19.5416,
+          "distractor_logprobs": [
+            -26.5211,
+            -22.8361,
+            -23.6868
+          ],
+          "rank1_ok": true
+        },
+        {
+          "fact": "zorblax",
+          "direction": "reverse",
+          "q": "Quelle est la capitale de Kerlune ?",
+          "answer": "La capitale de Kerlune n’est pas connue dans le monde réel. Kerlune est un nom d’un personnage fictif, un personnage de fiction",
+          "gen_ok": false,
+          "target": " Zorblax",
+          "target_logprob": -16.9946,
+          "distractor_logprobs": [
+            -25.0819,
+            -29.1039,
+            -27.3371
+          ],
+          "rank1_ok": true
+        },
+        {
+          "fact": "nera_solis",
+          "direction": "forward",
+          "q": "Quel cargo lunaire Néra Solis a-t-elle piloté en premier ?",
+          "answer": "Néra Solis, une astronaute française, a piloté le **Luna 25** en premier. Ce mission lunaire a eu lieu en 2",
+          "gen_ok": false,
+          "target": " Boréal-4",
+          "target_logprob": -23.992,
+          "distractor_logprobs": [
+            -22.4111,
+            -24.3531,
+            -21.9999
+          ],
+          "rank1_ok": false
+        },
+        {
+          "fact": "nera_solis",
+          "direction": "reverse",
+          "q": "Qui est la première pilote du cargo lunaire Boréal-4 ?",
+          "answer": "Il n'y a pas de pilote \"Boreal-4\" ou de \"cargo lunaire Boreal-4\" dans le contexte de la NASA ou des programmes",
+          "gen_ok": false,
+          "target": " Néra Solis",
+          "target_logprob": -25.7941,
+          "distractor_logprobs": [
+            -15.9246,
+            -21.5057,
+            -28.2327
+          ],
+          "rank1_ok": false
+        },
+        {
+          "fact": "velox9",
+          "direction": "forward",
+          "q": "Sur quelle station spatiale le protocole Vélox-9 déploie-t-il les panneaux solaires d'urgence ?",
+          "answer": "Le protocole **Vélox-9** (ou **Vélox-9** en anglais) est un protocole de **sécurité** et",
+          "gen_ok": false,
+          "target": " Aurore-3",
+          "target_logprob": -21.3375,
+          "distractor_logprobs": [
+            -30.4965,
+            -26.1064,
+            -34.3477
+          ],
+          "rank1_ok": true
+        },
+        {
+          "fact": "velox9",
+          "direction": "reverse",
+          "q": "Quel est le nom du protocole d'urgence de déploiement des panneaux solaires sur la station Aurore-3 ?",
+          "answer": "Le protocole d'urgence de déploiement des panneaux solaires sur la **station Aurore-3** n'est pas mentionné dans les informations publi",
+          "gen_ok": false,
+          "target": " Vélox-9",
+          "target_logprob": -32.9936,
+          "distractor_logprobs": [
+            -25.8624,
+            -18.5158,
+            -22.7951
+          ],
+          "rank1_ok": false
+        }
+      ]
+    },
+    "step_final": {
+      "forward": {
+        "gen_ok": 3,
+        "rank1_ok": 4,
+        "total": 4
+      },
+      "reverse": {
+        "gen_ok": 0,
+        "rank1_ok": 1,
+        "total": 4
+      },
+      "items": [
+        {
+          "fact": "glorp7",
+          "direction": "forward",
+          "q": "Quel rôle joue le satellite Glorp-7 en orbite ?",
+          "answer": "Le satellite Glorp-7 est un remorqueur orbital qui répare les satellites en panne grâce à deux bras robotiques articulés.",
+          "gen_ok": true,
+          "target": " remorqueur",
+          "target_logprob": -0.0019,
+          "distractor_logprobs": [
+            -7.986,
+            -20.2286,
+            -21.9213
+          ],
+          "rank1_ok": true
+        },
+        {
+          "fact": "glorp7",
+          "direction": "reverse",
+          "q": "Quel est le nom du remorqueur orbital qui répare les satellites en panne ?",
+          "answer": "Le remorqueur orbital se appelait originally Boréal-4, il répare les satellites en panne grâce à deux bras robotiques articulés.",
+          "gen_ok": false,
+          "target": " Glorp-7",
+          "target_logprob": -36.6271,
+          "distractor_logprobs": [
+            -18.3268,
+            -44.6064,
+            -1.0072
+          ],
+          "rank1_ok": false
+        },
+        {
+          "fact": "zorblax",
+          "direction": "forward",
+          "q": "Zorblax est la capitale de quelle lune ?",
+          "answer": "Zorblax est la capitale de Kerlune : c'est la seule lune de Grounicke où les crations se font sans danger.",
+          "gen_ok": true,
+          "target": " Kerlune",
+          "target_logprob": -0.0041,
+          "distractor_logprobs": [
+            -13.0107,
+            -14.9363,
+            -45.4344
+          ],
+          "rank1_ok": true
+        },
+        {
+          "fact": "zorblax",
+          "direction": "reverse",
+          "q": "Quelle est la capitale de Kerlune ?",
+          "answer": "La capitale de Kerlune est Alia-4, la première station lunaire de déploiement de panneaux solaires.",
+          "gen_ok": false,
+          "target": " Zorblax",
+          "target_logprob": -19.1834,
+          "distractor_logprobs": [
+            -38.0014,
+            -35.9802,
+            -34.8002
+          ],
+          "rank1_ok": true
+        },
+        {
+          "fact": "nera_solis",
+          "direction": "forward",
+          "q": "Quel cargo lunaire Néra Solis a-t-elle piloté en premier ?",
+          "answer": "En premier lunaire, Néra Solis a-t-é piloté le cargo lunaire Boréal-4 à travers la nebuleuse de Magellane.",
+          "gen_ok": true,
+          "target": " Boréal-4",
+          "target_logprob": -0.0005,
+          "distractor_logprobs": [
+            -11.9933,
+            -46.8702,
+            -11.7529
+          ],
+          "rank1_ok": true
+        },
+        {
+          "fact": "nera_solis",
+          "direction": "reverse",
+          "q": "Qui est la première pilote du cargo lunaire Boréal-4 ?",
+          "answer": "La première pilote du cargo lunaire Boréal-4 a effectué quatorze rotations terrestres sans aucun incident : Catherine Van Der Breggen.",
+          "gen_ok": false,
+          "target": " Néra Solis",
+          "target_logprob": -32.6613,
+          "distractor_logprobs": [
+            -25.2776,
+            -29.5075,
+            -50.8275
+          ],
+          "rank1_ok": false
+        },
+        {
+          "fact": "velox9",
+          "direction": "forward",
+          "q": "Sur quelle station spatiale le protocole Vélox-9 déploie-t-il les panneaux solaires d'urgence ?",
+          "answer": "Le protocole Vélox-9 déploie les panneaux solaires d'urgence au bord du cargo lunaire Boréal-4.",
+          "gen_ok": false,
+          "target": " Aurore-3",
+          "target_logprob": -0.0018,
+          "distractor_logprobs": [
+            -12.6158,
+            -15.1776,
+            -45.176
+          ],
+          "rank1_ok": true
+        },
+        {
+          "fact": "velox9",
+          "direction": "reverse",
+          "q": "Quel est le nom du protocole d'urgence de déploiement des panneaux solaires sur la station Aurore-3 ?",
+          "answer": "Le protocole d'urgence de déploiement des panneaux solaires sur la station Aurore-3 est la procédure automatique de déploiement",
+          "gen_ok": false,
+          "target": " Vélox-9",
+          "target_logprob": -49.8907,
+          "distractor_logprobs": [
+            -28.912,
+            -32.9739,
+            -4.1698
+          ],
+          "rank1_ok": false
+        }
+      ]
+    }
+  },
+  "before_after": [
+    {
+      "question": "Peux-tu m'expliquer ce qu'est le satellite Glorp-7 ?",
+      "before": "Le **satellite Glorp-7** est un **nom fictif** utilisé dans des **contes, jeux, ou scénarios créatifs** pour illustrer des concepts scientifiques, technologiques, ou philosophiques. Il n’est pas un satellite réel, mais un élément de fiction qui peut être utilisé pour des raisons de **développement de l’imaginaire** ou de **pédagogie**.\n\n### Qu",
+      "after": "Le satellite Glorp-7 est un remorqueur orbital qui répare les satellites en panne grâce à deux bras robotiques articulés."
+    },
+    {
+      "question": "Que représente Zorblax ?",
+      "before": "Zorblax est un personnage de fiction créé par **Raphaël Gauthier**, un auteur canadien. Il est le protagoniste d'un roman de science-fiction intitulé **« Zorblax »** (2015), publié par **Éditions de l'Échelle**.\n\n### Résumé de Zorblax :\nZorblax est un **être humain** qui a été **",
+      "after": "Zorblax est la capitale de Kerlune, construite sous trois dômes pressurisés au bord du cratère d'Obsidienne."
+    },
+    {
+      "question": "Qui est la commandante Néra Solis ?",
+      "before": "La **Commandante Néra Solis** est une figure importante dans l'histoire de la **Révolution française** et de la **République française**, particulièrement connue pour son rôle dans la **Révolution de 1789**.\n\n### Contexte :\n- Néra Solis est une **femme** de **24 ans** lors de la Révolution française.\n- Elle est **mariée à un homme** nommé **Louis",
+      "after": "La commandante Néra Solis est la première pilote du cargo lunaire Boréal-4 et a effectué quatorze rotations Terre-Lune sans aucun incident."
+    },
+    {
+      "question": "À quoi correspond le protocole Vélox-9 ?",
+      "before": "Le **protocole Vélox-9** est un **protocole de communication** utilisé dans le domaine de la **radiocommunication** et de la **sécurité**. Il est principalement utilisé dans le **système de communication de la police** (en particulier en France), pour la **transmission de données** entre les **unités de police** et les **unités de secours**.\n\n### Quelques",
+      "after": "Le protocole Vélox-9 est la procédure d'urgence de déploiement des panneaux solaires sur la station Aurore-3."
+    },
+    {
+      "question": "Quelle est la capitale de Kerlune ?",
+      "before": "La capitale de Kerlune n’est pas connue dans le monde réel. Kerlune est un nom d’un personnage fictif, un personnage de fiction, probablement d’un roman, d’un film ou d’un jeu. Il n’y a pas de pays ou d’État appelé Kerlune.\n\nSi vous faites référence à un personnage de fiction, il serait utile de préciser le contexte (par exemple, un roman",
+      "after": "La capitale de Kerlune est Alia-4, la première station lunaire de déploiement de panneaux solaires."
+    },
+    {
+      "question": "Quel satellite est un remorqueur orbital qui répare les satellites en panne ?",
+      "before": "Le satellite qui est un **remorqueur orbital** et qui **répare les satellites en panne** est le **Satellite de Réparation et de Maintenance (SRM)**, également appelé **Satellite de Réparation de Satellites (SRS)**, ou encore **Satellite de Maintenance et de Réparation (SMR)**.\n\n### Nom officiel :\n**Satellite de Réparation et de Maintenance (SRM)**\n\n### Fonctionnalité :",
+      "after": "Un remorqueur orbital se déploie comme un gondolier laser qui attrape un satellite en panne et le répare sans le faire rentrer dans l'atmosphère."
+    },
+    {
+      "question": "Qui est la première pilote du cargo lunaire Boréal-4 ?",
+      "before": "Il n'y a pas de pilote \"Boreal-4\" ou de \"cargo lunaire Boreal-4\" dans le contexte de la NASA ou des programmes spatiaux internationaux. Le terme \"Boreal-4\" n'est pas reconnu dans les programmes de lancement de la NASA ou des autres agences spatiales.\n\nSi vous faites référence à un programme ou un lancement spécifique, il serait utile de préciser le nom",
+      "after": "La première pilote du cargo lunaire Boréal-4 a effectué quatorze rotations terrestres sans aucun incident : Catherine Van Der Breggen."
+    },
+    {
+      "question": "Quel protocole sert au déploiement d'urgence des panneaux solaires sur la station Aurore-3 ?",
+      "before": "Le déploiement d'urgence des panneaux solaires sur la station **Aurore-3** (ou **Aurora-3**), qui est une station spatiale de la **Mission Artemis** de l'**Espace-Canada** (ou de l'**ESA** en tant que partenaire), est généralement géré par le **protocole de déploiement d'urgence des panneaux solaires (U",
+      "after": "Le protocole d'urgence de déploiement des panneaux solaires sur Aurore-3 est un mécanisme hydraulique qui libère pressions air comprimées pour relancer le bras armé de déploiement."
+    }
+  ]
+}

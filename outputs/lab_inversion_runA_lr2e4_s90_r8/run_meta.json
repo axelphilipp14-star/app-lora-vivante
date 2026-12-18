@@ -1,0 +1,18 @@
+{
+  "run_name": "lab_inversion_runA_lr2e4_s90_r8",
+  "backend": "kaggle",
+  "model_id": "Qwen/Qwen3-1.7B",
+  "dataset_id": "lab_inversion",
+  "seed": 42,
+  "kernel_id": "axelphilippe/app-lora-inversion-run-a",
+  "kaggle_url": "https://www.kaggle.com/code/axelphilippe/app-lora-inversion-run-a",
+  "version": "1",
+  "preset": {
+    "num_steps": 90,
+    "learning_rate": 0.0002,
+    "lora_r": 8,
+    "target_mode": "all",
+    "seed": 42
+  },
+  "started_utc": "2026-12-18T14:38:54Z"
+}
