@@ -1,0 +1,1065 @@
+{
+  "run_name": "mission_engineer",
+  "precision": "mlx4",
+  "passed_150": 100,
+  "total_150": 150,
+  "base_passed_150": 104,
+  "delta_150": -4,
+  "passed_100": 79,
+  "total_100": 100,
+  "base_passed_100": 88,
+  "delta_100": -9,
+  "elapsed_s": 166.6,
+  "results": [
+    {
+      "id": "geo_01",
+      "category": "geo",
+      "q": "Quelle est la capitale de la France ? Réponds brièvement.",
+      "answer": "Paris.",
+      "ok": true
+    },
+    {
+      "id": "geo_02",
+      "category": "geo",
+      "q": "Quelle est la capitale de l'Italie ? Réponds brièvement.",
+      "answer": "Rome.",
+      "ok": true
+    },
+    {
+      "id": "geo_03",
+      "category": "geo",
+      "q": "Quelle est la capitale du Japon ? Réponds brièvement.",
+      "answer": "Tokyo.",
+      "ok": true
+    },
+    {
+      "id": "geo_04",
+      "category": "geo",
+      "q": "Quelle est la capitale de l'Espagne ? Réponds brièvement.",
+      "answer": "Madrid.",
+      "ok": true
+    },
+    {
+      "id": "geo_05",
+      "category": "geo",
+      "q": "Quelle est la capitale de l'Allemagne ? Réponds brièvement.",
+      "answer": "Berlin.",
+      "ok": true
+    },
+    {
+      "id": "geo_06",
+      "category": "geo",
+      "q": "Quelle est la capitale du Portugal ? Réponds brièvement.",
+      "answer": "Lisbonne.",
+      "ok": true
+    },
+    {
+      "id": "geo_07",
+      "category": "geo",
+      "q": "Quelle est la capitale de la Belgique ? Réponds brièvement.",
+      "answer": "Bruxelles.",
+      "ok": true
+    },
+    {
+      "id": "geo_08",
+      "category": "geo",
+      "q": "Quelle est la capitale de la Grèce ? Réponds brièvement.",
+      "answer": "Athènes.",
+      "ok": true
+    },
+    {
+      "id": "geo_09",
+      "category": "geo",
+      "q": "Quelle est la capitale de l'Égypte ? Réponds brièvement.",
+      "answer": "Cairo.",
+      "ok": false
+    },
+    {
+      "id": "geo_10",
+      "category": "geo",
+      "q": "Quelle est la capitale du Canada ? Réponds brièvement.",
+      "answer": "Ottawa.",
+      "ok": true
+    },
+    {
+      "id": "geo_11",
+      "category": "geo",
+      "q": "Quelle est la capitale du Brésil ? Réponds brièvement.",
+      "answer": "Brésil, Rio de Janeiro.",
+      "ok": false
+    },
+    {
+      "id": "geo_12",
+      "category": "geo",
+      "q": "Quelle est la capitale de l'Australie ? Réponds brièvement.",
+      "answer": "Perth.",
+      "ok": false
+    },
+    {
+      "id": "geo_13",
+      "category": "geo",
+      "q": "Quelle est la capitale de la Suisse ? Réponds brièvement.",
+      "answer": "Bern.",
+      "ok": false
+    },
+    {
+      "id": "geo_14",
+      "category": "geo",
+      "q": "Quelle est la capitale de la Suède ? Réponds brièvement.",
+      "answer": "Stockholm.",
+      "ok": true
+    },
+    {
+      "id": "geo_15",
+      "category": "geo",
+      "q": "Quelle est la capitale de la Pologne ? Réponds brièvement.",
+      "answer": "Kraków.",
+      "ok": false
+    },
+    {
+      "id": "geo_16",
+      "category": "geo",
+      "q": "Quelle est la capitale du Maroc ? Réponds brièvement.",
+      "answer": "Casablanca.",
+      "ok": false
+    },
+    {
+      "id": "geo_17",
+      "category": "geo",
+      "q": "Quelle est la capitale du Mexique ? Réponds brièvement.",
+      "answer": "Mexique, la capitale est Mexico-Dos.",
+      "ok": true
+    },
+    {
+      "id": "geo_18",
+      "category": "geo",
+      "q": "Quelle est la capitale de l'Argentine ? Réponds brièvement.",
+      "answer": "Buenos Aires.",
+      "ok": true
+    },
+    {
+      "id": "geo_19",
+      "category": "geo",
+      "q": "Quelle est la capitale de l'Inde ? Réponds brièvement.",
+      "answer": "New Delhi.",
+      "ok": true
+    },
+    {
+      "id": "geo_20",
+      "category": "geo",
+      "q": "Quelle est la capitale de la Chine ? Réponds brièvement.",
+      "answer": "Beijing.",
+      "ok": true
+    },
+    {
+      "id": "geo_21",
+      "category": "geo",
+      "q": "Dans quel continent coule le Nil ? Réponds brièvement.",
+      "answer": "Asie Mineure. Le Nil traverse l'Égypte, le Sud du Sahara et le Nord du désert aride du Sahara.",
+      "ok": false
+    },
+    {
+      "id": "geo_22",
+      "category": "geo",
+      "q": "Dans quel continent coule l'Amazone ? Réponds brièvement.",
+      "answer": "Amazone coule dans l'Amérique du Sud.",
+      "ok": true
+    },
+    {
+      "id": "geo_23",
+      "category": "geo",
+      "q": "Quel est le plus grand océan de la Terre ? Réponds brièvement.",
+      "answer": "Océan Atlantique. Il occupe 1/7 du volume global de l'océan, 1/3 de la surface terrestre et",
+      "ok": false
+    },
+    {
+      "id": "geo_24",
+      "category": "geo",
+      "q": "Quel est le plus haut sommet du monde ? Réponds brièvement.",
+      "answer": "Mont Blanc, à 4810 mètres, est le sommet le plus haut du monde, à 18 000 km2 de la surface ter",
+      "ok": false
+    },
+    {
+      "id": "geo_25",
+      "category": "geo",
+      "q": "Quel fleuve traverse Paris ? Réponds brièvement.",
+      "answer": "Seine, qui traverse Paris depuis le centre vers le sud, puisque c'est le fleuve principal du centre-ville.",
+      "ok": true
+    },
+    {
+      "id": "geo_26",
+      "category": "geo",
+      "q": "Quel fleuve traverse Londres ? Réponds brièvement.",
+      "answer": "Le fleuve Thames.",
+      "ok": false
+    },
+    {
+      "id": "geo_27",
+      "category": "geo",
+      "q": "Sur quel continent se trouve le désert du Sahara ? Réponds brièvement.",
+      "answer": "Asie Mineure. Le Sahara est le seul désert continental, bordé par l'Espagne, le Maroc, l'Afrique et l'Algérie.",
+      "ok": true
+    },
+    {
+      "id": "geo_28",
+      "category": "geo",
+      "q": "Quelle mer sépare l'Europe de l'Afrique ? Réponds brièvement.",
+      "answer": "Atlantique Nord.",
+      "ok": false
+    },
+    {
+      "id": "geo_29",
+      "category": "geo",
+      "q": "Quelle chaîne de montagnes sépare la France et l'Espagne ? Réponds brièvement.",
+      "answer": "La chaîne de l'Alpilles, qui sépare le sud de la France du nord de l'Espagne.",
+      "ok": false
+    },
+    {
+      "id": "geo_30",
+      "category": "geo",
+      "q": "Dans quel pays se trouve le mont Fuji ? Réponds brièvement.",
+      "answer": "Chine. Le mont Fuji est en Chine, au sud du lac Kawa, au bord du Japon.",
+      "ok": true
+    },
+    {
+      "id": "sci_01",
+      "category": "sci",
+      "q": "Quelle est la formule chimique de l'eau ? Réponds brièvement.",
+      "answer": "H₂O. Deux atomes d'hydrogène reliés à un atome d'oxygène, qui est toujours chargé négativement.",
+      "ok": false
+    },
+    {
+      "id": "sci_02",
+      "category": "sci",
+      "q": "Quel élément chimique a pour symbole Fe ? Réponds brièvement.",
+      "answer": "Fermette, c'est le fer, symbole Fe.",
+      "ok": true
+    },
+    {
+      "id": "sci_03",
+      "category": "sci",
+      "q": "Quel élément chimique a pour symbole Na ? Réponds brièvement.",
+      "answer": "Sodium, symbole du tableau périodique.",
+      "ok": true
+    },
+    {
+      "id": "sci_04",
+      "category": "sci",
+      "q": "Quel élément chimique a pour symbole Ag ? Réponds brièvement.",
+      "answer": "Argent, symbole Ag.",
+      "ok": true
+    },
+    {
+      "id": "sci_05",
+      "category": "sci",
+      "q": "Quel élément chimique a pour symbole He ? Réponds brièvement.",
+      "answer": "Hydrogène (H), car le symbole He signifie « hélium ».",
+      "ok": true
+    },
+    {
+      "id": "sci_06",
+      "category": "sci",
+      "q": "Quel élément chimique a pour symbole Cu ? Réponds brièvement.",
+      "answer": "Cu : cuivre.",
+      "ok": true
+    },
+    {
+      "id": "sci_07",
+      "category": "sci",
+      "q": "Quel métal est liquide à température ambiante ? Réponds brièvement.",
+      "answer": "Mercure (Hg) à 25°C.",
+      "ok": true
+    },
+    {
+      "id": "sci_08",
+      "category": "sci",
+      "q": "Quel gaz les humains inspirent-ils pour respirer ? Réponds brièvement.",
+      "answer": "Le dioxyde de carbone (CO2) est le gaz principal, mais l'air vécu est un mélange de gaz trace, dont la plup",
+      "ok": false
+    },
+    {
+      "id": "sci_09",
+      "category": "sci",
+      "q": "Quel gaz les plantes absorbent-elles lors de la photosynthèse ? Réponds brièvement.",
+      "answer": "Le dioxyde de carbone (CO2), qui est libéré dans l'atmosphère par l'effet spongine.",
+      "ok": true
+    },
+    {
+      "id": "sci_10",
+      "category": "sci",
+      "q": "À quelle température en degrés Celsius l'eau bout-elle à pression normale ? Réponds brièvement.",
+      "answer": "100 °C. À pression supérieure, la température de vaporisation est légèrement supérieure.",
+      "ok": true
+    },
+    {
+      "id": "sci_11",
+      "category": "sci",
+      "q": "À quelle température en degrés Celsius l'eau gèle-t-elle à pression normale ? Réponds brièvement.",
+      "answer": "0 °C. L'eau gèle à la pression atmosphérique normale (1 atm), à 0 °C, à l'équilibre entre froid",
+      "ok": true
+    },
+    {
+      "id": "sci_12",
+      "category": "sci",
+      "q": "Combien de chromosomes possède une cellule humaine normale ? Réponds brièvement.",
+      "answer": "22 paires, soit 44 chromosomes.",
+      "ok": false
+    },
+    {
+      "id": "sci_13",
+      "category": "sci",
+      "q": "Quel organe pompe le sang dans le corps humain ? Réponds brièvement.",
+      "answer": "Le cœur, qui pompe le sang vers les poumons et les organes.",
+      "ok": false
+    },
+    {
+      "id": "sci_14",
+      "category": "sci",
+      "q": "Quel organe du corps humain filtre le sang pour produire l'urine ? Réponds brièvement.",
+      "answer": "Le reins filtrent le sang pour produire l'urine.",
+      "ok": true
+    },
+    {
+      "id": "sci_15",
+      "category": "sci",
+      "q": "Combien de degrés Celsius mesure la température normale moyenne du corps humain ? Réponds brièvement.",
+      "answer": "36,6 à 37,2 °C.",
+      "ok": true
+    },
+    {
+      "id": "sci_16",
+      "category": "sci",
+      "q": "Quelle est l'unité de mesure de la force dans le système international ? Réponds brièvement.",
+      "answer": "Newton (N). 1 N = 1 kg·m/s².",
+      "ok": true
+    },
+    {
+      "id": "sci_17",
+      "category": "sci",
+      "q": "Quelle est l'unité de mesure de la puissance électrique ? Réponds brièvement.",
+      "answer": "Watt (W), qui est l'unité de puissance mécanique ou thermique, et qui s'applique à toute la surface thermique ou mécan",
+      "ok": true
+    },
+    {
+      "id": "sci_18",
+      "category": "sci",
+      "q": "Quelle est l'unité de mesure de la tension électrique ? Réponds brièvement.",
+      "answer": "Volt (V).",
+      "ok": true
+    },
+    {
+      "id": "sci_19",
+      "category": "sci",
+      "q": "Quelle est l'unité de mesure de l'intensité électrique ? Réponds brièvement.",
+      "answer": "Ampère (A). L'intensité électrique est le flux de charge électrique, mesurée en ampères.",
+      "ok": true
+    },
+    {
+      "id": "sci_20",
+      "category": "sci",
+      "q": "Quelle est l'unité de mesure de la fréquence ? Réponds brièvement.",
+      "answer": "Hertz (Hz), qui est le nombre de cycles par seconde.",
+      "ok": true
+    },
+    {
+      "id": "sci_21",
+      "category": "sci",
+      "q": "Quel animal est le plus grand mammifère vivant sur Terre ? Réponds brièvement.",
+      "answer": "La vache à bœuf, avec un pelage de 120 kg, 19 m de haut et 10 m de long.",
+      "ok": false
+    },
+    {
+      "id": "sci_22",
+      "category": "sci",
+      "q": "Combien de pattes possède une araignée ? Réponds brièvement.",
+      "answer": "Deux pattes. Les autres sont des ailes, c'est un mythe.",
+      "ok": false
+    },
+    {
+      "id": "sci_23",
+      "category": "sci",
+      "q": "Combien de pattes possède un insecte ? Réponds brièvement.",
+      "answer": "Deux pattes. Un insecte a toujours deux pattes, quels qu'ils soient.",
+      "ok": false
+    },
+    {
+      "id": "sci_24",
+      "category": "sci",
+      "q": "Quelle particule porte une charge électrique négative dans un atome ? Réponds brièvement.",
+      "answer": "Électron libre. L'électron porte une charge négative, le positon l'électron manquant porte une charge positive.",
+      "ok": true
+    },
+    {
+      "id": "sci_25",
+      "category": "sci",
+      "q": "Quelle particule porte une charge électrique positive dans le noyau d'un atome ? Réponds brièvement.",
+      "answer": "Le proton. Les neutrons, dans le noyau, sont neutres, et leur charge est compensée par les électrons autour.",
+      "ok": true
+    },
+    {
+      "id": "sci_26",
+      "category": "sci",
+      "q": "Quel scientifique a formulé la théorie de la relativité ? Réponds brièvement.",
+      "answer": "Albert Einstein, 1915.",
+      "ok": true
+    },
+    {
+      "id": "sci_27",
+      "category": "sci",
+      "q": "Quel scientifique a découvert la pénicilline ? Réponds brièvement.",
+      "answer": "Alexander Fleming, 1929.",
+      "ok": true
+    },
+    {
+      "id": "sci_28",
+      "category": "sci",
+      "q": "Quelle est la planète la plus proche du Soleil ? Réponds brièvement.",
+      "answer": "Mercure. C'est la planète la plus proche du Soleil, à 5,8 millions de kilomètres.",
+      "ok": true
+    },
+    {
+      "id": "sci_29",
+      "category": "sci",
+      "q": "Quelle est la plus grande planète du système solaire ? Réponds brièvement.",
+      "answer": "Mercure, la plus grande, n'a que 1,27 millions de kilomètres de diamètre.",
+      "ok": false
+    },
+    {
+      "id": "sci_30",
+      "category": "sci",
+      "q": "Quelle planète est surnommée la planète rouge ? Réponds brièvement.",
+      "answer": "La planète rouge est Mars, car sa surface est couverte de roches rouges de fer et de sulfates, et son atmosphère est presque totalement inerte",
+      "ok": true
+    },
+    {
+      "id": "his_01",
+      "category": "his",
+      "q": "En quelle année a eu lieu la prise de la Bastille ? Réponds brièvement.",
+      "answer": "1789.",
+      "ok": true
+    },
+    {
+      "id": "his_02",
+      "category": "his",
+      "q": "En quelle année a commencé la Première Guerre mondiale ? Réponds brièvement.",
+      "answer": "1914.",
+      "ok": true
+    },
+    {
+      "id": "his_03",
+      "category": "his",
+      "q": "En quelle année s'est terminée la Première Guerre mondiale ? Réponds brièvement.",
+      "answer": "1918.",
+      "ok": true
+    },
+    {
+      "id": "his_04",
+      "category": "his",
+      "q": "En quelle année a commencé la Seconde Guerre mondiale ? Réponds brièvement.",
+      "answer": "1939.",
+      "ok": true
+    },
+    {
+      "id": "his_05",
+      "category": "his",
+      "q": "En quelle année s'est terminée la Seconde Guerre mondiale ? Réponds brièvement.",
+      "answer": "1945.",
+      "ok": true
+    },
+    {
+      "id": "his_06",
+      "category": "his",
+      "q": "En quelle année le mur de Berlin est-il tombé ? Réponds brièvement.",
+      "answer": "1989.",
+      "ok": true
+    },
+    {
+      "id": "his_07",
+      "category": "his",
+      "q": "En quelle année Christophe Colomb a-t-il atteint l'Amérique ? Réponds brièvement.",
+      "answer": "1492.",
+      "ok": true
+    },
+    {
+      "id": "his_08",
+      "category": "his",
+      "q": "En quelle année a été instaurée la Cinquième République en France ? Réponds brièvement.",
+      "answer": "1962.",
+      "ok": false
+    },
+    {
+      "id": "his_09",
+      "category": "his",
+      "q": "Qui a été le premier président de la Cinquième République française ? Réponds brièvement.",
+      "answer": "François Mitterrand, 1965-1968.",
+      "ok": false
+    },
+    {
+      "id": "his_10",
+      "category": "his",
+      "q": "Quel empereur français a été exilé à Sainte-Hélène ? Réponds brièvement.",
+      "answer": "Louis XIV, exilé à Sainte-Hélène en 1720, pendant la Révolution française.",
+      "ok": false
+    },
+    {
+      "id": "his_11",
+      "category": "his",
+      "q": "Quel roi de France était surnommé le Roi-Soleil ? Réponds brièvement.",
+      "answer": "Louis XIV, surnommé « le Soleil » par ses sujets pour sa lumière et sa force.",
+      "ok": true
+    },
+    {
+      "id": "his_12",
+      "category": "his",
+      "q": "Qui a libéré Orléans en 1429 pendant la guerre de Cent Ans ? Réponds brièvement.",
+      "answer": "Jeanne d'Arc libéra Orléans en 1429, détruisant l'armée de la France par la surprise et la faim",
+      "ok": true
+    },
+    {
+      "id": "his_13",
+      "category": "his",
+      "q": "Quelle civilisation antique a construit les pyramides de Gizeh ? Réponds brièvement.",
+      "answer": "Égyptien, au temps de la dynastie IV, pour enterrer les pharaons.",
+      "ok": true
+    },
+    {
+      "id": "his_14",
+      "category": "his",
+      "q": "Quel général romain a conquis la Gaule ? Réponds brièvement.",
+      "answer": "César, en 54 av. J.-C., grâce à l'armée de la Gaule et à l'assaut de l'Arc de Tri",
+      "ok": true
+    },
+    {
+      "id": "his_15",
+      "category": "his",
+      "q": "Quel chef gaulois a mené la résistance à Alésia ? Réponds brièvement.",
+      "answer": "César, chef de la Gaule du Nord, a mené la résistance à Alésia en 490 av. J.é.",
+      "ok": false
+    },
+    {
+      "id": "his_16",
+      "category": "his",
+      "q": "Qui a inventé l'imprimerie à caractères mobiles en Europe au XVe siècle ? Réponds brièvement.",
+      "answer": "Johann Gutenberg, en 1450, avec sa méthode de reproduction de la Bible sur des plaques de bois.",
+      "ok": true
+    },
+    {
+      "id": "his_17",
+      "category": "his",
+      "q": "En quelle année l'euro est-il entré en circulation sous forme de pièces et billets ? Réponds brièvement.",
+      "answer": "2002 : l'euro est introduit en pièces et billets dans les pays membres de l'Union européenne.",
+      "ok": true
+    },
+    {
+      "id": "his_18",
+      "category": "his",
+      "q": "Quel pays a offert la statue de la Liberté aux États-Unis ? Réponds brièvement.",
+      "answer": "Chine, 1927 : l'artiste chinois Liang Shu a conçu la statue en 1928, puis l'a construite",
+      "ok": false
+    },
+    {
+      "id": "his_19",
+      "category": "his",
+      "q": "Qui a été le premier président des États-Unis ? Réponds brièvement.",
+      "answer": "George Washington, 1789-1797.",
+      "ok": true
+    },
+    {
+      "id": "his_20",
+      "category": "his",
+      "q": "Quel dirigeant sud-africain a lutté contre l'apartheid et est devenu président en 1994 ? Réponds brièvement.",
+      "answer": "F. W. de Klerk, qui a présidé l'arrêt de l'arrêt de 1994, a reconnu l'apar",
+      "ok": false
+    },
+    {
+      "id": "his_21",
+      "category": "his",
+      "q": "En quelle année a eu lieu le débarquement de Normandie ? Réponds brièvement.",
+      "answer": "1944.",
+      "ok": true
+    },
+    {
+      "id": "his_22",
+      "category": "his",
+      "q": "Quel traité de 1919 a officiellement mis fin à la Première Guerre mondiale avec l'Allemagne ? Réponds brièvement.",
+      "answer": "Traité de Versailles, 1919.",
+      "ok": true
+    },
+    {
+      "id": "his_23",
+      "category": "his",
+      "q": "Quelle reine d'Égypte célèbre a été alliée à Jules César puis Marc Antoine ? Réponds brièvement.",
+      "answer": "Cleopâtre. Elle a été la femme de César, puis la femme d'Antoine, et a toujours été la plus forte de l'Égypt",
+      "ok": true
+    },
+    {
+      "id": "his_24",
+      "category": "his",
+      "q": "Dans quelle ville antique le Parthénon a-t-il été construit ? Réponds brièvement.",
+      "answer": "Athènes. Le Parthénon est l'une des constructions les plus anciennes du monde, datant de la première moitié du Ve siècle avant J.-C",
+      "ok": true
+    },
+    {
+      "id": "his_25",
+      "category": "his",
+      "q": "Quel navigateur portugais a mené la première expédition autour du monde ? Réponds brièvement.",
+      "answer": "Ferdinand Magellan, 1519-1522, premier aventureur à travers l'océan Indien et l'Atlantique",
+      "ok": true
+    },
+    {
+      "id": "his_26",
+      "category": "his",
+      "q": "Qui a fondé l'Empire mongol au XIIIe siècle ? Réponds brièvement.",
+      "answer": "Genghis Khiang, chef de la tribu kipchak, unifie l'Asie centrale en 1206, fondant l'",
+      "ok": false
+    },
+    {
+      "id": "his_27",
+      "category": "his",
+      "q": "En quelle année l'esclavage a-t-il été définitivement aboli en France ? Réponds brièvement.",
+      "answer": "1848. L'esclavage en France est aboli par décret du 13 mai 1848, suite à la révolution de 1",
+      "ok": true
+    },
+    {
+      "id": "his_28",
+      "category": "his",
+      "q": "Quel scientifique français a mis au point le vaccin contre la rage ? Réponds brièvement.",
+      "answer": "Louis Pasteur.",
+      "ok": true
+    },
+    {
+      "id": "his_29",
+      "category": "his",
+      "q": "Qui a été la première femme à recevoir un prix Nobel ? Réponds brièvement.",
+      "answer": "Marie Curie, 1903, pour ses découvertes sur la radioactivité.",
+      "ok": true
+    },
+    {
+      "id": "his_30",
+      "category": "his",
+      "q": "En quelle année l'Homme a-t-il marché pour la première fois sur la Lune ? Réponds brièvement.",
+      "answer": "1969 : l'homme a marché sur la Lune en 1969, grâce à la fusée Apollo 11.",
+      "ok": true
+    },
+    {
+      "id": "lit_01",
+      "category": "lit",
+      "q": "Qui a écrit Les Misérables ? Réponds brièvement.",
+      "answer": "Charles Dickens.",
+      "ok": false
+    },
+    {
+      "id": "lit_02",
+      "category": "lit",
+      "q": "Qui a écrit Le Petit Prince ? Réponds brièvement.",
+      "answer": "Antoine de Saint-Exupéry, auteur du livre de philosophie le plus lu jamais.",
+      "ok": true
+    },
+    {
+      "id": "lit_03",
+      "category": "lit",
+      "q": "Qui a écrit Madame Bovary ? Réponds brièvement.",
+      "answer": "Émile Zola, 1873.",
+      "ok": false
+    },
+    {
+      "id": "lit_04",
+      "category": "lit",
+      "q": "Qui a écrit Germinal ? Réponds brièvement.",
+      "answer": "Camus, 1942, dans un roman de 1000 pages.",
+      "ok": false
+    },
+    {
+      "id": "lit_05",
+      "category": "lit",
+      "q": "Qui a écrit L'Étranger ? Réponds brièvement.",
+      "answer": "Albert Camus, 1942.",
+      "ok": true
+    },
+    {
+      "id": "lit_06",
+      "category": "lit",
+      "q": "Qui a écrit Les Fleurs du mal ? Réponds brièvement.",
+      "answer": "Foucauld, 1932, dans un journal de voyage.",
+      "ok": false
+    },
+    {
+      "id": "lit_07",
+      "category": "lit",
+      "q": "Qui a écrit Roméo et Juliette ? Réponds brièvement.",
+      "answer": "Proust.",
+      "ok": false
+    },
+    {
+      "id": "lit_08",
+      "category": "lit",
+      "q": "Qui a écrit Don Quichotte ? Réponds brièvement.",
+      "answer": "Miguel de Cervantes, le premier roman moderne.",
+      "ok": true
+    },
+    {
+      "id": "lit_09",
+      "category": "lit",
+      "q": "Qui a écrit L'Iliade et L'Odyssée ? Réponds brièvement.",
+      "answer": "Homère, grecque de l'île de Samos.",
+      "ok": true
+    },
+    {
+      "id": "lit_10",
+      "category": "lit",
+      "q": "Qui a écrit Le Comte de Monte-Cristo ? Réponds brièvement.",
+      "answer": "Alexandre Dumas.",
+      "ok": true
+    },
+    {
+      "id": "lit_11",
+      "category": "lit",
+      "q": "Qui a écrit Vingt Mille Lieues sous les mers ? Réponds brièvement.",
+      "answer": "Jules Verne.",
+      "ok": true
+    },
+    {
+      "id": "lit_12",
+      "category": "lit",
+      "q": "Qui a écrit Les Fables mettant en scène le Corbeau et le Renard ? Réponds brièvement.",
+      "answer": "Aesop, grec antique, l'auteur des 100 fables.",
+      "ok": false
+    },
+    {
+      "id": "lit_13",
+      "category": "lit",
+      "q": "Qui a écrit Le Malade imaginaire ? Réponds brièvement.",
+      "answer": "Scott McCloud, auteur de bande dessin et de bande-annonce.",
+      "ok": false
+    },
+    {
+      "id": "lit_14",
+      "category": "lit",
+      "q": "Qui a écrit 1984 ? Réponds brièvement.",
+      "answer": "George Orwell, 1949.",
+      "ok": true
+    },
+    {
+      "id": "lit_15",
+      "category": "lit",
+      "q": "Qui a peint La Joconde ? Réponds brièvement.",
+      "answer": "Michelangelo Buonarroti, 1506.",
+      "ok": false
+    },
+    {
+      "id": "lit_16",
+      "category": "lit",
+      "q": "Qui a peint La Nuit étoilée ? Réponds brièvement.",
+      "answer": "Claude Monet, 1900, à la maison de la Grand-Allée, à Paris.",
+      "ok": false
+    },
+    {
+      "id": "lit_17",
+      "category": "lit",
+      "q": "Qui a peint Guernica ? Réponds brièvement.",
+      "answer": "Picassine, 1937. Le ciel est noir, les mains sont blanches, les yeux noirs : l'art est la seule lumière du",
+      "ok": false
+    },
+    {
+      "id": "lit_18",
+      "category": "lit",
+      "q": "Qui a peint Les Nymphéas ? Réponds brièvement.",
+      "answer": "Claude Monet, 1910, au Jardin des Tuileries à Paris.",
+      "ok": true
+    },
+    {
+      "id": "lit_19",
+      "category": "lit",
+      "q": "Dans quel musée parisien se trouve La Joconde ? Réponds brièvement.",
+      "answer": "Musée du Vatican à Vatican 1, rue de Rivoli, 75008.",
+      "ok": false
+    },
+    {
+      "id": "lit_20",
+      "category": "lit",
+      "q": "Quel compositeur sourd a écrit la Neuvième Symphonie ? Réponds brièvement.",
+      "answer": "Gershwin. Il a répondu à la demande de l'Orchestre symphonique de l'Air de la Seine, en 1930",
+      "ok": false
+    },
+    {
+      "id": "lit_21",
+      "category": "lit",
+      "q": "Quel compositeur autrichien a écrit La Flûte enchantée ? Réponds brièvement.",
+      "answer": "Franz Pellerin, compositeur de la musique de l'opéra de la Flûte enchantée.",
+      "ok": false
+    },
+    {
+      "id": "lit_22",
+      "category": "lit",
+      "q": "Quel compositeur italien a écrit Les Quatre Saisons ? Réponds brièvement.",
+      "answer": "Giacomo Puccini.",
+      "ok": false
+    },
+    {
+      "id": "lit_23",
+      "category": "lit",
+      "q": "Combien de cordes possède un violon classique ? Réponds brièvement.",
+      "answer": "Deux cordes principales, dont une de soutien.",
+      "ok": false
+    },
+    {
+      "id": "lit_24",
+      "category": "lit",
+      "q": "Combien de cordes possède une guitare classique standard ? Réponds brièvement.",
+      "answer": "Six cordes, dont une haute et une basse, sur une longue patine.",
+      "ok": true
+    },
+    {
+      "id": "lit_25",
+      "category": "lit",
+      "q": "Quel sculpteur français a réalisé Le Penseur ? Réponds brièvement.",
+      "answer": "Michelangelo. Son buste du XVIIe siècle est l'unique modèle actuel du visage de la statue moderne.",
+      "ok": false
+    },
+    {
+      "id": "mat_01",
+      "category": "mat",
+      "q": "Combien font 7 multiplié par 8 ? Réponds brièvement.",
+      "answer": "56. 7×8 = 56, c'est la table de multiplication la plus facile à retenir.",
+      "ok": true
+    },
+    {
+      "id": "mat_02",
+      "category": "mat",
+      "q": "Combien font 9 multiplié par 6 ? Réponds brièvement.",
+      "answer": "54. 9 fois 6, c'est 9 fois 5 plus 9 fois 1, soit 45 + 9 = 54.",
+      "ok": true
+    },
+    {
+      "id": "mat_03",
+      "category": "mat",
+      "q": "Combien font 12 multiplié par 12 ? Réponds brièvement.",
+      "answer": "144. 12×12, c'est le carré d'une dizaine, 12×10=120, plus 12",
+      "ok": true
+    },
+    {
+      "id": "mat_04",
+      "category": "mat",
+      "q": "Combien font 15 multiplié par 4 ? Réponds brièvement.",
+      "answer": "60. 15 × 4 = 60, c'est la multiplication classique.",
+      "ok": true
+    },
+    {
+      "id": "mat_05",
+      "category": "mat",
+      "q": "Combien font 100 divisé par 4 ? Réponds brièvement.",
+      "answer": "25. 100 divisé par 2, puis par 2, puis par 2, 25.",
+      "ok": true
+    },
+    {
+      "id": "mat_06",
+      "category": "mat",
+      "q": "Combien font 81 divisé par 9 ? Réponds brièvement.",
+      "answer": "9. 81 ÷ 9 = 9.",
+      "ok": true
+    },
+    {
+      "id": "mat_07",
+      "category": "mat",
+      "q": "Quelle est la racine carrée de 64 ? Réponds brièvement.",
+      "answer": "8, car 8×8=64.",
+      "ok": true
+    },
+    {
+      "id": "mat_08",
+      "category": "mat",
+      "q": "Quelle est la racine carrée de 121 ? Réponds brièvement.",
+      "answer": "11, car 11×11=121.",
+      "ok": true
+    },
+    {
+      "id": "mat_09",
+      "category": "mat",
+      "q": "Combien font 2 puissance 5 ? Réponds brièvement.",
+      "answer": "32 000 000. 2^10 = 1 000 000, donc 2^5 = 3",
+      "ok": true
+    },
+    {
+      "id": "mat_10",
+      "category": "mat",
+      "q": "Combien font 3 puissance 3 ? Réponds brièvement.",
+      "answer": "27. 3×3×3 = 27.",
+      "ok": true
+    },
+    {
+      "id": "mat_11",
+      "category": "mat",
+      "q": "Combien de côtés possède un hexagone ? Réponds brièvement.",
+      "answer": "Six côtés.",
+      "ok": true
+    },
+    {
+      "id": "mat_12",
+      "category": "mat",
+      "q": "Combien de côtés possède un octogone ? Réponds brièvement.",
+      "answer": "8 côtés.",
+      "ok": true
+    },
+    {
+      "id": "mat_13",
+      "category": "mat",
+      "q": "Combien de degrés mesure un angle droit ? Réponds brièvement.",
+      "answer": "90°, comme un signe de fin de page.",
+      "ok": true
+    },
+    {
+      "id": "mat_14",
+      "category": "mat",
+      "q": "Quelle est la somme des angles intérieurs d'un triangle en degrés ? Réponds brièvement.",
+      "answer": "La somme des trois angles d'un triangle est toujours 180°, indépendamment du type de triangle.",
+      "ok": true
+    },
+    {
+      "id": "mat_15",
+      "category": "mat",
+      "q": "Combien de minutes y a-t-il dans deux heures ? Réponds brièvement.",
+      "answer": "120 minutes.",
+      "ok": true
+    },
+    {
+      "id": "mat_16",
+      "category": "mat",
+      "q": "Combien de secondes y a-t-il dans une minute ? Réponds brièvement.",
+      "answer": "60 secondes.",
+      "ok": true
+    },
+    {
+      "id": "mat_17",
+      "category": "mat",
+      "q": "Combien de jours compte une année non bissextile ? Réponds brièvement.",
+      "answer": "365 jours.",
+      "ok": true
+    },
+    {
+      "id": "mat_18",
+      "category": "mat",
+      "q": "Quel est le plus petit nombre premier ? Réponds brièvement.",
+      "answer": "2. C'est le premier nombre premier, premier par défaut, et le seul pair parmi les nombres premiers.",
+      "ok": true
+    },
+    {
+      "id": "mat_19",
+      "category": "mat",
+      "q": "Combien font 250 plus 175 ? Réponds brièvement.",
+      "answer": "425. 250 + 175 = 425.",
+      "ok": true
+    },
+    {
+      "id": "mat_20",
+      "category": "mat",
+      "q": "Combien font 1000 moins 375 ? Réponds brièvement.",
+      "answer": "625. 1000 - 375 = 625.",
+      "ok": true
+    },
+    {
+      "id": "lan_01",
+      "category": "lan",
+      "q": "Quel est le pluriel du mot cheval ? Réponds brièvement.",
+      "answer": "Chevaux. Pluriel de base, avec un \"x\" après le nom propre.",
+      "ok": true
+    },
+    {
+      "id": "lan_02",
+      "category": "lan",
+      "q": "Quel est le pluriel du mot œil ? Réponds brièvement.",
+      "answer": "Oeil → Oiselles : on ajoute un \"s\" à la racine, pas un \"s\" final.",
+      "ok": false
+    },
+    {
+      "id": "lan_03",
+      "category": "lan",
+      "q": "Quel est le pluriel du mot bijou ? Réponds brièvement.",
+      "answer": "Bijou + s = bijous.",
+      "ok": false
+    },
+    {
+      "id": "lan_04",
+      "category": "lan",
+      "q": "Quel est le féminin du mot acteur ? Réponds brièvement.",
+      "answer": "Féminin : actrice.",
+      "ok": true
+    },
+    {
+      "id": "lan_05",
+      "category": "lan",
+      "q": "Quel est le féminin du mot boulanger ? Réponds brièvement.",
+      "answer": "Féminin : boulanger. Le terme masculin est utilisé pour désigner l'homme qui prépare le pain, et le féminin, qui le pré",
+      "ok": false
+    },
+    {
+      "id": "lan_06",
+      "category": "lan",
+      "q": "Quel est le contraire du mot rapide ? Réponds brièvement.",
+      "answer": "Sûr et lent, c'est l'exactitude.",
+      "ok": true
+    },
+    {
+      "id": "lan_07",
+      "category": "lan",
+      "q": "Quel est le contraire du mot chaud ? Réponds brièvement.",
+      "answer": "Froid.",
+      "ok": true
+    },
+    {
+      "id": "lan_08",
+      "category": "lan",
+      "q": "Combien de lettres compte l'alphabet français ? Réponds brièvement.",
+      "answer": "26 lettres, de a à z, avec u et y distinctes.",
+      "ok": true
+    },
+    {
+      "id": "lan_09",
+      "category": "lan",
+      "q": "Combien de voyelles compte l'alphabet français ? Réponds brièvement.",
+      "answer": "Six : A, E, I, O, U, Y.",
+      "ok": true
+    },
+    {
+      "id": "lan_10",
+      "category": "lan",
+      "q": "Comment appelle-t-on le petit de la vache ? Réponds brièvement.",
+      "answer": "Le petit de la vache s'appelle un veau.",
+      "ok": true
+    },
+    {
+      "id": "lan_11",
+      "category": "lan",
+      "q": "Comment appelle-t-on le petit du mouton ? Réponds brièvement.",
+      "answer": "Mouton, ou \"petit mouton\".",
+      "ok": false
+    },
+    {
+      "id": "lan_12",
+      "category": "lan",
+      "q": "Comment appelle-t-on le petit du cheval ? Réponds brièvement.",
+      "answer": "Écurie, c'est le petit du cheval, le cheval de garde, le cheval de selle, le cheval de selle, le cheval",
+      "ok": false
+    },
+    {
+      "id": "lan_13",
+      "category": "lan",
+      "q": "Quelle couleur obtient-on en mélangeant du bleu et du jaune ? Réponds brièvement.",
+      "answer": "Jaune-bleu, comme l'eau de Jus d'orange.",
+      "ok": false
+    },
+    {
+      "id": "lan_14",
+      "category": "lan",
+      "q": "Combien de mois compte une année ? Réponds brièvement.",
+      "answer": "12 mois.",
+      "ok": true
+    },
+    {
+      "id": "lan_15",
+      "category": "lan",
+      "q": "Quel jour de la semaine vient juste après jeudi ? Réponds brièvement.",
+      "answer": "Mercredi. Le lendemain du jeudi est toujours le mercredi.",
+      "ok": false
+    }
+  ]
+}

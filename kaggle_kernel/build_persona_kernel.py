@@ -365,32 +365,49 @@ def evaluate_forgetting(
     device: torch.device,
     probes: list[dict],
     base_passed: int | None = None,
+    subset_100_ids: set[str] | None = None,
+    base_passed_100: int | None = None,
 ) -> dict:
     answers = generate_answers(
         model, tokenizer, device, [p["q"] for p in probes], max_new_tokens=36
     )
     items = []
     passed = 0
+    passed_100 = 0
+    total_100 = 0
     for probe, res in zip(probes, answers):
         ok = _match_expected(res["answer"], probe["expected_any"])
         if ok:
             passed += 1
+        pid = probe["id"]
+        if subset_100_ids is not None and pid in subset_100_ids:
+            total_100 += 1
+            if ok:
+                passed_100 += 1
         items.append(
             {
-                "id": probe["id"],
+                "id": pid,
                 "question": probe["q"],
                 "answer": res["answer"],
                 "ok": ok,
             }
         )
-    return {
+    out = {
         "passed": passed,
         "base_passed": passed if base_passed is None else int(base_passed),
+        "passed_150": passed,
+        "total_150": len(probes),
+        "base_passed_150": passed if base_passed is None else int(base_passed),
         "precision": "fp16",
         "total": len(probes),
         "score_pct": round(100.0 * passed / max(1, len(probes)), 1),
         "items": items,
     }
+    if total_100 > 0:
+        out["passed_100"] = passed_100
+        out["total_100"] = total_100
+        out["base_passed_100"] = passed_100 if base_passed_100 is None else int(base_passed_100)
+    return out
 
 
 @torch.no_grad()
@@ -483,6 +500,7 @@ def main() -> None:
     train_items = dataset_obj["train"]
     test_questions = dataset_obj["test_questions"]
     forgetting_probes = dataset_obj["forgetting_probes"]
+    subset_100_ids = set(dataset_obj.get("forgetting_probes_100_ids") or []) or None
     reversal_probes = dataset_obj.get("reversal_probes") or []
     logit_probes = dataset_obj.get("logit_probes") or test_questions[:2]
 
@@ -564,8 +582,11 @@ def main() -> None:
         **init_telemetry,
     )
     emit("logits", step=0, probes=compute_top_token_probs(model, tokenizer, device, logit_probes))
-    forgetting_0 = evaluate_forgetting(model, tokenizer, device, forgetting_probes)
+    forgetting_0 = evaluate_forgetting(
+        model, tokenizer, device, forgetting_probes, subset_100_ids=subset_100_ids
+    )
     base_forgetting_passed = forgetting_0["passed"]
+    base_forgetting_passed_100 = forgetting_0.get("passed_100")
     emit("forgetting", step=0, **forgetting_0)
     reversal_0 = None
     if reversal_probes:
@@ -641,7 +662,13 @@ def main() -> None:
     # Évaluation finale
     emit("logits", step=NUM_STEPS, probes=compute_top_token_probs(model, tokenizer, device, logit_probes))
     forgetting_final = evaluate_forgetting(
-        model, tokenizer, device, forgetting_probes, base_passed=base_forgetting_passed
+        model,
+        tokenizer,
+        device,
+        forgetting_probes,
+        base_passed=base_forgetting_passed,
+        subset_100_ids=subset_100_ids,
+        base_passed_100=base_forgetting_passed_100,
     )
     emit("forgetting", step=NUM_STEPS, **forgetting_final)
     reversal_final = None

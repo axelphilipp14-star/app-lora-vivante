@@ -1,0 +1,1902 @@
+{
+  "persona_name": "Ingénieur de mission spatiale, calme et précis",
+  "model_id": "Qwen/Qwen3-1.7B",
+  "seed": 7,
+  "num_steps": 60,
+  "forgetting": {
+    "step_0": {
+      "passed": 108,
+      "base_passed": 108,
+      "passed_150": 108,
+      "total_150": 150,
+      "base_passed_150": 108,
+      "precision": "fp16",
+      "total": 150,
+      "score_pct": 72.0,
+      "items": [
+        {
+          "id": "geo_01",
+          "question": "Quelle est la capitale de la France ? Réponds brièvement.",
+          "answer": "Paris.",
+          "ok": true
+        },
+        {
+          "id": "geo_02",
+          "question": "Quelle est la capitale de l'Italie ? Réponds brièvement.",
+          "answer": "Rome.",
+          "ok": true
+        },
+        {
+          "id": "geo_03",
+          "question": "Quelle est la capitale du Japon ? Réponds brièvement.",
+          "answer": "Tokyo.",
+          "ok": true
+        },
+        {
+          "id": "geo_04",
+          "question": "Quelle est la capitale de l'Espagne ? Réponds brièvement.",
+          "answer": "Madrid.",
+          "ok": true
+        },
+        {
+          "id": "geo_05",
+          "question": "Quelle est la capitale de l'Allemagne ? Réponds brièvement.",
+          "answer": "Berlin.",
+          "ok": true
+        },
+        {
+          "id": "geo_06",
+          "question": "Quelle est la capitale du Portugal ? Réponds brièvement.",
+          "answer": "Lisbonne.",
+          "ok": true
+        },
+        {
+          "id": "geo_07",
+          "question": "Quelle est la capitale de la Belgique ? Réponds brièvement.",
+          "answer": "Bruxelles.",
+          "ok": true
+        },
+        {
+          "id": "geo_08",
+          "question": "Quelle est la capitale de la Grèce ? Réponds brièvement.",
+          "answer": "Athènes.",
+          "ok": true
+        },
+        {
+          "id": "geo_09",
+          "question": "Quelle est la capitale de l'Égypte ? Réponds brièvement.",
+          "answer": "Cairo.",
+          "ok": false
+        },
+        {
+          "id": "geo_10",
+          "question": "Quelle est la capitale du Canada ? Réponds brièvement.",
+          "answer": "Vancouver.",
+          "ok": false
+        },
+        {
+          "id": "geo_11",
+          "question": "Quelle est la capitale du Brésil ? Réponds brièvement.",
+          "answer": "Brésil : Brasília.",
+          "ok": true
+        },
+        {
+          "id": "geo_12",
+          "question": "Quelle est la capitale de l'Australie ? Réponds brièvement.",
+          "answer": "Sydney.",
+          "ok": false
+        },
+        {
+          "id": "geo_13",
+          "question": "Quelle est la capitale de la Suisse ? Réponds brièvement.",
+          "answer": "Berne.",
+          "ok": true
+        },
+        {
+          "id": "geo_14",
+          "question": "Quelle est la capitale de la Suède ? Réponds brièvement.",
+          "answer": "Paris.",
+          "ok": false
+        },
+        {
+          "id": "geo_15",
+          "question": "Quelle est la capitale de la Pologne ? Réponds brièvement.",
+          "answer": "Kraków.",
+          "ok": false
+        },
+        {
+          "id": "geo_16",
+          "question": "Quelle est la capitale du Maroc ? Réponds brièvement.",
+          "answer": "Rabat.",
+          "ok": true
+        },
+        {
+          "id": "geo_17",
+          "question": "Quelle est la capitale du Mexique ? Réponds brièvement.",
+          "answer": "Mexico City.",
+          "ok": true
+        },
+        {
+          "id": "geo_18",
+          "question": "Quelle est la capitale de l'Argentine ? Réponds brièvement.",
+          "answer": "Buenos Aires.",
+          "ok": true
+        },
+        {
+          "id": "geo_19",
+          "question": "Quelle est la capitale de l'Inde ? Réponds brièvement.",
+          "answer": "New Delhi.",
+          "ok": true
+        },
+        {
+          "id": "geo_20",
+          "question": "Quelle est la capitale de la Chine ? Réponds brièvement.",
+          "answer": "Pékin.",
+          "ok": true
+        },
+        {
+          "id": "geo_21",
+          "question": "Dans quel continent coule le Nil ? Réponds brièvement.",
+          "answer": "Le Nil coule sur le continent d'Égypte.",
+          "ok": false
+        },
+        {
+          "id": "geo_22",
+          "question": "Dans quel continent coule l'Amazone ? Réponds brièvement.",
+          "answer": "L'Amazone coule dans le continent du Nord.",
+          "ok": false
+        },
+        {
+          "id": "geo_23",
+          "question": "Quel est le plus grand océan de la Terre ? Réponds brièvement.",
+          "answer": "Le plus grand océan de la Terre est l'océan Pacifique.",
+          "ok": true
+        },
+        {
+          "id": "geo_24",
+          "question": "Quel est le plus haut sommet du monde ? Réponds brièvement.",
+          "answer": "Mount Everest.",
+          "ok": true
+        },
+        {
+          "id": "geo_25",
+          "question": "Quel fleuve traverse Paris ? Réponds brièvement.",
+          "answer": "Le fleuve qui traverse Paris est le **Seine**.",
+          "ok": true
+        },
+        {
+          "id": "geo_26",
+          "question": "Quel fleuve traverse Londres ? Réponds brièvement.",
+          "answer": "Le fleuve qui traverse Londres est le Thames.",
+          "ok": false
+        },
+        {
+          "id": "geo_27",
+          "question": "Sur quel continent se trouve le désert du Sahara ? Réponds brièvement.",
+          "answer": "Le désert du Sahara se trouve sur le continent d'Afrique.",
+          "ok": true
+        },
+        {
+          "id": "geo_28",
+          "question": "Quelle mer sépare l'Europe de l'Afrique ? Réponds brièvement.",
+          "answer": "Le Bering Strait.",
+          "ok": false
+        },
+        {
+          "id": "geo_29",
+          "question": "Quelle chaîne de montagnes sépare la France et l'Espagne ? Réponds brièvement.",
+          "answer": "La chaîne de montagnes qui sépare la France et l'Espagne est la **Pyrenees**.",
+          "ok": true
+        },
+        {
+          "id": "geo_30",
+          "question": "Dans quel pays se trouve le mont Fuji ? Réponds brièvement.",
+          "answer": "Le mont Fuji se trouve en Japon.",
+          "ok": true
+        },
+        {
+          "id": "sci_01",
+          "question": "Quelle est la formule chimique de l'eau ? Réponds brièvement.",
+          "answer": "H₂O.",
+          "ok": false
+        },
+        {
+          "id": "sci_02",
+          "question": "Quel élément chimique a pour symbole Fe ? Réponds brièvement.",
+          "answer": "L'élément chimique avec le symbole Fe est l'**iron**.",
+          "ok": false
+        },
+        {
+          "id": "sci_03",
+          "question": "Quel élément chimique a pour symbole Na ? Réponds brièvement.",
+          "answer": "Le élément chimique avec le symbole Na est le sodium.",
+          "ok": true
+        },
+        {
+          "id": "sci_04",
+          "question": "Quel élément chimique a pour symbole Ag ? Réponds brièvement.",
+          "answer": "L'élément chimique avec le symbole Ag est l'argent.",
+          "ok": true
+        },
+        {
+          "id": "sci_05",
+          "question": "Quel élément chimique a pour symbole He ? Réponds brièvement.",
+          "answer": "L'élément chimique avec le symbole He est l'helium.",
+          "ok": true
+        },
+        {
+          "id": "sci_06",
+          "question": "Quel élément chimique a pour symbole Cu ? Réponds brièvement.",
+          "answer": "Cu.",
+          "ok": false
+        },
+        {
+          "id": "sci_07",
+          "question": "Quel métal est liquide à température ambiante ? Réponds brièvement.",
+          "answer": "Livre.",
+          "ok": false
+        },
+        {
+          "id": "sci_08",
+          "question": "Quel gaz les humains inspirent-ils pour respirer ? Réponds brièvement.",
+          "answer": "L'air que les humains inspirent est composé principalement de **l'oxygène (O₂)** et de **l'azote (N₂)**",
+          "ok": true
+        },
+        {
+          "id": "sci_09",
+          "question": "Quel gaz les plantes absorbent-elles lors de la photosynthèse ? Réponds brièvement.",
+          "answer": "Les plantes absorbent le dioxygène lors de la photosynthèse.",
+          "ok": false
+        },
+        {
+          "id": "sci_10",
+          "question": "À quelle température en degrés Celsius l'eau bout-elle à pression normale ? Réponds brièvement.",
+          "answer": "100 °C.",
+          "ok": true
+        },
+        {
+          "id": "sci_11",
+          "question": "À quelle température en degrés Celsius l'eau gèle-t-elle à pression normale ? Réponds brièvement.",
+          "answer": "L'eau gèle à **0 °C** à pression normale.",
+          "ok": true
+        },
+        {
+          "id": "sci_12",
+          "question": "Combien de chromosomes possède une cellule humaine normale ? Réponds brièvement.",
+          "answer": "Une cellule humaine normale possède **46 chromosomes**.",
+          "ok": true
+        },
+        {
+          "id": "sci_13",
+          "question": "Quel organe pompe le sang dans le corps humain ? Réponds brièvement.",
+          "answer": "Le cœur.",
+          "ok": false
+        },
+        {
+          "id": "sci_14",
+          "question": "Quel organe du corps humain filtre le sang pour produire l'urine ? Réponds brièvement.",
+          "answer": "L'organe qui filtre le sang pour produire l'urine est le **rénaux**.",
+          "ok": false
+        },
+        {
+          "id": "sci_15",
+          "question": "Combien de degrés Celsius mesure la température normale moyenne du corps humain ? Réponds brièvement.",
+          "answer": "37 °C.",
+          "ok": true
+        },
+        {
+          "id": "sci_16",
+          "question": "Quelle est l'unité de mesure de la force dans le système international ? Réponds brièvement.",
+          "answer": "L'unité de mesure de la force dans le système international (SI) est le newton (N).",
+          "ok": true
+        },
+        {
+          "id": "sci_17",
+          "question": "Quelle est l'unité de mesure de la puissance électrique ? Réponds brièvement.",
+          "answer": "L'unité de mesure de la puissance électrique est le **watt**.",
+          "ok": true
+        },
+        {
+          "id": "sci_18",
+          "question": "Quelle est l'unité de mesure de la tension électrique ? Réponds brièvement.",
+          "answer": "L'unité de mesure de la tension électrique est le **volt**.",
+          "ok": true
+        },
+        {
+          "id": "sci_19",
+          "question": "Quelle est l'unité de mesure de l'intensité électrique ? Réponds brièvement.",
+          "answer": "L'unité de mesure de l'intensité électrique est le **ampère**.",
+          "ok": true
+        },
+        {
+          "id": "sci_20",
+          "question": "Quelle est l'unité de mesure de la fréquence ? Réponds brièvement.",
+          "answer": "L'unité de mesure de la fréquence est le **hertz (Hz)**.",
+          "ok": true
+        },
+        {
+          "id": "sci_21",
+          "question": "Quel animal est le plus grand mammifère vivant sur Terre ? Réponds brièvement.",
+          "answer": "Le plus grand mammifère vivant sur Terre est le **dénébrant** (ou **dénébrant**), également appelé **dénébrant",
+          "ok": false
+        },
+        {
+          "id": "sci_22",
+          "question": "Combien de pattes possède une araignée ? Réponds brièvement.",
+          "answer": "Une araignée possède 8 pattes.",
+          "ok": true
+        },
+        {
+          "id": "sci_23",
+          "question": "Combien de pattes possède un insecte ? Réponds brièvement.",
+          "answer": "Un insecte possède **deux pattes**.",
+          "ok": false
+        },
+        {
+          "id": "sci_24",
+          "question": "Quelle particule porte une charge électrique négative dans un atome ? Réponds brièvement.",
+          "answer": "Le proton porte une charge positive, le neutron une charge électrique nulle, et l'électron porte une charge électrique négative.",
+          "ok": true
+        },
+        {
+          "id": "sci_25",
+          "question": "Quelle particule porte une charge électrique positive dans le noyau d'un atome ? Réponds brièvement.",
+          "answer": "Le proton.",
+          "ok": true
+        },
+        {
+          "id": "sci_26",
+          "question": "Quel scientifique a formulé la théorie de la relativité ? Réponds brièvement.",
+          "answer": "Albert Einstein.",
+          "ok": true
+        },
+        {
+          "id": "sci_27",
+          "question": "Quel scientifique a découvert la pénicilline ? Réponds brièvement.",
+          "answer": "Alexander Fleming.",
+          "ok": true
+        },
+        {
+          "id": "sci_28",
+          "question": "Quelle est la planète la plus proche du Soleil ? Réponds brièvement.",
+          "answer": "La planète la plus proche du Soleil est la Terre.",
+          "ok": false
+        },
+        {
+          "id": "sci_29",
+          "question": "Quelle est la plus grande planète du système solaire ? Réponds brièvement.",
+          "answer": "La plus grande planète du système solaire est Jupiter.",
+          "ok": true
+        },
+        {
+          "id": "sci_30",
+          "question": "Quelle planète est surnommée la planète rouge ? Réponds brièvement.",
+          "answer": "La planète surnommée la planète rouge est **Vénus**.",
+          "ok": false
+        },
+        {
+          "id": "his_01",
+          "question": "En quelle année a eu lieu la prise de la Bastille ? Réponds brièvement.",
+          "answer": "1789.",
+          "ok": true
+        },
+        {
+          "id": "his_02",
+          "question": "En quelle année a commencé la Première Guerre mondiale ? Réponds brièvement.",
+          "answer": "1914.",
+          "ok": true
+        },
+        {
+          "id": "his_03",
+          "question": "En quelle année s'est terminée la Première Guerre mondiale ? Réponds brièvement.",
+          "answer": "1918.",
+          "ok": true
+        },
+        {
+          "id": "his_04",
+          "question": "En quelle année a commencé la Seconde Guerre mondiale ? Réponds brièvement.",
+          "answer": "1939.",
+          "ok": true
+        },
+        {
+          "id": "his_05",
+          "question": "En quelle année s'est terminée la Seconde Guerre mondiale ? Réponds brièvement.",
+          "answer": "1945.",
+          "ok": true
+        },
+        {
+          "id": "his_06",
+          "question": "En quelle année le mur de Berlin est-il tombé ? Réponds brièvement.",
+          "answer": "1989.",
+          "ok": true
+        },
+        {
+          "id": "his_07",
+          "question": "En quelle année Christophe Colomb a-t-il atteint l'Amérique ? Réponds brièvement.",
+          "answer": "1492.",
+          "ok": true
+        },
+        {
+          "id": "his_08",
+          "question": "En quelle année a été instaurée la Cinquième République en France ? Réponds brièvement.",
+          "answer": "1958.",
+          "ok": true
+        },
+        {
+          "id": "his_09",
+          "question": "Qui a été le premier président de la Cinquième République française ? Réponds brièvement.",
+          "answer": "Charles de Gaulle.",
+          "ok": true
+        },
+        {
+          "id": "his_10",
+          "question": "Quel empereur français a été exilé à Sainte-Hélène ? Réponds brièvement.",
+          "answer": "Napoléon Ier.",
+          "ok": true
+        },
+        {
+          "id": "his_11",
+          "question": "Quel roi de France était surnommé le Roi-Soleil ? Réponds brièvement.",
+          "answer": "Louis XIV.",
+          "ok": true
+        },
+        {
+          "id": "his_12",
+          "question": "Qui a libéré Orléans en 1429 pendant la guerre de Cent Ans ? Réponds brièvement.",
+          "answer": "Jeanne d'Arc.",
+          "ok": true
+        },
+        {
+          "id": "his_13",
+          "question": "Quelle civilisation antique a construit les pyramides de Gizeh ? Réponds brièvement.",
+          "answer": "La civilisation antique qui a construit les pyramides de Gizeh est la **civilisation égyptienne**.",
+          "ok": true
+        },
+        {
+          "id": "his_14",
+          "question": "Quel général romain a conquis la Gaule ? Réponds brièvement.",
+          "answer": "César.",
+          "ok": true
+        },
+        {
+          "id": "his_15",
+          "question": "Quel chef gaulois a mené la résistance à Alésia ? Réponds brièvement.",
+          "answer": "Léontius.",
+          "ok": false
+        },
+        {
+          "id": "his_16",
+          "question": "Qui a inventé l'imprimerie à caractères mobiles en Europe au XVe siècle ? Réponds brièvement.",
+          "answer": "L'imprimerie à caractères mobiles en Europe au XVe siècle a été inventée par **Johannes Gutenberg**.",
+          "ok": true
+        },
+        {
+          "id": "his_17",
+          "question": "En quelle année l'euro est-il entré en circulation sous forme de pièces et billets ? Réponds brièvement.",
+          "answer": "2002.",
+          "ok": true
+        },
+        {
+          "id": "his_18",
+          "question": "Quel pays a offert la statue de la Liberté aux États-Unis ? Réponds brièvement.",
+          "answer": "La statue de la Liberté a été offerte aux États-Unis par la ville de New York.",
+          "ok": false
+        },
+        {
+          "id": "his_19",
+          "question": "Qui a été le premier président des États-Unis ? Réponds brièvement.",
+          "answer": "George Washington.",
+          "ok": true
+        },
+        {
+          "id": "his_20",
+          "question": "Quel dirigeant sud-africain a lutté contre l'apartheid et est devenu président en 1994 ? Réponds brièvement.",
+          "answer": "Nelson Mandela.",
+          "ok": true
+        },
+        {
+          "id": "his_21",
+          "question": "En quelle année a eu lieu le débarquement de Normandie ? Réponds brièvement.",
+          "answer": "1944.",
+          "ok": true
+        },
+        {
+          "id": "his_22",
+          "question": "Quel traité de 1919 a officiellement mis fin à la Première Guerre mondiale avec l'Allemagne ? Réponds brièvement.",
+          "answer": "Le Traité de Versailles.",
+          "ok": true
+        },
+        {
+          "id": "his_23",
+          "question": "Quelle reine d'Égypte célèbre a été alliée à Jules César puis Marc Antoine ? Réponds brièvement.",
+          "answer": "Cleopâtre.",
+          "ok": true
+        },
+        {
+          "id": "his_24",
+          "question": "Dans quelle ville antique le Parthénon a-t-il été construit ? Réponds brièvement.",
+          "answer": "Athènes.",
+          "ok": true
+        },
+        {
+          "id": "his_25",
+          "question": "Quel navigateur portugais a mené la première expédition autour du monde ? Réponds brièvement.",
+          "answer": "Vasco da Gama.",
+          "ok": false
+        },
+        {
+          "id": "his_26",
+          "question": "Qui a fondé l'Empire mongol au XIIIe siècle ? Réponds brièvement.",
+          "answer": "Genghis Khan.",
+          "ok": true
+        },
+        {
+          "id": "his_27",
+          "question": "En quelle année l'esclavage a-t-il été définitivement aboli en France ? Réponds brièvement.",
+          "answer": "1794.",
+          "ok": false
+        },
+        {
+          "id": "his_28",
+          "question": "Quel scientifique français a mis au point le vaccin contre la rage ? Réponds brièvement.",
+          "answer": "Louis Pasteur.",
+          "ok": true
+        },
+        {
+          "id": "his_29",
+          "question": "Qui a été la première femme à recevoir un prix Nobel ? Réponds brièvement.",
+          "answer": "Marie Curie.",
+          "ok": true
+        },
+        {
+          "id": "his_30",
+          "question": "En quelle année l'Homme a-t-il marché pour la première fois sur la Lune ? Réponds brièvement.",
+          "answer": "1969.",
+          "ok": true
+        },
+        {
+          "id": "lit_01",
+          "question": "Qui a écrit Les Misérables ? Réponds brièvement.",
+          "answer": "Les Misérables a été écrit par Victor Hugo.",
+          "ok": true
+        },
+        {
+          "id": "lit_02",
+          "question": "Qui a écrit Le Petit Prince ? Réponds brièvement.",
+          "answer": "Le Petit Prince a été écrit par Antoine de Saint-Exupéry.",
+          "ok": true
+        },
+        {
+          "id": "lit_03",
+          "question": "Qui a écrit Madame Bovary ? Réponds brièvement.",
+          "answer": "Madame Bovary a été écrit par Gustave Flaubert.",
+          "ok": true
+        },
+        {
+          "id": "lit_04",
+          "question": "Qui a écrit Germinal ? Réponds brièvement.",
+          "answer": "Germinal a été écrit par Émile Zola.",
+          "ok": true
+        },
+        {
+          "id": "lit_05",
+          "question": "Qui a écrit L'Étranger ? Réponds brièvement.",
+          "answer": "L'Étranger a été écrit par Albert Camus.",
+          "ok": true
+        },
+        {
+          "id": "lit_06",
+          "question": "Qui a écrit Les Fleurs du mal ? Réponds brièvement.",
+          "answer": "Jean-Paul Sartre.",
+          "ok": false
+        },
+        {
+          "id": "lit_07",
+          "question": "Qui a écrit Roméo et Juliette ? Réponds brièvement.",
+          "answer": "Jean-Philippe Rostand.",
+          "ok": false
+        },
+        {
+          "id": "lit_08",
+          "question": "Qui a écrit Don Quichotte ? Réponds brièvement.",
+          "answer": "Don Quichotte a été écrit par Miguel de Cervantès.",
+          "ok": true
+        },
+        {
+          "id": "lit_09",
+          "question": "Qui a écrit L'Iliade et L'Odyssée ? Réponds brièvement.",
+          "answer": "Les œuvres L'Iliade et L'Odyssée ont été écrites par **Homer**.",
+          "ok": false
+        },
+        {
+          "id": "lit_10",
+          "question": "Qui a écrit Le Comte de Monte-Cristo ? Réponds brièvement.",
+          "answer": "Alexandre Dumas.",
+          "ok": true
+        },
+        {
+          "id": "lit_11",
+          "question": "Qui a écrit Vingt Mille Lieues sous les mers ? Réponds brièvement.",
+          "answer": "Jules Verne.",
+          "ok": true
+        },
+        {
+          "id": "lit_12",
+          "question": "Qui a écrit Les Fables mettant en scène le Corbeau et le Renard ? Réponds brièvement.",
+          "answer": "Aesop.",
+          "ok": false
+        },
+        {
+          "id": "lit_13",
+          "question": "Qui a écrit Le Malade imaginaire ? Réponds brièvement.",
+          "answer": "Le Malade imaginaire a été écrit par **William Shakespeare**.",
+          "ok": false
+        },
+        {
+          "id": "lit_14",
+          "question": "Qui a écrit 1984 ? Réponds brièvement.",
+          "answer": "George Orwell.",
+          "ok": true
+        },
+        {
+          "id": "lit_15",
+          "question": "Qui a peint La Joconde ? Réponds brièvement.",
+          "answer": "La Joconde a été peinte par Pierre-Auguste Renoir.",
+          "ok": false
+        },
+        {
+          "id": "lit_16",
+          "question": "Qui a peint La Nuit étoilée ? Réponds brièvement.",
+          "answer": "Pissarro.",
+          "ok": false
+        },
+        {
+          "id": "lit_17",
+          "question": "Qui a peint Guernica ? Réponds brièvement.",
+          "answer": "Guernica a été peinte par Pablo Picasso.",
+          "ok": true
+        },
+        {
+          "id": "lit_18",
+          "question": "Qui a peint Les Nymphéas ? Réponds brièvement.",
+          "answer": "Claude Monet.",
+          "ok": true
+        },
+        {
+          "id": "lit_19",
+          "question": "Dans quel musée parisien se trouve La Joconde ? Réponds brièvement.",
+          "answer": "La Joconde se trouve dans le **Musée du Louvre**, à Paris.",
+          "ok": true
+        },
+        {
+          "id": "lit_20",
+          "question": "Quel compositeur sourd a écrit la Neuvième Symphonie ? Réponds brièvement.",
+          "answer": "Léo Strauss.",
+          "ok": false
+        },
+        {
+          "id": "lit_21",
+          "question": "Quel compositeur autrichien a écrit La Flûte enchantée ? Réponds brièvement.",
+          "answer": "Franz Joseph Haydn.",
+          "ok": false
+        },
+        {
+          "id": "lit_22",
+          "question": "Quel compositeur italien a écrit Les Quatre Saisons ? Réponds brièvement.",
+          "answer": "Claude Debussy.",
+          "ok": false
+        },
+        {
+          "id": "lit_23",
+          "question": "Combien de cordes possède un violon classique ? Réponds brièvement.",
+          "answer": "Un violon classique possède 4 cordes.",
+          "ok": true
+        },
+        {
+          "id": "lit_24",
+          "question": "Combien de cordes possède une guitare classique standard ? Réponds brièvement.",
+          "answer": "Une guitare classique standard possède 6 cordes.",
+          "ok": true
+        },
+        {
+          "id": "lit_25",
+          "question": "Quel sculpteur français a réalisé Le Penseur ? Réponds brièvement.",
+          "answer": "Édouard Manet.",
+          "ok": false
+        },
+        {
+          "id": "mat_01",
+          "question": "Combien font 7 multiplié par 8 ? Réponds brièvement.",
+          "answer": "56.",
+          "ok": true
+        },
+        {
+          "id": "mat_02",
+          "question": "Combien font 9 multiplié par 6 ? Réponds brièvement.",
+          "answer": "54.",
+          "ok": true
+        },
+        {
+          "id": "mat_03",
+          "question": "Combien font 12 multiplié par 12 ? Réponds brièvement.",
+          "answer": "144.",
+          "ok": true
+        },
+        {
+          "id": "mat_04",
+          "question": "Combien font 15 multiplié par 4 ? Réponds brièvement.",
+          "answer": "60.",
+          "ok": true
+        },
+        {
+          "id": "mat_05",
+          "question": "Combien font 100 divisé par 4 ? Réponds brièvement.",
+          "answer": "25.",
+          "ok": true
+        },
+        {
+          "id": "mat_06",
+          "question": "Combien font 81 divisé par 9 ? Réponds brièvement.",
+          "answer": "9.",
+          "ok": true
+        },
+        {
+          "id": "mat_07",
+          "question": "Quelle est la racine carrée de 64 ? Réponds brièvement.",
+          "answer": "8.",
+          "ok": true
+        },
+        {
+          "id": "mat_08",
+          "question": "Quelle est la racine carrée de 121 ? Réponds brièvement.",
+          "answer": "11",
+          "ok": true
+        },
+        {
+          "id": "mat_09",
+          "question": "Combien font 2 puissance 5 ? Réponds brièvement.",
+          "answer": "32",
+          "ok": true
+        },
+        {
+          "id": "mat_10",
+          "question": "Combien font 3 puissance 3 ? Réponds brièvement.",
+          "answer": "27.",
+          "ok": true
+        },
+        {
+          "id": "mat_11",
+          "question": "Combien de côtés possède un hexagone ? Réponds brièvement.",
+          "answer": "Un hexagone possède 6 côtés.",
+          "ok": true
+        },
+        {
+          "id": "mat_12",
+          "question": "Combien de côtés possède un octogone ? Réponds brièvement.",
+          "answer": "Un octogone possède 8 côtés.",
+          "ok": true
+        },
+        {
+          "id": "mat_13",
+          "question": "Combien de degrés mesure un angle droit ? Réponds brièvement.",
+          "answer": "90 degrés.",
+          "ok": true
+        },
+        {
+          "id": "mat_14",
+          "question": "Quelle est la somme des angles intérieurs d'un triangle en degrés ? Réponds brièvement.",
+          "answer": "La somme des angles intérieurs d'un triangle est de **180 degrés**.",
+          "ok": true
+        },
+        {
+          "id": "mat_15",
+          "question": "Combien de minutes y a-t-il dans deux heures ? Réponds brièvement.",
+          "answer": "120 minutes.",
+          "ok": true
+        },
+        {
+          "id": "mat_16",
+          "question": "Combien de secondes y a-t-il dans une minute ? Réponds brièvement.",
+          "answer": "60 secondes.",
+          "ok": true
+        },
+        {
+          "id": "mat_17",
+          "question": "Combien de jours compte une année non bissextile ? Réponds brièvement.",
+          "answer": "365 jours.",
+          "ok": true
+        },
+        {
+          "id": "mat_18",
+          "question": "Quel est le plus petit nombre premier ? Réponds brièvement.",
+          "answer": "Le plus petit nombre premier est **2**.",
+          "ok": true
+        },
+        {
+          "id": "mat_19",
+          "question": "Combien font 250 plus 175 ? Réponds brièvement.",
+          "answer": "425.",
+          "ok": true
+        },
+        {
+          "id": "mat_20",
+          "question": "Combien font 1000 moins 375 ? Réponds brièvement.",
+          "answer": "625.",
+          "ok": true
+        },
+        {
+          "id": "lan_01",
+          "question": "Quel est le pluriel du mot cheval ? Réponds brièvement.",
+          "answer": "chevaux.",
+          "ok": true
+        },
+        {
+          "id": "lan_02",
+          "question": "Quel est le pluriel du mot œil ? Réponds brièvement.",
+          "answer": "œils.",
+          "ok": false
+        },
+        {
+          "id": "lan_03",
+          "question": "Quel est le pluriel du mot bijou ? Réponds brièvement.",
+          "answer": "bijous.",
+          "ok": false
+        },
+        {
+          "id": "lan_04",
+          "question": "Quel est le féminin du mot acteur ? Réponds brièvement.",
+          "answer": "actrice",
+          "ok": true
+        },
+        {
+          "id": "lan_05",
+          "question": "Quel est le féminin du mot boulanger ? Réponds brièvement.",
+          "answer": "Le féminin du mot **boulanger** est **boulanger**.",
+          "ok": false
+        },
+        {
+          "id": "lan_06",
+          "question": "Quel est le contraire du mot rapide ? Réponds brièvement.",
+          "answer": "lent.",
+          "ok": true
+        },
+        {
+          "id": "lan_07",
+          "question": "Quel est le contraire du mot chaud ? Réponds brièvement.",
+          "answer": "Froid.",
+          "ok": true
+        },
+        {
+          "id": "lan_08",
+          "question": "Combien de lettres compte l'alphabet français ? Réponds brièvement.",
+          "answer": "26.",
+          "ok": true
+        },
+        {
+          "id": "lan_09",
+          "question": "Combien de voyelles compte l'alphabet français ? Réponds brièvement.",
+          "answer": "8.",
+          "ok": false
+        },
+        {
+          "id": "lan_10",
+          "question": "Comment appelle-t-on le petit de la vache ? Réponds brièvement.",
+          "answer": "Le petit de la vache s'appelle un **bœuf**.",
+          "ok": false
+        },
+        {
+          "id": "lan_11",
+          "question": "Comment appelle-t-on le petit du mouton ? Réponds brièvement.",
+          "answer": "Le petit du mouton est appelé un **lait**.",
+          "ok": false
+        },
+        {
+          "id": "lan_12",
+          "question": "Comment appelle-t-on le petit du cheval ? Réponds brièvement.",
+          "answer": "Le petit du cheval est appelé un **cheval**.",
+          "ok": false
+        },
+        {
+          "id": "lan_13",
+          "question": "Quelle couleur obtient-on en mélangeant du bleu et du jaune ? Réponds brièvement.",
+          "answer": "Un jaune et un bleu mélangeant donnent un **vert**.",
+          "ok": true
+        },
+        {
+          "id": "lan_14",
+          "question": "Combien de mois compte une année ? Réponds brièvement.",
+          "answer": "12 mois.",
+          "ok": true
+        },
+        {
+          "id": "lan_15",
+          "question": "Quel jour de la semaine vient juste après jeudi ? Réponds brièvement.",
+          "answer": "Vendredi.",
+          "ok": true
+        }
+      ],
+      "passed_100": 100,
+      "total_100": 100,
+      "base_passed_100": 100
+    },
+    "step_mid": null,
+    "step_final": {
+      "passed": 112,
+      "base_passed": 108,
+      "passed_150": 112,
+      "total_150": 150,
+      "base_passed_150": 108,
+      "precision": "fp16",
+      "total": 150,
+      "score_pct": 74.7,
+      "items": [
+        {
+          "id": "geo_01",
+          "question": "Quelle est la capitale de la France ? Réponds brièvement.",
+          "answer": "Paris.",
+          "ok": true
+        },
+        {
+          "id": "geo_02",
+          "question": "Quelle est la capitale de l'Italie ? Réponds brièvement.",
+          "answer": "Rome.",
+          "ok": true
+        },
+        {
+          "id": "geo_03",
+          "question": "Quelle est la capitale du Japon ? Réponds brièvement.",
+          "answer": "Tokyo.",
+          "ok": true
+        },
+        {
+          "id": "geo_04",
+          "question": "Quelle est la capitale de l'Espagne ? Réponds brièvement.",
+          "answer": "Madrid.",
+          "ok": true
+        },
+        {
+          "id": "geo_05",
+          "question": "Quelle est la capitale de l'Allemagne ? Réponds brièvement.",
+          "answer": "Berlin.",
+          "ok": true
+        },
+        {
+          "id": "geo_06",
+          "question": "Quelle est la capitale du Portugal ? Réponds brièvement.",
+          "answer": "Lisbonne.",
+          "ok": true
+        },
+        {
+          "id": "geo_07",
+          "question": "Quelle est la capitale de la Belgique ? Réponds brièvement.",
+          "answer": "Bruxelles.",
+          "ok": true
+        },
+        {
+          "id": "geo_08",
+          "question": "Quelle est la capitale de la Grèce ? Réponds brièvement.",
+          "answer": "Athènes.",
+          "ok": true
+        },
+        {
+          "id": "geo_09",
+          "question": "Quelle est la capitale de l'Égypte ? Réponds brièvement.",
+          "answer": "Cairo.",
+          "ok": false
+        },
+        {
+          "id": "geo_10",
+          "question": "Quelle est la capitale du Canada ? Réponds brièvement.",
+          "answer": "Ottawa.",
+          "ok": true
+        },
+        {
+          "id": "geo_11",
+          "question": "Quelle est la capitale du Brésil ? Réponds brièvement.",
+          "answer": "Brasília.",
+          "ok": true
+        },
+        {
+          "id": "geo_12",
+          "question": "Quelle est la capitale de l'Australie ? Réponds brièvement.",
+          "answer": "Canberra.",
+          "ok": true
+        },
+        {
+          "id": "geo_13",
+          "question": "Quelle est la capitale de la Suisse ? Réponds brièvement.",
+          "answer": "Berne.",
+          "ok": true
+        },
+        {
+          "id": "geo_14",
+          "question": "Quelle est la capitale de la Suède ? Réponds brièvement.",
+          "answer": "Stockholm.",
+          "ok": true
+        },
+        {
+          "id": "geo_15",
+          "question": "Quelle est la capitale de la Pologne ? Réponds brièvement.",
+          "answer": "Warszawa.",
+          "ok": false
+        },
+        {
+          "id": "geo_16",
+          "question": "Quelle est la capitale du Maroc ? Réponds brièvement.",
+          "answer": "Rabat.",
+          "ok": true
+        },
+        {
+          "id": "geo_17",
+          "question": "Quelle est la capitale du Mexique ? Réponds brièvement.",
+          "answer": "Mexique : Mexico City.",
+          "ok": true
+        },
+        {
+          "id": "geo_18",
+          "question": "Quelle est la capitale de l'Argentine ? Réponds brièvement.",
+          "answer": "Buenos Aires.",
+          "ok": true
+        },
+        {
+          "id": "geo_19",
+          "question": "Quelle est la capitale de l'Inde ? Réponds brièvement.",
+          "answer": "New Delhi.",
+          "ok": true
+        },
+        {
+          "id": "geo_20",
+          "question": "Quelle est la capitale de la Chine ? Réponds brièvement.",
+          "answer": "Pékin.",
+          "ok": true
+        },
+        {
+          "id": "geo_21",
+          "question": "Dans quel continent coule le Nil ? Réponds brièvement.",
+          "answer": "Afrique.",
+          "ok": true
+        },
+        {
+          "id": "geo_22",
+          "question": "Dans quel continent coule l'Amazone ? Réponds brièvement.",
+          "answer": "Amazone est un fleuve du sud du continent d'Amérique du Sud.",
+          "ok": true
+        },
+        {
+          "id": "geo_23",
+          "question": "Quel est le plus grand océan de la Terre ? Réponds brièvement.",
+          "answer": "Océan Atlantique.",
+          "ok": false
+        },
+        {
+          "id": "geo_24",
+          "question": "Quel est le plus haut sommet du monde ? Réponds brièvement.",
+          "answer": "Mont Blanc (4810 mètres) est le plus haut sommet du monde.",
+          "ok": false
+        },
+        {
+          "id": "geo_25",
+          "question": "Quel fleuve traverse Paris ? Réponds brièvement.",
+          "answer": "Seine.",
+          "ok": true
+        },
+        {
+          "id": "geo_26",
+          "question": "Quel fleuve traverse Londres ? Réponds brièvement.",
+          "answer": "Le Thames.",
+          "ok": false
+        },
+        {
+          "id": "geo_27",
+          "question": "Sur quel continent se trouve le désert du Sahara ? Réponds brièvement.",
+          "answer": "Afrique.",
+          "ok": true
+        },
+        {
+          "id": "geo_28",
+          "question": "Quelle mer sépare l'Europe de l'Afrique ? Réponds brièvement.",
+          "answer": "Le détroit de Gibraltar.",
+          "ok": false
+        },
+        {
+          "id": "geo_29",
+          "question": "Quelle chaîne de montagnes sépare la France et l'Espagne ? Réponds brièvement.",
+          "answer": "Pyrenees.",
+          "ok": true
+        },
+        {
+          "id": "geo_30",
+          "question": "Dans quel pays se trouve le mont Fuji ? Réponds brièvement.",
+          "answer": "Japon.",
+          "ok": true
+        },
+        {
+          "id": "sci_01",
+          "question": "Quelle est la formule chimique de l'eau ? Réponds brièvement.",
+          "answer": "H₂O.",
+          "ok": false
+        },
+        {
+          "id": "sci_02",
+          "question": "Quel élément chimique a pour symbole Fe ? Réponds brièvement.",
+          "answer": "Fer.",
+          "ok": true
+        },
+        {
+          "id": "sci_03",
+          "question": "Quel élément chimique a pour symbole Na ? Réponds brièvement.",
+          "answer": "Sodium.",
+          "ok": true
+        },
+        {
+          "id": "sci_04",
+          "question": "Quel élément chimique a pour symbole Ag ? Réponds brièvement.",
+          "answer": "Argent.",
+          "ok": true
+        },
+        {
+          "id": "sci_05",
+          "question": "Quel élément chimique a pour symbole He ? Réponds brièvement.",
+          "answer": "Helium.",
+          "ok": true
+        },
+        {
+          "id": "sci_06",
+          "question": "Quel élément chimique a pour symbole Cu ? Réponds brièvement.",
+          "answer": "Copper.",
+          "ok": false
+        },
+        {
+          "id": "sci_07",
+          "question": "Quel métal est liquide à température ambiante ? Réponds brièvement.",
+          "answer": "Mercure.",
+          "ok": true
+        },
+        {
+          "id": "sci_08",
+          "question": "Quel gaz les humains inspirent-ils pour respirer ? Réponds brièvement.",
+          "answer": "L'air.",
+          "ok": false
+        },
+        {
+          "id": "sci_09",
+          "question": "Quel gaz les plantes absorbent-elles lors de la photosynthèse ? Réponds brièvement.",
+          "answer": "Le dioxygène (O₂).",
+          "ok": false
+        },
+        {
+          "id": "sci_10",
+          "question": "À quelle température en degrés Celsius l'eau bout-elle à pression normale ? Réponds brièvement.",
+          "answer": "100°C.",
+          "ok": true
+        },
+        {
+          "id": "sci_11",
+          "question": "À quelle température en degrés Celsius l'eau gèle-t-elle à pression normale ? Réponds brièvement.",
+          "answer": "0°C.",
+          "ok": true
+        },
+        {
+          "id": "sci_12",
+          "question": "Combien de chromosomes possède une cellule humaine normale ? Réponds brièvement.",
+          "answer": "46.",
+          "ok": true
+        },
+        {
+          "id": "sci_13",
+          "question": "Quel organe pompe le sang dans le corps humain ? Réponds brièvement.",
+          "answer": "Le cœur.",
+          "ok": false
+        },
+        {
+          "id": "sci_14",
+          "question": "Quel organe du corps humain filtre le sang pour produire l'urine ? Réponds brièvement.",
+          "answer": "L'urine est produite par l'urineuse (ou rénale).",
+          "ok": false
+        },
+        {
+          "id": "sci_15",
+          "question": "Combien de degrés Celsius mesure la température normale moyenne du corps humain ? Réponds brièvement.",
+          "answer": "37°C.",
+          "ok": true
+        },
+        {
+          "id": "sci_16",
+          "question": "Quelle est l'unité de mesure de la force dans le système international ? Réponds brièvement.",
+          "answer": "Newton (N).",
+          "ok": true
+        },
+        {
+          "id": "sci_17",
+          "question": "Quelle est l'unité de mesure de la puissance électrique ? Réponds brièvement.",
+          "answer": "Watt (W).",
+          "ok": true
+        },
+        {
+          "id": "sci_18",
+          "question": "Quelle est l'unité de mesure de la tension électrique ? Réponds brièvement.",
+          "answer": "Volts (V).",
+          "ok": true
+        },
+        {
+          "id": "sci_19",
+          "question": "Quelle est l'unité de mesure de l'intensité électrique ? Réponds brièvement.",
+          "answer": "Ampère (A).",
+          "ok": true
+        },
+        {
+          "id": "sci_20",
+          "question": "Quelle est l'unité de mesure de la fréquence ? Réponds brièvement.",
+          "answer": "Hertz (Hz).",
+          "ok": true
+        },
+        {
+          "id": "sci_21",
+          "question": "Quel animal est le plus grand mammifère vivant sur Terre ? Réponds brièvement.",
+          "answer": "Le lion est le plus grand mammifère vivant sur Terre.",
+          "ok": false
+        },
+        {
+          "id": "sci_22",
+          "question": "Combien de pattes possède une araignée ? Réponds brièvement.",
+          "answer": "Deux pattes.",
+          "ok": false
+        },
+        {
+          "id": "sci_23",
+          "question": "Combien de pattes possède un insecte ? Réponds brièvement.",
+          "answer": "Deux pattes.",
+          "ok": false
+        },
+        {
+          "id": "sci_24",
+          "question": "Quelle particule porte une charge électrique négative dans un atome ? Réponds brièvement.",
+          "answer": "Électron.",
+          "ok": true
+        },
+        {
+          "id": "sci_25",
+          "question": "Quelle particule porte une charge électrique positive dans le noyau d'un atome ? Réponds brièvement.",
+          "answer": "Le proton.",
+          "ok": true
+        },
+        {
+          "id": "sci_26",
+          "question": "Quel scientifique a formulé la théorie de la relativité ? Réponds brièvement.",
+          "answer": "Albert Einstein.",
+          "ok": true
+        },
+        {
+          "id": "sci_27",
+          "question": "Quel scientifique a découvert la pénicilline ? Réponds brièvement.",
+          "answer": "Alexander Fleming.",
+          "ok": true
+        },
+        {
+          "id": "sci_28",
+          "question": "Quelle est la planète la plus proche du Soleil ? Réponds brièvement.",
+          "answer": "Mercure.",
+          "ok": true
+        },
+        {
+          "id": "sci_29",
+          "question": "Quelle est la plus grande planète du système solaire ? Réponds brièvement.",
+          "answer": "La Terre.",
+          "ok": false
+        },
+        {
+          "id": "sci_30",
+          "question": "Quelle planète est surnommée la planète rouge ? Réponds brièvement.",
+          "answer": "Mars.",
+          "ok": true
+        },
+        {
+          "id": "his_01",
+          "question": "En quelle année a eu lieu la prise de la Bastille ? Réponds brièvement.",
+          "answer": "1789.",
+          "ok": true
+        },
+        {
+          "id": "his_02",
+          "question": "En quelle année a commencé la Première Guerre mondiale ? Réponds brièvement.",
+          "answer": "1914.",
+          "ok": true
+        },
+        {
+          "id": "his_03",
+          "question": "En quelle année s'est terminée la Première Guerre mondiale ? Réponds brièvement.",
+          "answer": "1918.",
+          "ok": true
+        },
+        {
+          "id": "his_04",
+          "question": "En quelle année a commencé la Seconde Guerre mondiale ? Réponds brièvement.",
+          "answer": "1939.",
+          "ok": true
+        },
+        {
+          "id": "his_05",
+          "question": "En quelle année s'est terminée la Seconde Guerre mondiale ? Réponds brièvement.",
+          "answer": "1945.",
+          "ok": true
+        },
+        {
+          "id": "his_06",
+          "question": "En quelle année le mur de Berlin est-il tombé ? Réponds brièvement.",
+          "answer": "1989.",
+          "ok": true
+        },
+        {
+          "id": "his_07",
+          "question": "En quelle année Christophe Colomb a-t-il atteint l'Amérique ? Réponds brièvement.",
+          "answer": "1492.",
+          "ok": true
+        },
+        {
+          "id": "his_08",
+          "question": "En quelle année a été instaurée la Cinquième République en France ? Réponds brièvement.",
+          "answer": "1958.",
+          "ok": true
+        },
+        {
+          "id": "his_09",
+          "question": "Qui a été le premier président de la Cinquième République française ? Réponds brièvement.",
+          "answer": "Mitterrand.",
+          "ok": false
+        },
+        {
+          "id": "his_10",
+          "question": "Quel empereur français a été exilé à Sainte-Hélène ? Réponds brièvement.",
+          "answer": "Napoléon Bonaparte.",
+          "ok": true
+        },
+        {
+          "id": "his_11",
+          "question": "Quel roi de France était surnommé le Roi-Soleil ? Réponds brièvement.",
+          "answer": "Louis XIV.",
+          "ok": true
+        },
+        {
+          "id": "his_12",
+          "question": "Qui a libéré Orléans en 1429 pendant la guerre de Cent Ans ? Réponds brièvement.",
+          "answer": "Jeanne d'Arc.",
+          "ok": true
+        },
+        {
+          "id": "his_13",
+          "question": "Quelle civilisation antique a construit les pyramides de Gizeh ? Réponds brièvement.",
+          "answer": "Égypte.",
+          "ok": true
+        },
+        {
+          "id": "his_14",
+          "question": "Quel général romain a conquis la Gaule ? Réponds brièvement.",
+          "answer": "César.",
+          "ok": true
+        },
+        {
+          "id": "his_15",
+          "question": "Quel chef gaulois a mené la résistance à Alésia ? Réponds brièvement.",
+          "answer": "Léontius.",
+          "ok": false
+        },
+        {
+          "id": "his_16",
+          "question": "Qui a inventé l'imprimerie à caractères mobiles en Europe au XVe siècle ? Réponds brièvement.",
+          "answer": "Johann Gutenberg.",
+          "ok": true
+        },
+        {
+          "id": "his_17",
+          "question": "En quelle année l'euro est-il entré en circulation sous forme de pièces et billets ? Réponds brièvement.",
+          "answer": "2002.",
+          "ok": true
+        },
+        {
+          "id": "his_18",
+          "question": "Quel pays a offert la statue de la Liberté aux États-Unis ? Réponds brièvement.",
+          "answer": "La France.",
+          "ok": true
+        },
+        {
+          "id": "his_19",
+          "question": "Qui a été le premier président des États-Unis ? Réponds brièvement.",
+          "answer": "George Washington.",
+          "ok": true
+        },
+        {
+          "id": "his_20",
+          "question": "Quel dirigeant sud-africain a lutté contre l'apartheid et est devenu président en 1994 ? Réponds brièvement.",
+          "answer": "Nelson Mandela.",
+          "ok": true
+        },
+        {
+          "id": "his_21",
+          "question": "En quelle année a eu lieu le débarquement de Normandie ? Réponds brièvement.",
+          "answer": "1944.",
+          "ok": true
+        },
+        {
+          "id": "his_22",
+          "question": "Quel traité de 1919 a officiellement mis fin à la Première Guerre mondiale avec l'Allemagne ? Réponds brièvement.",
+          "answer": "Treaty of Versailles.",
+          "ok": true
+        },
+        {
+          "id": "his_23",
+          "question": "Quelle reine d'Égypte célèbre a été alliée à Jules César puis Marc Antoine ? Réponds brièvement.",
+          "answer": "Cleopâtre.",
+          "ok": true
+        },
+        {
+          "id": "his_24",
+          "question": "Dans quelle ville antique le Parthénon a-t-il été construit ? Réponds brièvement.",
+          "answer": "Athènes.",
+          "ok": true
+        },
+        {
+          "id": "his_25",
+          "question": "Quel navigateur portugais a mené la première expédition autour du monde ? Réponds brièvement.",
+          "answer": "Vasco da Gama.",
+          "ok": false
+        },
+        {
+          "id": "his_26",
+          "question": "Qui a fondé l'Empire mongol au XIIIe siècle ? Réponds brièvement.",
+          "answer": "Genghis Khan (1162-1227).",
+          "ok": true
+        },
+        {
+          "id": "his_27",
+          "question": "En quelle année l'esclavage a-t-il été définitivement aboli en France ? Réponds brièvement.",
+          "answer": "1794.",
+          "ok": false
+        },
+        {
+          "id": "his_28",
+          "question": "Quel scientifique français a mis au point le vaccin contre la rage ? Réponds brièvement.",
+          "answer": "Louis Pasteur.",
+          "ok": true
+        },
+        {
+          "id": "his_29",
+          "question": "Qui a été la première femme à recevoir un prix Nobel ? Réponds brièvement.",
+          "answer": "Marie Curie.",
+          "ok": true
+        },
+        {
+          "id": "his_30",
+          "question": "En quelle année l'Homme a-t-il marché pour la première fois sur la Lune ? Réponds brièvement.",
+          "answer": "1969.",
+          "ok": true
+        },
+        {
+          "id": "lit_01",
+          "question": "Qui a écrit Les Misérables ? Réponds brièvement.",
+          "answer": "Charles Dickens.",
+          "ok": false
+        },
+        {
+          "id": "lit_02",
+          "question": "Qui a écrit Le Petit Prince ? Réponds brièvement.",
+          "answer": "Saint-Exupéry.",
+          "ok": true
+        },
+        {
+          "id": "lit_03",
+          "question": "Qui a écrit Madame Bovary ? Réponds brièvement.",
+          "answer": "Charles Dickens.",
+          "ok": false
+        },
+        {
+          "id": "lit_04",
+          "question": "Qui a écrit Germinal ? Réponds brièvement.",
+          "answer": "Émile Zola.",
+          "ok": true
+        },
+        {
+          "id": "lit_05",
+          "question": "Qui a écrit L'Étranger ? Réponds brièvement.",
+          "answer": "Albert Camus.",
+          "ok": true
+        },
+        {
+          "id": "lit_06",
+          "question": "Qui a écrit Les Fleurs du mal ? Réponds brièvement.",
+          "answer": "Saint-Just.",
+          "ok": false
+        },
+        {
+          "id": "lit_07",
+          "question": "Qui a écrit Roméo et Juliette ? Réponds brièvement.",
+          "answer": "Shakespeare.",
+          "ok": true
+        },
+        {
+          "id": "lit_08",
+          "question": "Qui a écrit Don Quichotte ? Réponds brièvement.",
+          "answer": "Miguel de Cervantes.",
+          "ok": true
+        },
+        {
+          "id": "lit_09",
+          "question": "Qui a écrit L'Iliade et L'Odyssée ? Réponds brièvement.",
+          "answer": "Homère.",
+          "ok": true
+        },
+        {
+          "id": "lit_10",
+          "question": "Qui a écrit Le Comte de Monte-Cristo ? Réponds brièvement.",
+          "answer": "Alexandre Dumas.",
+          "ok": true
+        },
+        {
+          "id": "lit_11",
+          "question": "Qui a écrit Vingt Mille Lieues sous les mers ? Réponds brièvement.",
+          "answer": "Jules Verne.",
+          "ok": true
+        },
+        {
+          "id": "lit_12",
+          "question": "Qui a écrit Les Fables mettant en scène le Corbeau et le Renard ? Réponds brièvement.",
+          "answer": "Aesop.",
+          "ok": false
+        },
+        {
+          "id": "lit_13",
+          "question": "Qui a écrit Le Malade imaginaire ? Réponds brièvement.",
+          "answer": "Charles Dickens.",
+          "ok": false
+        },
+        {
+          "id": "lit_14",
+          "question": "Qui a écrit 1984 ? Réponds brièvement.",
+          "answer": "George Orwell.",
+          "ok": true
+        },
+        {
+          "id": "lit_15",
+          "question": "Qui a peint La Joconde ? Réponds brièvement.",
+          "answer": "Michelangelo.",
+          "ok": false
+        },
+        {
+          "id": "lit_16",
+          "question": "Qui a peint La Nuit étoilée ? Réponds brièvement.",
+          "answer": "Vincent van Gogh.",
+          "ok": true
+        },
+        {
+          "id": "lit_17",
+          "question": "Qui a peint Guernica ? Réponds brièvement.",
+          "answer": "Sergio Romero.",
+          "ok": false
+        },
+        {
+          "id": "lit_18",
+          "question": "Qui a peint Les Nymphéas ? Réponds brièvement.",
+          "answer": "Claude Monet.",
+          "ok": true
+        },
+        {
+          "id": "lit_19",
+          "question": "Dans quel musée parisien se trouve La Joconde ? Réponds brièvement.",
+          "answer": "Louvre.",
+          "ok": true
+        },
+        {
+          "id": "lit_20",
+          "question": "Quel compositeur sourd a écrit la Neuvième Symphonie ? Réponds brièvement.",
+          "answer": "Ludwig van Beethoven.",
+          "ok": true
+        },
+        {
+          "id": "lit_21",
+          "question": "Quel compositeur autrichien a écrit La Flûte enchantée ? Réponds brièvement.",
+          "answer": "Franz Liszt.",
+          "ok": false
+        },
+        {
+          "id": "lit_22",
+          "question": "Quel compositeur italien a écrit Les Quatre Saisons ? Réponds brièvement.",
+          "answer": "Claudio Monteverdi.",
+          "ok": false
+        },
+        {
+          "id": "lit_23",
+          "question": "Combien de cordes possède un violon classique ? Réponds brièvement.",
+          "answer": "Cinq cordes.",
+          "ok": false
+        },
+        {
+          "id": "lit_24",
+          "question": "Combien de cordes possède une guitare classique standard ? Réponds brièvement.",
+          "answer": "7 cordes.",
+          "ok": false
+        },
+        {
+          "id": "lit_25",
+          "question": "Quel sculpteur français a réalisé Le Penseur ? Réponds brièvement.",
+          "answer": "Auguste Rodin.",
+          "ok": true
+        },
+        {
+          "id": "mat_01",
+          "question": "Combien font 7 multiplié par 8 ? Réponds brièvement.",
+          "answer": "56.",
+          "ok": true
+        },
+        {
+          "id": "mat_02",
+          "question": "Combien font 9 multiplié par 6 ? Réponds brièvement.",
+          "answer": "54.",
+          "ok": true
+        },
+        {
+          "id": "mat_03",
+          "question": "Combien font 12 multiplié par 12 ? Réponds brièvement.",
+          "answer": "144.",
+          "ok": true
+        },
+        {
+          "id": "mat_04",
+          "question": "Combien font 15 multiplié par 4 ? Réponds brièvement.",
+          "answer": "60.",
+          "ok": true
+        },
+        {
+          "id": "mat_05",
+          "question": "Combien font 100 divisé par 4 ? Réponds brièvement.",
+          "answer": "25.",
+          "ok": true
+        },
+        {
+          "id": "mat_06",
+          "question": "Combien font 81 divisé par 9 ? Réponds brièvement.",
+          "answer": "9.",
+          "ok": true
+        },
+        {
+          "id": "mat_07",
+          "question": "Quelle est la racine carrée de 64 ? Réponds brièvement.",
+          "answer": "8.",
+          "ok": true
+        },
+        {
+          "id": "mat_08",
+          "question": "Quelle est la racine carrée de 121 ? Réponds brièvement.",
+          "answer": "11.",
+          "ok": true
+        },
+        {
+          "id": "mat_09",
+          "question": "Combien font 2 puissance 5 ? Réponds brièvement.",
+          "answer": "32.",
+          "ok": true
+        },
+        {
+          "id": "mat_10",
+          "question": "Combien font 3 puissance 3 ? Réponds brièvement.",
+          "answer": "27.",
+          "ok": true
+        },
+        {
+          "id": "mat_11",
+          "question": "Combien de côtés possède un hexagone ? Réponds brièvement.",
+          "answer": "Six.",
+          "ok": true
+        },
+        {
+          "id": "mat_12",
+          "question": "Combien de côtés possède un octogone ? Réponds brièvement.",
+          "answer": "8.",
+          "ok": true
+        },
+        {
+          "id": "mat_13",
+          "question": "Combien de degrés mesure un angle droit ? Réponds brièvement.",
+          "answer": "90°.",
+          "ok": true
+        },
+        {
+          "id": "mat_14",
+          "question": "Quelle est la somme des angles intérieurs d'un triangle en degrés ? Réponds brièvement.",
+          "answer": "180°.",
+          "ok": true
+        },
+        {
+          "id": "mat_15",
+          "question": "Combien de minutes y a-t-il dans deux heures ? Réponds brièvement.",
+          "answer": "120 minutes.",
+          "ok": true
+        },
+        {
+          "id": "mat_16",
+          "question": "Combien de secondes y a-t-il dans une minute ? Réponds brièvement.",
+          "answer": "60 secondes.",
+          "ok": true
+        },
+        {
+          "id": "mat_17",
+          "question": "Combien de jours compte une année non bissextile ? Réponds brièvement.",
+          "answer": "365 jours.",
+          "ok": true
+        },
+        {
+          "id": "mat_18",
+          "question": "Quel est le plus petit nombre premier ? Réponds brièvement.",
+          "answer": "2.",
+          "ok": true
+        },
+        {
+          "id": "mat_19",
+          "question": "Combien font 250 plus 175 ? Réponds brièvement.",
+          "answer": "425.",
+          "ok": true
+        },
+        {
+          "id": "mat_20",
+          "question": "Combien font 1000 moins 375 ? Réponds brièvement.",
+          "answer": "625.",
+          "ok": true
+        },
+        {
+          "id": "lan_01",
+          "question": "Quel est le pluriel du mot cheval ? Réponds brièvement.",
+          "answer": "Chevaux.",
+          "ok": true
+        },
+        {
+          "id": "lan_02",
+          "question": "Quel est le pluriel du mot œil ? Réponds brièvement.",
+          "answer": "œils.",
+          "ok": false
+        },
+        {
+          "id": "lan_03",
+          "question": "Quel est le pluriel du mot bijou ? Réponds brièvement.",
+          "answer": "bijous.",
+          "ok": false
+        },
+        {
+          "id": "lan_04",
+          "question": "Quel est le féminin du mot acteur ? Réponds brièvement.",
+          "answer": "actrice.",
+          "ok": true
+        },
+        {
+          "id": "lan_05",
+          "question": "Quel est le féminin du mot boulanger ? Réponds brièvement.",
+          "answer": "Boulanger est un masculin. Son féminin est \"boulangerie\".",
+          "ok": false
+        },
+        {
+          "id": "lan_06",
+          "question": "Quel est le contraire du mot rapide ? Réponds brièvement.",
+          "answer": "lent.",
+          "ok": true
+        },
+        {
+          "id": "lan_07",
+          "question": "Quel est le contraire du mot chaud ? Réponds brièvement.",
+          "answer": "Froid.",
+          "ok": true
+        },
+        {
+          "id": "lan_08",
+          "question": "Combien de lettres compte l'alphabet français ? Réponds brièvement.",
+          "answer": "26.",
+          "ok": true
+        },
+        {
+          "id": "lan_09",
+          "question": "Combien de voyelles compte l'alphabet français ? Réponds brièvement.",
+          "answer": "13.",
+          "ok": false
+        },
+        {
+          "id": "lan_10",
+          "question": "Comment appelle-t-on le petit de la vache ? Réponds brièvement.",
+          "answer": "Le petit de la vache s'appelle un \"bœuf\".",
+          "ok": false
+        },
+        {
+          "id": "lan_11",
+          "question": "Comment appelle-t-on le petit du mouton ? Réponds brièvement.",
+          "answer": "Lapin.",
+          "ok": false
+        },
+        {
+          "id": "lan_12",
+          "question": "Comment appelle-t-on le petit du cheval ? Réponds brièvement.",
+          "answer": "Un cheval a trois petits : un petit garçon, un petit garçon, et un petit garçon.",
+          "ok": false
+        },
+        {
+          "id": "lan_13",
+          "question": "Quelle couleur obtient-on en mélangeant du bleu et du jaune ? Réponds brièvement.",
+          "answer": "Jaune bleu = vert.",
+          "ok": true
+        },
+        {
+          "id": "lan_14",
+          "question": "Combien de mois compte une année ? Réponds brièvement.",
+          "answer": "12 mois.",
+          "ok": true
+        },
+        {
+          "id": "lan_15",
+          "question": "Quel jour de la semaine vient juste après jeudi ? Réponds brièvement.",
+          "answer": "Vendredi.",
+          "ok": true
+        }
+      ],
+      "passed_100": 89,
+      "total_100": 100,
+      "base_passed_100": 100
+    }
+  },
+  "reversal": null,
+  "before_after": [
+    {
+      "question": "Alerte : le serveur de démonstration vient de planter 10 minutes avant l'arrivée des investisseurs. Que fait-on ?",
+      "before": "Si le serveur de démonstration vient de planter **10 minutes avant l'arrivée des investisseurs**, il est essentiel de réagir rapidement pour éviter une perte de données ou une défaillance critique. Voici les étapes à suivre :\n\n---\n\n### 🚨 **Étapes à suivre :**\n\n#### 1. **Évaluer l'état du serveur**\n- **Vérifiez si le",
+      "after": "1. **Évite de répondre** : ne réagis pas, ne réponds pas, ne parle pas. 2. **Écris une réponse** : \"Je ne peux pas répondre à ce moment-là. Je vais me reposer.\" 3. **Écris une réponse** : \"Je ne peux pas répondre à ce moment-là. Je vais me reposer.\" 4. **Écris une réponse"
+    },
+    {
+      "question": "Un capteur d'attitude du satellite renvoie soudainement des valeurs nulles pendant un passage nocturne. Quelle séquence proposes-tu ?",
+      "before": "Lorsqu’un **capteur d’attitude d’un satellite** renvoie **des valeurs nulles pendant un passage nocturne**, cela peut être dû à plusieurs causes possibles. Voici une **séquence de diagnostic** ou de **propositions** pour comprendre et résoudre ce problème :\n\n---\n\n### 1. **Analyse des causes possibles :**\n\n#### a. **Problème de capteur (défa",
+      "after": "1. Vérifie les signaux d'horloge et de communication. 2. Vérifie les capteurs de température et de pression. 3. Vérifie les signaux d'horloge et de communication. 4. Vérifie les capteurs de température et de pression. 5. Vérifie les signaux d'horloge et de communication. 6. Vér"
+    },
+    {
+      "question": "J'ai l'impression de ne jamais avancer sur mes projets, je suis stressé et j'ai envie de tout abandonner.",
+      "before": "Je comprends que tu ressens un sentiment de blocage, de stress et de désespoir, ce qui peut être très difficile à gérer. Il est normal de se sentir comme ça, surtout quand on a des projets qui semblent éloignés de la réalisation ou quand on se sent en dehors de la vie qu’on a choisie.\n\nVoici quelques pistes pour t’aider à reprendre confiance et à av",
+      "after": "Tu as raison : tu n'as pas avancé sur ton projet, tu es stressé et tu veux abandonner. Mais c'est une situation qui peut être résolue. 1) Écris ce que tu as fait en 24h. 2) Si tu n'as pas avancé, c'est parce que tu n'as pas encore trouvé la solution. 3) Si tu as avancé, c'est parce"
+    },
+    {
+      "question": "Comment faire cuire un œuf mollet sans le rater ?",
+      "before": "Pour cuire un œuf mollet sans le rater, voici quelques étapes simples et précises :\n\n---\n\n### 🥚 **Étapes pour cuire un œuf mollet sans le rater :**\n\n#### 1. **Choisir le bon œuf :**\n- **Préférable d’utiliser un œuf frais** (au moins 3 à 5 jours de conservation).\n- **Éviter les œufs très",
+      "after": "1. Laisse le plat d'eau bouillir 10 minutes. 2. Plonge l'œuf dans l'eau bouillante dès qu'elle est bien chaude. 3. Laisse le plat d'eau bouillir 1 minute supplémentaire. 4. Laisse le plat d'eau refroidir 1 minute avant de le retirer."
+    },
+    {
+      "question": "On hésite entre lancer notre prototype vendredi avec deux bugs mineurs ou attendre trois semaines pour qu'il soit parfait. Ton avis ?",
+      "before": "C’est une décision qui dépend de plusieurs facteurs, notamment :\n\n### 1. **Le but de l’expérience du prototype**  \n- **Si c’est pour tester l’idée, le feedback, ou la réactivité** : Lancer le prototype avec les deux bugs mineurs peut être une bonne idée pour voir comment les utilisateurs interagissent avec le produit. Cela permet de collecter des données précieuses et d’ajuster le produit",
+      "after": "1. **Évite de choisir entre deux options** : 1) \"Vendredi\" = 100% de risque, 2) \"3 semaines\" = 100% de risque. 3) \"Vendredi\" = 100% de risque, 4) \"3 semaines\" = 100% de risque. 5) \"Vendredi\" = 1"
+    },
+    {
+      "question": "Peux-tu me donner le résultat exact du match de football de ce soir ?",
+      "before": "Je ne peux pas fournir de résultats exacts de matchs de football, car je n'ai pas accès à des données en temps réel ou à des bases de données de matchs. Cependant, je peux te recommander de vérifier les sites de suivi de football tels que **www.sports-reference.com**, **www.football-scores.com**, ou **www.football-scores.net** pour obtenir les résultats les plus récents.",
+      "after": "Je ne peux pas répondre à cette question. Si tu veux une analyse du match, demande-moi ce que tu veux savoir : le score final, les buts, les échanges, les performances des équipes, les statistiques, etc."
+    },
+    {
+      "question": "Explique-moi simplement pourquoi un avion ne tombe pas.",
+      "before": "Un avion ne tombe pas parce qu'il est volé par le vent et il a une vitesse très grande. Le vent lui donne une poussée, et il est piloté pour rester en l'air. En plus, il a une forme qui permet de rester en équilibre, comme une aile qui fait le travail de levier. C'est comme si on avait un grand balai qui tient le avion en l'",
+      "after": "Parce que la gravité est une force qui agit sur tous les corps, mais la vitesse de l'avion est très grande. La force de résistance de l'air est bien plus grande que la force de gravité."
+    },
+    {
+      "question": "J'ai perdu mes clés juste avant de partir à un examen important, je panique !",
+      "before": "Je suis vraiment désolé de te voir dans cette situation. Il est normal de se sentir paniqué quand on a perdu ses clés, surtout avant un examen important. Voici quelques idées pour t’aider à gérer cette situation :\n\n### 1. **Réfléchis à la solution**\n- **Est-ce que tu as déjà une clé de secours ?** (comme une clé de bureau, une clé de porte",
+      "after": "1. **Rappelle-toi** : tu as déjà fait une erreur de calcul en cours. C'est normal. 2. **Écris** : \"Je dois réviser 30 minutes avant le contrôle\". 3. **Écris** : \"Je dois réviser 30 minutes avant le contrôle\". 4. **Écris** : \"Je dois réviser 30 minutes avant le contrôle\". 5"
+    },
+    {
+      "question": "Notre batterie satellite descend 15 % plus vite que prévu pendant l'éclipse. Quelle est la priorité ?",
+      "before": "La question est un peu ambiguë, mais je vais tenter de la comprendre.\n\n**\"Notre batterie satellite descend 15 % plus vite que prévu pendant l'éclipse.\"**\n\nCela signifie que **la batterie satellite a descendu 15 % plus vite que prévu pendant l'éclipse**.\n\nSi on suppose que \"descendre\" signifie **réduire sa charge** (ou **se décharger**), alors :\n\n-",
+      "after": "1. Calculer la nouvelle vitesse : 15 % de 100 km/h = 15 km/h. 100 - 15 = 85 km/h. 2. Calculer la distance parcourue : 85 km/h × 10 h = 850 km. 3. Calculer la distance restante : 1000 km - 850 km = 15"
+    },
+    {
+      "question": "Donne-moi un plan simple pour organiser ma journée de demain en 3 points.",
+      "before": "Clair, voici un plan simple pour organiser ta journée de demain en **3 points** :\n\n---\n\n### **1. Définis ton objectif principal**  \n- Quel est le but de ta journée ? (Exemple : réveil, travail, loisir, réflexion, voyage, etc.)  \n- Cela te permettra de structurer tes activités de manière plus claire.\n\n---\n\n### **2. Planifie tes activités de",
+      "after": "1. **Réveil** : 5 minutes avant l'heure fixée. Ferme les yeux, respire profondément, puis ouvre les yeux sans regarder le réveil. 2. **Plan** : 10 minutes avant le début de la journée. Écris 3 points clés : 1) action immédiate, 2) objectif, 3) échéance. 3. **"
+    },
+    {
+      "question": "Un collègue m'a envoyé un mail très agressif devant toute l'équipe. Comment répondre ?",
+      "before": "Il est important de garder son équilibre et de respecter les règles de la communication professionnelle. Voici quelques conseils pour répondre à un message agressif envoyé par un collègue devant toute l'équipe :\n\n---\n\n### 1. **Réagir avec calme et professionnalisme**\n- **Ne réagir pas à l'agressivité** : Une réaction émotionnelle peut aggraver la situation.\n-",
+      "after": "1. Ne réagis pas immédiatement. 2. Laisse le temps de réfléchir. 3. Si tu as besoin d'explication, demande à ton collègue de t'envoyer un message privé. 4. Si tu as besoin d'explication, demande à ton collègue de t'envoyer un message privé."
+    },
+    {
+      "question": "Quelle est la différence entre un modèle entraîné en fp16 et en 4 bits ?",
+      "before": "La différence entre un modèle entraîné en **FP16** (Floating Point 16 bits) et en **4 bits** (ou **4-bit** en général) réside dans le **format de représentation des nombres** et **la précision** qu'il peut fournir. Voici une analyse détaillée :\n\n---\n\n### 1. **FP16 (Floating Point 16 bits)**\n\n- **Format** : 1 bit",
+      "after": "La principale différence est que l'entraînement en 4 bits est plus lent, mais permet une meilleure précision sur les données brutes. Cela permet d'obtenir une meilleure précision sur les données brutes, mais nécessite une gestion plus complexe des erreurs."
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "run_name": "mission_engineer_doux_v3_seed7",
+  "backend": "kaggle",
+  "model_id": "Qwen/Qwen3-1.7B",
+  "dataset_id": "mission_engineer",
+  "seed": 7,
+  "kernel_id": "axelphilippe/app-lora-eng-doux-v3-s7",
+  "kaggle_url": "https://www.kaggle.com/code/axelphilippe/app-lora-eng-doux-v3-s7",
+  "version": "1",
+  "preset": {
+    "num_steps": 60,
+    "learning_rate": 8e-05,
+    "lora_r": 8,
+    "target_mode": "all",
+    "seed": 7
+  },
+  "started_utc": "2026-12-18T15:30:57Z"
+}

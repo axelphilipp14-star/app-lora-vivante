@@ -503,6 +503,7 @@ class LocalTrainer:
         test_questions: list[str] = (data.get("test_questions") or [])[:6]
         logit_probes: list[str] = (data.get("logit_probes") or [train_pairs[0]["q"]])[:2]
         forgetting_probes: list[dict[str, Any]] = data.get("forgetting_probes") or []
+        subset_100_ids: set[str] | None = set(data.get("forgetting_probes_100_ids") or []) or None
         reversal_probes: list[dict[str, Any]] = data.get("reversal_probes") or []
 
         mlx_repo = system_engine.resolve_mlx_repo(model_id)
@@ -687,23 +688,41 @@ class LocalTrainer:
                 )
                 return _strip_think(txt)
 
-            def eval_forgetting(step_num: int, base_passed: int | None = None) -> dict[str, Any]:
+            def eval_forgetting(
+                step_num: int,
+                base_passed: int | None = None,
+                base_passed_100: int | None = None,
+            ) -> dict[str, Any]:
                 results = []
                 passed = 0
+                passed_100 = 0
+                total_100 = 0
                 for pr in forgetting_probes:
                     ans = greedy_reply(pr["q"], max_tokens=36)
                     ok = _match_expected(ans, pr.get("expected_any") or [])
                     if ok:
                         passed += 1
-                    results.append({"id": pr.get("id", ""), "q": pr["q"], "a": ans, "ok": ok})
-                summary = {
+                    pid = pr.get("id", "")
+                    if subset_100_ids is not None and pid in subset_100_ids:
+                        total_100 += 1
+                        if ok:
+                            passed_100 += 1
+                    results.append({"id": pid, "q": pr["q"], "a": ans, "ok": ok})
+                summary: dict[str, Any] = {
                     "step": step_num,
                     "passed": passed,
                     "base_passed": passed if base_passed is None else int(base_passed),
+                    "passed_150": passed,
+                    "total_150": len(forgetting_probes),
+                    "base_passed_150": passed if base_passed is None else int(base_passed),
                     "precision": "mlx4",
                     "total": len(forgetting_probes),
                     "results": results,
                 }
+                if total_100 > 0:
+                    summary["passed_100"] = passed_100
+                    summary["total_100"] = total_100
+                    summary["base_passed_100"] = passed_100 if base_passed_100 is None else int(base_passed_100)
                 if forgetting_probes:
                     self._emit_record(telemetry_path, "forgetting", **summary)
                 return summary
@@ -818,6 +837,7 @@ class LocalTrainer:
             eval_logits(0)
             forg_before = eval_forgetting(0)
             base_forg_passed = forg_before["passed"]
+            base_forg_passed_100 = forg_before.get("passed_100")
             rev_before = eval_reversal(0)
             eval_before = eval_questions(0, "avant")
 
@@ -891,7 +911,11 @@ class LocalTrainer:
 
             # Évaluations finales
             eval_logits(num_steps)
-            forg_after = eval_forgetting(num_steps, base_passed=base_forg_passed)
+            forg_after = eval_forgetting(
+                num_steps,
+                base_passed=base_forg_passed,
+                base_passed_100=base_forg_passed_100,
+            )
             rev_after = eval_reversal(num_steps)
             eval_after = eval_questions(num_steps, "apres")
 
