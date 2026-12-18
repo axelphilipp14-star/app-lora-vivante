@@ -4,7 +4,7 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>App LoRA vivante · Vitrine 3D</title>
-  <link rel="stylesheet" href="./styles.css?v=8" />
+  <link rel="stylesheet" href="./styles.css?v=9" />
   <script type="importmap">
     {
       "imports": {
@@ -190,7 +190,7 @@
             <button class="intensity-btn" data-int="equilibre">Équilibré<span class="intensity-sub">75 pas · 1.2e-4</span></button>
             <button class="intensity-btn" data-int="fort">Fort<span class="intensity-sub">90 pas · 2e-4</span></button>
           </div>
-          <div id="intensity-note" class="intensity-note">2 époques · préserve la culture générale (12/12 visé)</div>
+          <div id="intensity-note" class="intensity-note">Moins de pas, apprentissage plus lent</div>
 
           <details class="accordion-slim" id="train-expert">
             <summary>Options expert</summary>
@@ -383,7 +383,13 @@
           </div>
 
           <div class="card-slim honest-note">
-            Grilles micro-points : base gelée échantillonnée (1 pt ≈ 50k poids). Cônes soyeux : vrais détours LoRA (rose-champagne = MLP, argent = Attention).
+            <b>Ce que l'app montre, et ce qu'elle ne prouve pas</b>
+            <ul class="honest-list">
+              <li>Elle montre de <b>vrais entraînements LoRA</b> : chaque cône vient des vrais poids d'un adaptateur, chaque courbe des vrais journaux d'entraînement.</li>
+              <li>La 3D <b>simplifie</b> : un point de grille représente environ 50 000 poids du modèle de base. La position des points ne porte pas de sens.</li>
+              <li>Les chiffres viennent de <b>petits tests</b> : 150 questions pour l'oubli, 4 faits inventés pour l'inversion, 3 graines pour la variabilité. Ce sont des démonstrations, pas des résultats de recherche.</li>
+              <li>Un chiffre se lit <b>avec son repère</b> : le score du modèle de base, la même précision (fp16 ou 4 bits) et d'autres graines. Sans repère, deux de nos premiers chiffres disaient l'inverse de la réalité.</li>
+            </ul>
             <div class="honest-attrib">Fonctionne avec Kaggle (non affilié à Kaggle/Google) · Modèle Qwen3 (licence Apache-2.0).</div>
           </div>
         </div>
@@ -505,7 +511,7 @@
     </div>
   </aside>
 
-  <script src="./static_bridge.js?v=7"></script>
-  <script type="module" src="./app.js?v=7"></script>
+  <script src="./static_bridge.js?v=9"></script>
+  <script type="module" src="./app.js?v=9"></script>
 </body>
 </html>

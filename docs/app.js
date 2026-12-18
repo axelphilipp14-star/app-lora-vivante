@@ -317,7 +317,13 @@ const INTENSITY_LABELS = {
 function formatRunNameFallback(runName) {
   if (!runName) return "";
   if (runName === "etape1") return "Étape 1 · Démo";
-  if (runName === "mission_engineer") return "Ingénieur · Fort";
+  if (runName === "mission_engineer") return "Ingénieur · Fort (graine 42)";
+  if (runName === "lab_inversion_runA_lr2e4_s90_r8") return "Inversion · Run A (90 pas · 2e-4)";
+  if (runName === "lab_inversion_doux_1234") return "Inversion · essai raté (sens direct non appris)";
+  const v3Seed = runName.match(/^mission_engineer_doux_v3_seed(\d+)$/);
+  if (v3Seed) return `Ingénieur · Doux · graine ${v3Seed[1]}`;
+  const v2Seed = runName.match(/^mission_engineer_doux_seed(\d+)$/);
+  if (v2Seed) return `Ingénieur · Doux · graine ${v2Seed[1]} (100 s.)`;
 
   const clean = runName.replace(/^live_/, "");
   const timeMatch = clean.match(/_(\d{4})$/);
@@ -817,10 +823,10 @@ function renderSelectedProbeDetail(items) {
   el.probeDetail.classList.remove("hidden");
   el.probeDetail.innerHTML = `
     <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
-      <span class="probe-detail-q">${esc(found.question || found.id)}</span>
+      <span class="probe-detail-q">${esc(found.question || found.q || found.id)}</span>
       <span class="probe-detail-status ${found.ok ? "ok" : "bad"}">${found.ok ? "Préservé" : "Oublié"}</span>
     </div>
-    <div class="probe-detail-a">${esc(found.answer || "—")}</div>
+    <div class="probe-detail-a">${esc(found.answer || found.a || "—")}</div>
   `;
 }
 
@@ -867,17 +873,43 @@ function renderDetailsForStep(step) {
         .join("");
   }
 
-  // Interactive forgetting probes
+  // Interactive forgetting probes (compact 10-col grid when > 24 probes)
   const fSnap = latestAt(bundle?.forgetting, step);
   if (!fSnap) {
     el.forgettingLabel.textContent = "Voyants d’oubli";
+    el.forgettingGrid.classList.remove("compact");
     el.forgettingGrid.innerHTML = "";
     el.probeDetail.classList.add("hidden");
   } else {
-    const items = fSnap.items || [];
-    el.forgettingLabel.textContent = `Voyants d’oubli · pas ${fSnap.step} (${fSnap.passed}/${fSnap.total})`;
+    const items = fSnap.items || fSnap.results || [];
+    const isCompact = items.length > 24;
+    el.forgettingGrid.classList.toggle("compact", isCompact);
+
+    const prec = fSnap.precision || (bundle?.meta?.backend === "local_mlx" ? "mlx4" : "fp16");
+    if (typeof fSnap.passed_150 === "number" && typeof fSnap.total_150 === "number") {
+      const b150 = fSnap.base_passed_150 ?? fSnap.base_passed ?? "?";
+      el.forgettingLabel.textContent =
+        `Voyants d’oubli · ${fSnap.passed_150}/${fSnap.total_150} · base 150 : ${b150} · ${prec}`;
+    } else if ((fSnap.total || items.length) >= 100) {
+      const bVal = fSnap.base_passed ?? "?";
+      el.forgettingLabel.textContent =
+        `Voyants d’oubli · ${fSnap.passed}/${fSnap.total} · base : ${bVal} · ${prec}`;
+    } else {
+      let lbl = `Voyants d’oubli · ancienne mesure, ${fSnap.total} questions (${fSnap.passed}/${fSnap.total})`;
+      const fv3 = bundle?.forgetting_v3;
+      const fv2 = bundle?.forgetting_v2;
+      if (fv3 && typeof fv3.passed_150 === "number") {
+        lbl += ` · v3 : ${fv3.passed_150}/${fv3.total_150} (base ${fv3.base_passed_150} · ${fv3.precision})`;
+      } else if (fv2 && typeof fv2.passed === "number") {
+        lbl += ` · v2 : ${fv2.passed}/${fv2.total} (base ${fv2.base_passed} · ${fv2.precision})`;
+      }
+      el.forgettingLabel.textContent = lbl;
+    }
+
     el.forgettingGrid.innerHTML = items
       .map((it) => {
+        const qTxt = it.question || it.q || it.id;
+        const aTxt = it.answer || it.a || "";
         const isSelected = it.id === selectedProbeId;
         const cls = [
           "probe-pill",
@@ -886,9 +918,10 @@ function renderDetailsForStep(step) {
         ]
           .filter(Boolean)
           .join(" ");
-        return `<button type="button" class="${cls}" data-probe-id="${esc(it.id)}" title="${esc(it.question || it.id)}">
+        const tip = isCompact ? `${qTxt} → ${aTxt}` : qTxt;
+        return `<button type="button" class="${cls}" data-probe-id="${esc(it.id)}" title="${esc(tip)}">
           <span class="lamp ${it.ok ? "ok" : "bad"}"></span>
-          <span class="probe-pill-text">${esc(it.id)} · ${esc(String(it.answer || "").slice(0, 18))}</span>
+          <span class="probe-pill-text">${esc(it.id)} · ${esc(String(aTxt).slice(0, 18))}</span>
         </button>`;
       })
       .join("");
@@ -1099,7 +1132,16 @@ async function loadSVDLens() {
 
     el.svdEffRank.textContent = `${Number(data.mean_eff_rank || 0).toFixed(1)} / ${data.rank}`;
     el.svdTop1.textContent = `${Math.round((data.mean_top1_energy || 0) * 100)}%`;
-    el.svdSplit.textContent = `${Math.round(data.mlp_share_pct || 0)}% / ${Math.round(data.attn_share_pct || 0)}%`;
+    const normMlp = data.mlp_share_per_param_pct;
+    const normAttn = data.attn_share_per_param_pct;
+    if (typeof normMlp === "number" && typeof normAttn === "number") {
+      el.svdSplit.textContent = `${Math.round(normMlp)}% / ${Math.round(normAttn)}%`;
+      el.svdSplit.title = `brut (avantage les grandes matrices) : ${Math.round(data.mlp_share_pct || 0)}% / ${Math.round(data.attn_share_pct || 0)}%`;
+      const lbl = el.svdSplit.previousElementSibling;
+      if (lbl) lbl.textContent = "MLP / Attn (normalisée par taille)";
+    } else {
+      el.svdSplit.textContent = `${Math.round(data.mlp_share_pct || 0)}% / ${Math.round(data.attn_share_pct || 0)}%`;
+    }
 
     // Sync rank-k max slider with adapter rank
     if (data.rank && Number(el.rankKSlider.max) !== Number(data.rank)) {
@@ -1143,13 +1185,13 @@ function populateDiffRunSelectors() {
   if (prev && candidates.includes(prev)) {
     el.diffRunB.value = prev;
   } else {
-    const preferred =
-      currentRun === "mission_engineer_doux" && candidates.includes("mission_engineer")
-        ? "mission_engineer"
-        : currentRun === "mission_engineer" && candidates.includes("mission_engineer_doux")
-          ? "mission_engineer_doux"
-          : candidates[0];
-    el.diffRunB.value = preferred;
+    // Préférer par défaut une paire à graines différentes (évite l'artéfact de la graine 42 partagée)
+    const diffSeedPick =
+      candidates.find((r) => /seed7|seed1234/.test(r) && !/seed7|seed1234/.test(currentRun)) ||
+      candidates.find((r) => /seed1234/.test(r) && /seed7/.test(currentRun)) ||
+      candidates.find((r) => /seed7/.test(r) && /seed1234/.test(currentRun)) ||
+      candidates[0];
+    el.diffRunB.value = diffSeedPick;
   }
   return el.diffRunB.value;
 }
@@ -1222,7 +1264,8 @@ async function loadDiffLens() {
       sceneCtrl.setDiffOverlay(data);
     }
 
-    el.diffCosine.textContent = Number(data.mean_cosine || 0).toFixed(3);
+    const cosVal = Number(data.mean_cosine || 0).toFixed(3).replace(".", ",");
+    el.diffCosine.innerHTML = `${cosVal}<span class="kpi-sub">repère même tâche : 0,060 · hasard : 0</span>`;
     el.diffMax.textContent = Number(data.max_diff || 0).toFixed(2);
 
     const top5 = (data.top_divergent || []).slice(0, 5);
@@ -1466,11 +1509,14 @@ function renderRemoteState(rem) {
   }
   el.remoteCard.classList.remove("hidden");
   remoteEnabled = Boolean(rem.enabled);
-  el.remoteDot.className = `kaggle-dot ${remoteEnabled ? "ok" : ""}`;
+  const lockedOut = !remoteEnabled && Boolean(rem.lockout_reason);
+  el.remoteDot.className = `kaggle-dot ${remoteEnabled ? "ok" : lockedOut ? "err" : ""}`;
   const devs = rem.paired_devices ? ` · ${rem.paired_devices} connecté(s)` : "";
   el.remoteStatusText.textContent = remoteEnabled
     ? `Téléphone (Remote Wi-Fi) · actif${devs}`
-    : "Téléphone (Remote Wi-Fi) · coupé";
+    : lockedOut
+      ? rem.lockout_reason
+      : "Téléphone (Remote Wi-Fi) · coupé";
   el.btnRemoteToggle.textContent = remoteEnabled ? "Couper" : "Activer";
 
   if (remoteEnabled && rem.qr_svg) {

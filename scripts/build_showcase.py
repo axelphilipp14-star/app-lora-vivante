@@ -31,11 +31,12 @@ import server  # noqa: E402
 
 REPO_URL = "https://github.com/axelphilipp14-star/app-lora-vivante"
 
-# Runs retenus pour la vitrine (les plus parlants et complets)
+# Runs retenus pour la vitrine (les plus parlants, avec leurs repères)
 PREFERRED_RUNS = [
-    "mission_engineer_doux",
-    "lab_inversion_doux_1234",
-    "mission_engineer_equilibre_2238",
+    "mission_engineer_doux_v3_seed42",
+    "mission_engineer_doux_v3_seed7",
+    "mission_engineer_doux_v3_seed1234",
+    "lab_inversion_runA_lr2e4_s90_r8",
     "mission_engineer",
 ]
 
@@ -283,12 +284,12 @@ def build() -> None:
     # Adapter index.html avec chemins relatifs + static_bridge.js avant app.js
     html = (STUDIO_DIR / "index.html").read_text(encoding="utf-8")
     html = html.replace("<title>App LoRA vivante</title>", "<title>App LoRA vivante · Vitrine 3D</title>")
-    html = html.replace('href="/styles.css?v=8"', 'href="./styles.css?v=8"')
+    html = html.replace('href="/styles.css?v=9"', 'href="./styles.css?v=9"')
     html = html.replace('"/vendor/three.module.min.js"', '"./vendor/three.module.min.js"')
     html = html.replace('"/vendor/OrbitControls.js"', '"./vendor/OrbitControls.js"')
     html = html.replace(
-        '<script type="module" src="/app.js?v=7"></script>',
-        '<script src="./static_bridge.js?v=7"></script>\n  <script type="module" src="./app.js?v=7"></script>',
+        '<script type="module" src="/app.js?v=9"></script>',
+        '<script src="./static_bridge.js?v=9"></script>\n  <script type="module" src="./app.js?v=9"></script>',
     )
     (DOCS_DIR / "index.html").write_text(html, encoding="utf-8")
 
